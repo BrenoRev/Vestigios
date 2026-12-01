@@ -1,11 +1,16 @@
 import { site } from "../../content/site";
 
-export function Logo() {
+interface LogoProps {
+  /** Largura e cor (`bg-*`) de cada uso, lidas do frame. */
+  className?: string;
+}
+
+export function Logo({ className = "" }: LogoProps) {
   return (
     <span
       role="img"
       aria-label={site.nome}
-      className="logo block w-full max-w-79.75 bg-areia-100 md:max-w-136.25 lg:max-w-160.75"
+      className={`logo block ${className}`}
     />
   );
 }

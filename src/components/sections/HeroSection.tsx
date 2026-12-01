@@ -1,45 +1,53 @@
 import { ehPendente } from "../../content/pendente";
 import type { ConteudoHero } from "../../types/pagina-inicial";
 import { Container } from "../layout/Container";
-import { Botao } from "../ui/Botao";
+import { EspacoReservado } from "../ui/EspacoReservado";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
 import { Logo } from "../ui/Logo";
-import { Texto } from "../ui/Texto";
 
 interface HeroSectionProps {
   conteudo: ConteudoHero;
 }
 
 export function HeroSection({ conteudo }: HeroSectionProps) {
-  const { fundo, afirmacao, separador, convite, botao } = conteudo;
+  const { fundo, titulo, subtitulo, selo } = conteudo;
 
   return (
-    <section className="relative overflow-hidden bg-terra-900">
+    <section id="hero" className="relative overflow-hidden bg-fundo-hero">
       {ehPendente(fundo) ? null : (
-        <ImagemResponsiva
-          imagem={fundo}
-          sizes="100vw"
-          primeiraDobra
-          className="absolute inset-0 size-full object-cover object-bottom opacity-10"
-        />
+        <>
+          <ImagemResponsiva
+            imagem={fundo}
+            sizes="100vw"
+            primeiraDobra
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div aria-hidden className="absolute inset-0 bg-fundo-hero/80" />
+        </>
       )}
-      <Container className="relative pt-18.5 pb-17 md:pb-13.5">
-        <div className="flex flex-col items-center gap-10 md:items-end">
-          <div className="flex w-full flex-col items-center gap-3 text-center md:items-end md:gap-2 md:text-right lg:gap-0">
-            <h1 className="flex w-full justify-center md:justify-end">
-              <Logo />
+      <Container className="relative flex flex-col gap-12 pt-15 pb-8 md:items-end md:pt-30.5 lg:pt-32.5">
+        <div className="flex w-full flex-col gap-4.5 md:gap-6.75 lg:gap-10">
+          <Logo className="w-25 bg-ruina-100 md:w-32.5 lg:w-43.5" />
+          <div className="flex flex-col gap-3.5">
+            <h1 className="font-newsreader text-36 leading-none font-semibold text-pagina md:text-48 lg:text-64">
+              {titulo.map((linha, indice) => (
+                <span
+                  key={indice}
+                  className={indice === 0 ? "block" : "md:block"}
+                >
+                  {linha}{" "}
+                </span>
+              ))}
             </h1>
-            <p className="max-w-73.25 font-public-sans text-15 leading-none font-normal tracking-texto text-texto-hero md:max-w-129.75 md:text-24 lg:max-w-179.5 lg:text-28">
-              <strong className="font-bold">
-                <Texto valor={afirmacao} />
-              </strong>
-              {separador}
-              <br className="hidden md:block" />
-              <Texto valor={convite} />
+            <p className="font-public-sans text-20 leading-none tracking-texto text-texto-hero md:max-w-150 md:text-24 lg:max-w-179.5 lg:text-28">
+              {subtitulo}
             </p>
           </div>
-          <Botao tema="F" rotulo={botao.rotulo} alvo={botao.alvo} />
         </div>
+        <EspacoReservado
+          pendencia={selo}
+          className="size-9 shrink-0 md:size-12 lg:size-15"
+        />
       </Container>
     </section>
   );

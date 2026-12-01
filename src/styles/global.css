@@ -18,6 +18,18 @@
   border-width: 1.5px;
 }
 
+@utility largura-1-5 {
+  width: 1.5px;
+}
+
+@utility altura-1-5 {
+  height: 1.5px;
+}
+
+@utility largura-2-5 {
+  width: 2.5px;
+}
+
 @utility rolagem-oculta {
   scrollbar-width: none;
 
@@ -37,6 +49,12 @@
 
 /* O logo é só alfa: a máscara deixa a cor vir de bg-*, como no Figma. */
 @layer components {
+  .icone {
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+  }
+
   .logo {
     aspect-ratio: 1548 / 553;
     mask-image: url("../assets/images/logo.webp");

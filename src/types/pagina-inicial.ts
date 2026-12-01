@@ -1,10 +1,4 @@
-import type {
-  Imagem,
-  OuPendente,
-  Pendente,
-  Provisorio,
-  Texto,
-} from "./content";
+import type { Imagem, OuPendente, Pendente, Texto, TextoRico } from "./content";
 
 export interface ItemNavegacao {
   rotulo: string;
@@ -12,12 +6,38 @@ export interface ItemNavegacao {
   alvo: string;
 }
 
+export interface ItemIndice {
+  numero: string;
+  titulo: string;
+  /** Id da seção de destino. */
+  alvo: string;
+}
+
+export interface ConteudoIndice {
+  rotulo: string;
+  itens: readonly ItemIndice[];
+  rotuloAbrir: string;
+  rotuloFechar: string;
+}
+
 export interface ConteudoHero {
   fundo: OuPendente<Imagem>;
-  afirmacao: Texto;
-  separador: string;
-  convite: Texto;
-  botao: ItemNavegacao;
+  /** Uma entrada por linha, como as quebras do frame. */
+  titulo: readonly string[];
+  subtitulo: string;
+  selo: Pendente;
+}
+
+export interface ConteudoCapitulo1 {
+  alvo: string;
+  rotulo: string;
+  /** Uma entrada por linha, como as quebras do frame. */
+  titulo: readonly string[];
+  /** Parágrafos separados por linha em branco, como no frame. */
+  texto: TextoRico;
+  ilustracao: Imagem;
+  lerMais: string;
+  lerMenos: string;
 }
 
 export interface BlocoMateria {
@@ -36,11 +56,93 @@ export interface ConteudoMateria {
 export type Estrofes = readonly (readonly string[])[];
 
 export interface ConteudoQuebra {
-  estrofes: Estrofes | Provisorio<Estrofes>;
+  estrofes: Estrofes;
+  papel: Imagem;
+  /** O Mobile usa o mesmo papel girado 90°, exportado já na vertical. */
+  papelVertical: Imagem;
+  poste: Imagem;
+}
+
+export interface ConteudoPorTrasDasRuinas {
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  botao: string;
+  papel: Imagem;
+  ilustracao: Imagem;
+}
+
+export interface Historia {
+  /** Quebras de linha do frame com "\n". */
+  titulo: string;
+  /** Rota da página da história (ADR-023). */
+  rota: string;
+}
+
+export interface ConteudoTresHistorias {
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  botao: string;
+  historias: readonly Historia[];
+  rachaduras: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
+}
+
+export interface Instrumento {
+  numero: string;
+  /** Quebras de linha do frame com "\n". */
+  titulo: string;
+  nota?: string;
+}
+
+export interface ConteudoQuemPodeMudar {
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  introducao: string;
+  papel: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
+  imagemAbertura: Pendente;
+  responsabilidade: { titulo: string; texto: Texto };
+  instrumentos: {
+    titulo: string;
+    texto: string;
+    itens: readonly Instrumento[];
+    imagem: Pendente;
+  };
+  numeros: {
+    titulo: string;
+    texto: string;
+    moeda: string;
+    valor: string;
+    fala: Texto;
+    imagemFala: Pendente;
+    estimativa: Texto;
+    imagemEstimativa: Pendente;
+  };
+}
+
+export interface BlocoFuturo {
+  titulo: Texto;
+  texto: Texto;
+  imagem: Pendente;
+}
+
+export interface ConteudoFuturo {
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  preservar: BlocoFuturo & { introducao: Texto; vaso: Imagem };
+  ocupacao: BlocoFuturo;
+  moradia: BlocoFuturo;
+  semExpulsar: BlocoFuturo;
+  recife: BlocoFuturo & { poste: Imagem };
 }
 
 export interface Cabecalho {
   titulo: Texto;
+  /** Parágrafos separados por linha em branco, como no frame. */
   paragrafos: readonly Texto[];
 }
 
@@ -50,7 +152,7 @@ export interface Conceito {
 }
 
 export interface Estatistica {
-  numero: Texto;
+  numero: string;
   unidade?: string;
   legenda: Texto;
 }
@@ -61,15 +163,9 @@ export interface Etapa {
 }
 
 export interface Instituicao {
-  esfera: Texto;
+  esfera: string;
   nome: string;
   logo: Pendente;
-}
-
-export interface Destaque {
-  titulo: Texto;
-  texto: Texto;
-  icone: Pendente;
 }
 
 export interface ConteudoGuia {
@@ -77,6 +173,9 @@ export interface ConteudoGuia {
   rotulo: string;
   titulo: string;
   introducao: string;
+  /** Nome acessível do botão "Expandir / Recolher" de cada capítulo do guia. */
+  expandir: string;
+  recolher: string;
   prediosHistoricos: {
     cabecalho: Cabecalho;
     imagem: Pendente;
@@ -84,20 +183,21 @@ export interface ConteudoGuia {
   };
   deterioracao: {
     cabecalho: Cabecalho;
-    sentidos: readonly (Conceito & { icone: Pendente })[];
+    sentidos: readonly (Conceito & { icone: string })[];
   };
   tombamento: {
     cabecalho: Cabecalho;
     mudancas: {
       titulo: Texto;
-      efeitos: readonly (Conceito & { icone: Pendente })[];
+      efeitos: readonly (Conceito & { icone: string })[];
     };
     funcionamento: {
       titulo: Texto;
       introducao: Texto;
       etapas: readonly Etapa[];
+      ilustracao: Imagem;
     };
-    destaque: Destaque;
+    destaque: Conceito;
   };
   protecao: {
     cabecalho: Cabecalho;
@@ -110,7 +210,8 @@ export interface ConteudoGuia {
   duracao: {
     cabecalho: Cabecalho;
     estatisticas: readonly Estatistica[];
-    pendencia: Pendente;
+    /** Texto do componente "Pendência de apuração" do frame. */
+    apuracao: string;
   };
   panorama: {
     cabecalho: Cabecalho;
@@ -123,13 +224,32 @@ export interface ConteudoGuia {
       titulo: string;
       observacao: Texto;
       estatisticas: readonly Estatistica[];
-      pendencia: Pendente;
+      apuracao: string;
     };
     custo: {
       titulo: string;
-      imagem: Pendente;
+      foto: Imagem;
+      /** No Desktop as quebras de linha são as do frame; nos outros tamanhos o texto corre. */
       texto: Texto;
-      pendencia: Pendente;
+      apuracao: string;
     };
   };
+}
+
+export interface CursoRodape {
+  curso: string;
+  pessoas: readonly string[];
+}
+
+export interface ConteudoRodape {
+  alvo: string;
+  logoUfpe: Imagem;
+  logoVestigios: Imagem;
+  apresentacao: string;
+  textura: Imagem;
+  docente: { titulo: string; pessoas: readonly string[] };
+  discente: { titulo: string; cursos: readonly CursoRodape[] };
+  /** O Figma mostra um e-mail sob cada nome; até chegarem, o rodapé mostra só os nomes. */
+  emails: Pendente;
+  contribuicao: { titulo: string; descricao: string; botao: string };
 }

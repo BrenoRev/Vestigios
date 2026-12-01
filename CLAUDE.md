@@ -23,7 +23,7 @@ Em `.claude/` (ADR-010). Use a skill da etapa em vez de improvisar o fluxo:
 | `entregar-tarefa`       | Fechar qualquer tarefa: Definição de pronto, `agent_state.md`, commit, PR e checks.  |
 | `fechamento`            | Fase 5: checklist final antes da publicação.                                         |
 
-Agentes de revisão (só leem e apontam; não editam): `revisor-editorial` (proibições editoriais e rastreabilidade), `revisor-tecnico` (stack, tokens, performance, acessibilidade, comentários) e `revisor-fidelidade` (tela implementada contra o frame do Figma).
+Agentes de revisão (só leem e apontam; não editam): `revisor-editorial` (proibições editoriais e rastreabilidade), `revisor-tecnico` (stack, tokens, performance, acessibilidade, comentários) e `revisor-fidelidade` (tela implementada contra o frame do Figma). Para implementar: `implementador-figma`, que segue `.memory/fila-redesenho.md` uma unidade por vez e confere cada uma no Chrome em 360, 768 e 1024 (ADR-023).
 
 ## Contexto do produto
 
@@ -53,7 +53,7 @@ Node: versão em `.nvmrc`.
 
 Qualquer dependência fora desta lista exige Stop & Ask.
 
-- **Runtime:** Vite + React + TypeScript (`strict`, `noUncheckedIndexedAccess`); Tailwind CSS **v4** via `@tailwindcss/vite`, com tokens no `@theme` de `src/styles/tokens.css`; React Router **v7** (imports de `react-router`), SPA, fallback em `vercel.json`; Motion (imports de `motion/react`); `@phosphor-icons/react` para ícones; `@fontsource/*` para as fontes (IBM Plex Mono, Public Sans, Work Sans, Newsreader e DM Serif Display, ADR-018); `@vercel/analytics` e `@vercel/speed-insights` (Vercel Web Analytics e Speed Insights, componentes `<Analytics />` e `<SpeedInsights />` em `App.tsx`, ADR-009); CSS nativo (`mix-blend-mode`, máscaras, filtros SVG pontuais) dentro do orçamento de performance.
+- **Runtime:** Vite + React + TypeScript (`strict`, `noUncheckedIndexedAccess`); Tailwind CSS **v4** via `@tailwindcss/vite`, com tokens no `@theme` de `src/styles/tokens.css`; React Router **v7** (imports de `react-router`), SPA, fallback em `vercel.json`; Motion (imports de `motion/react`); `@phosphor-icons/react` para ícones; `@fontsource/*` para as fontes (IBM Plex Mono, Public Sans, Work Sans, Newsreader e DM Serif Display, ADR-018; Newsreader pela versão variável `@fontsource-variable/newsreader`, ADR-024); `@vercel/analytics` e `@vercel/speed-insights` (Vercel Web Analytics e Speed Insights, componentes `<Analytics />` e `<SpeedInsights />` em `App.tsx`, ADR-009); CSS nativo (`mix-blend-mode`, máscaras, filtros SVG pontuais) dentro do orçamento de performance.
 - **Desenvolvimento:** ESLint (flat config) com `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`; Prettier com `prettier-plugin-tailwindcss`; `vite-imagetools` para gerar as variantes de imagem na build (ADR-016).
 - **Nunca crie `tailwind.config.js`.** A v4 é configurada em CSS.
 - **Não atualize o React Router para a v8** nem o TypeScript para 6.1+ ou 7 sem ADR (o `typescript-eslint` exige TS < 6.1).
@@ -67,9 +67,9 @@ O Jornalismo fornece o conteúdo e **não edita o repositório**; um dev respons
 - Componentes recebem conteúdo por props. **Nenhum texto editorial hard-coded em componente.** O ESLint bloqueia texto solto em JSX e strings literais em `alt`, `title`, `placeholder` e `aria-*`.
 - Tipos em `src/types/content.ts`: `Fonte`, `Dado`, `Imagem`, `Pendente`. Um dado sem `fonteId` não compila; uma imagem sem `credito`, `licenca` ou `acervo` não compila.
 - `docs/fontes.md` é a **única fonte de verdade** para o que entra em `src/content/`.
-- Texto que aparece no Figma é **referência de layout**. Só vira conteúdo depois de confirmado pela equipe de Jornalismo.
+- **Texto, imagens e ilustrações do Figma são finais** (ADR-023): transcreva o texto do Figma literalmente para `src/content/`, sem `provisorio(...)`; imagens e ilustrações têm autoria e licença confirmadas (`credito: "Equipe Vestígios"`). O texto do Figma vence o de matérias registradas antes.
 - **Placeholder honesto:** onde faltar conteúdo, use `pendente("o que falta e quem deve fornecer")`, importado de `src/content/pendente.ts`, e renderize com `EspacoReservado` (imagem ou ícone) ou `PendenciaApuracao` (texto). `scripts/check-conteudo.mjs` lista as pendências; ele falha a build de produção quando `BLOQUEIA_PRODUCAO` estiver ligado (hoje desligado, ADR-019).
-- **Texto do protótipo ainda não confirmado:** `provisorio(conteudo, "o que falta, quem confirma")`, também de `src/content/pendente.ts`. Não muda a aparência na tela; entra no aviso do `check-conteudo` e na lista de `docs/fontes.md`. Enquanto `BLOQUEIA_PRODUCAO` estiver `false` em `scripts/check-conteudo.mjs` (ADR-019), pendência e texto provisório só avisam, em qualquer ambiente; o fechamento (Fase 5) liga a chave e zera ambos.
+- **Texto ainda não confirmado (fora do Figma):** `provisorio(conteudo, "o que falta, quem confirma")`, também de `src/content/pendente.ts`. Não muda a aparência na tela; entra no aviso do `check-conteudo` e na lista de `docs/fontes.md`. Enquanto `BLOQUEIA_PRODUCAO` estiver `false` em `scripts/check-conteudo.mjs` (ADR-019), pendência e texto provisório só avisam, em qualquer ambiente; o fechamento (Fase 5) liga a chave e zera ambos.
 
 ### Proibições editoriais absolutas
 
@@ -89,7 +89,7 @@ O Jornalismo fornece o conteúdo e **não edita o repositório**; um dev respons
 - **Cor:** utilitários semânticos de tema (`bg-fundo`, `text-texto`, `text-texto-suave`, `bg-superficie`, `bg-destaque`, `text-sobre-destaque`, `border-borda`) e as cores primitivas (`bg-terra-900`). Troque o tema com `data-tema="a1"` a `"c"` na seção (A1 é o padrão; o A2 não tem `border-borda`). As cores padrão do Tailwind foram removidas.
 - **Espaço e raio:** `p-espaco-5` quando o valor estiver na escala do Figma; senão o múltiplo de 4px do Tailwind (`p-2.5`). Raios: `rounded-raio-12` etc.
 - **Tipografia:** use `font-public-sans` e as demais famílias; a escala é criada junto de cada componente, lida do frame (`DESIGN_SYSTEM.md`, seção Tipografia). Só existem os breakpoints `md` (768) e `lg` (1024); a base é o Mobile (360).
-- **Figma:** o MCP lê a cópia de trabalho (`deTyWOTv6xMUkI0jWhaJPP`), não o original do Design; confira com o Design se o original mudou antes de cada fase.
+- **Figma:** a fonte de trabalho é a cópia local `figma/*.fig` (fora do Git), lida com `scripts/fig-extrair.mjs`, `fig-no.mjs` e `fig-svg.mjs`; a conferência visual usa `scripts/comparar-tela.mjs` (ADR-023). O MCP lê o original, mas tem cota baixa: use só para conferências pontuais. Peça ao Design um `.fig` novo quando o protótipo mudar.
 
 ## Orçamento de performance
 

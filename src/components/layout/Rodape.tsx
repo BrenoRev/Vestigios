@@ -1,0 +1,100 @@
+import type { ConteudoRodape } from "../../types/pagina-inicial";
+import { Botao } from "../ui/Botao";
+import { ImagemResponsiva } from "../ui/ImagemResponsiva";
+
+interface RodapeProps {
+  conteudo: ConteudoRodape;
+}
+
+const TITULO_EQUIPE =
+  "font-public-sans text-18 leading-texto font-bold tracking-texto";
+const NOME = "font-public-sans text-16 leading-5.75 font-bold tracking-texto";
+
+export function Rodape({ conteudo }: RodapeProps) {
+  const { docente, discente, contribuicao } = conteudo;
+
+  return (
+    <footer
+      id={conteudo.alvo}
+      className="relative mx-auto max-w-5xl overflow-hidden bg-fundo-hero"
+    >
+      <ImagemResponsiva
+        imagem={conteudo.textura}
+        sizes="(min-width: 64rem) 1024px, 100vw"
+        className="pointer-events-none absolute inset-0 size-full object-cover opacity-4"
+      />
+      <div className="relative flex flex-col gap-10 px-6 py-12 md:gap-12 lg:gap-4.5 lg:px-13 lg:py-12.5">
+        <div className="flex flex-col gap-12 lg:gap-10.75">
+          <div className="flex flex-col items-center gap-8 lg:gap-3.75">
+            <div className="flex items-start gap-10">
+              <div className="flex size-34 justify-center">
+                <ImagemResponsiva
+                  imagem={conteudo.logoUfpe}
+                  sizes="84px"
+                  className="h-34 w-21"
+                />
+              </div>
+              <div className="flex h-35.25 w-34 items-center justify-center">
+                <ImagemResponsiva
+                  imagem={conteudo.logoVestigios}
+                  sizes="135px"
+                  className="h-35 w-33.75"
+                />
+              </div>
+            </div>
+            <p className="text-center font-public-sans text-16 leading-5.75 font-light tracking-texto whitespace-pre-line text-ruina-100 lg:max-w-188.5">
+              {conteudo.apresentacao}
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-10 text-texto-rodape lg:gap-4.5">
+            <div className="flex flex-col gap-4 lg:gap-1.5">
+              <h2 className={TITULO_EQUIPE}>{docente.titulo}</h2>
+              <ul className="flex flex-col gap-4 md:flex-row md:gap-6 lg:gap-3.5">
+                {docente.pessoas.map((pessoa) => (
+                  <li key={pessoa} className={`md:w-56 lg:w-52.75 ${NOME}`}>
+                    {pessoa}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-5 lg:gap-1.5">
+              <h2 className={TITULO_EQUIPE}>{discente.titulo}</h2>
+              <div className="flex flex-col gap-10 md:flex-row md:gap-6 lg:gap-4.5">
+                {discente.cursos.map(({ curso, pessoas }) => (
+                  <div
+                    key={curso}
+                    className="flex gap-3.5 md:w-56 md:flex-col md:gap-4 lg:w-auto lg:flex-1 lg:flex-row lg:gap-3.5"
+                  >
+                    <h3 className={`w-25 shrink-0 md:w-auto lg:w-25 ${NOME}`}>
+                      {curso}
+                    </h3>
+                    <ul className="flex w-49.5 flex-col gap-4 md:w-auto">
+                      {pessoas.map((pessoa) => (
+                        <li key={pessoa} className={NOME}>
+                          {pessoa}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-start gap-5 rounded-raio-20 bg-superficie-rodape/41 px-6 py-8 text-areia-100 lg:w-169.5 lg:px-8">
+          <div className="flex flex-col gap-3">
+            <h2 className="font-public-sans text-28 leading-8.75 font-bold tracking-texto">
+              {contribuicao.titulo}
+            </h2>
+            <p className="font-public-sans text-18 leading-6.75 font-normal">
+              {contribuicao.descricao}
+            </p>
+          </div>
+          <Botao rotulo={contribuicao.botao} tema="B-claro" tamanho="tablet" />
+        </div>
+      </div>
+    </footer>
+  );
+}

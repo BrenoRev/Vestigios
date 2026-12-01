@@ -3,26 +3,33 @@ import { Texto } from "./Texto";
 
 interface EstatisticaProps {
   dado: EstatisticaConteudo;
-  tamanhoNumero?: string;
+  /** Tamanho do número, da unidade e da legenda e espaço até a legenda, que variam por capítulo no frame. */
+  classeNumero: string;
+  classeUnidade?: string;
+  classeLegenda: string;
   className?: string;
 }
 
 export function Estatistica({
   dado,
-  tamanhoNumero = "text-44",
+  classeNumero,
+  classeUnidade = "",
+  classeLegenda,
   className = "",
 }: EstatisticaProps) {
   return (
-    <div className={`flex flex-col gap-3 ${className}`}>
+    <div className={`flex flex-col ${className}`}>
       <p className="flex items-end gap-1.5 font-ibm-plex-mono leading-none font-semibold tracking-texto text-ferrugem-600">
-        <span className={`underline decoration-from-font ${tamanhoNumero}`}>
-          <Texto valor={dado.numero} />
+        <span className={`underline decoration-from-font ${classeNumero}`}>
+          {dado.numero}
         </span>
         {dado.unidade ? (
-          <span className="text-28 lg:text-36">{dado.unidade}</span>
+          <span className={classeUnidade}>{dado.unidade}</span>
         ) : null}
       </p>
-      <p className="font-public-sans text-16 leading-texto tracking-texto text-tinta-600 md:text-18">
+      <p
+        className={`font-public-sans leading-texto tracking-texto whitespace-pre-line text-tinta-600 ${classeLegenda}`}
+      >
         <Texto valor={dado.legenda} />
       </p>
     </div>

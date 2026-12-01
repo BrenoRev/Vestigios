@@ -1,16 +1,48 @@
-type Tema = "A" | "B" | "C" | "D" | "E" | "F";
+import { Link } from "react-router";
+import type { Pendente } from "../../types/content";
+import { EspacoReservado } from "./EspacoReservado";
 
-interface BotaoProps {
+/**
+ * "B-claro": instância Tema=B do rodapé com as cores trocadas para areia/100 e terra/900.
+ * "A-icone": variante "Tema=A + icon", cujo hover no Figma engrossa a borda e sublinha o rótulo em SemiBold.
+ */
+type Tema = "A" | "A-icone" | "B" | "B-claro" | "C" | "D" | "E" | "F";
+
+type BotaoProps = {
   rotulo: string;
-  alvo: string;
   tema?: Tema;
-}
+  /**
+   * "tablet" fixa a variante Tamanho=Tablet em todos os breakpoints; "tablet-desktop" usa a
+   * Tablet no Mobile e a Desktop a partir do Tablet, como o Figma faz em alguns usos.
+   */
+  tamanho?: "responsivo" | "tablet" | "tablet-desktop";
+  /** Combinação de variantes por breakpoint que foge das três acima, lida do frame. */
+  classeTamanho?: string;
+  /** Quadrado de 30px das variantes "+ icon", quadriculado no Figma. */
+  icone?: Pendente;
+} & (
+  | { alvo: string; rota?: never; onClick?: never; expandido?: never }
+  | { rota: string; alvo?: never; onClick?: never; expandido?: never }
+  | { onClick: () => void; expandido?: boolean; alvo?: never; rota?: never }
+  /** Sem destino no Figma: só a aparência do botão, sem ação. */
+  | { alvo?: never; rota?: never; onClick?: never; expandido?: never }
+);
+
+const TAMANHOS = {
+  responsivo: "px-3.5 py-2 text-14 md:text-16 lg:px-6 lg:py-3 lg:text-22",
+  tablet: "px-3.5 py-2 text-16",
+  "tablet-desktop": "px-3.5 py-2 text-16 md:px-6 md:py-3 md:text-22",
+};
 
 const ESTILOS: Record<Tema, { base: string; hover?: string }> = {
   A: {
     base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
   },
+  "A-icone": {
+    base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao hover:border-2 hover:font-semibold hover:underline",
+  },
   B: { base: "bg-ferrugem-600 text-areia-100", hover: "bg-botao-b-hover" },
+  "B-claro": { base: "bg-areia-100 text-terra-900" },
   C: {
     base: "borda-1-5 border-noite-100 bg-noite-900 text-noite-100",
     hover: "bg-botao-c-hover",
@@ -20,14 +52,18 @@ const ESTILOS: Record<Tema, { base: string; hover?: string }> = {
   F: { base: "borda-1-5 border-branco text-branco backdrop-blur-botao" },
 };
 
-export function Botao({ rotulo, alvo, tema = "B" }: BotaoProps) {
+export function Botao({
+  rotulo,
+  tema = "B",
+  tamanho = "responsivo",
+  classeTamanho,
+  icone,
+  ...acao
+}: BotaoProps) {
   const { base, hover } = ESTILOS[tema];
-
-  return (
-    <a
-      href={`#${alvo}`}
-      className={`group relative inline-flex min-h-11 items-center justify-center rounded-raio-12 px-3.5 py-2 font-work-sans text-14 leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:text-16 lg:px-6 lg:py-3 lg:text-22 ${base}`}
-    >
+  const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${classeTamanho ?? TAMANHOS[tamanho]} ${base}`;
+  const conteudo = (
+    <>
       {hover ? (
         <span
           aria-hidden
@@ -35,6 +71,37 @@ export function Botao({ rotulo, alvo, tema = "B" }: BotaoProps) {
         />
       ) : null}
       <span className="relative">{rotulo}</span>
-    </a>
+      {icone ? (
+        <EspacoReservado pendencia={icone} className="size-7.5 shrink-0" />
+      ) : null}
+    </>
   );
+
+  if (acao.onClick)
+    return (
+      <button
+        type="button"
+        onClick={acao.onClick}
+        aria-expanded={acao.expandido}
+        className={classes}
+      >
+        {conteudo}
+      </button>
+    );
+
+  if (acao.rota)
+    return (
+      <Link to={acao.rota} className={classes}>
+        {conteudo}
+      </Link>
+    );
+
+  if (acao.alvo)
+    return (
+      <a href={`#${acao.alvo}`} className={classes}>
+        {conteudo}
+      </a>
+    );
+
+  return <span className={classes}>{conteudo}</span>;
 }

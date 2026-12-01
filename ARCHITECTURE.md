@@ -58,25 +58,30 @@
 
 Não são pastas novas; são arquivos de configuração das ferramentas da stack, de conteúdo e de tipos.
 
-| Arquivo                                  | Papel                                                                             |
-| ---------------------------------------- | --------------------------------------------------------------------------------- |
-| `package.json`, `package-lock.json`      | Dependências e scripts.                                                           |
-| `tsconfig.json`                          | TypeScript (configuração única: ver ADR-002).                                     |
-| `vite.config.ts`                         | Vite com os plugins de React e Tailwind v4.                                       |
-| `eslint.config.js`                       | ESLint flat config, com as travas editoriais e de design system.                  |
-| `.prettierrc.json`, `.prettierignore`    | Prettier.                                                                         |
-| `.gitignore`                             | Git.                                                                              |
-| `index.html`                             | Ponto de entrada do Vite.                                                         |
-| `src/content/pendente.ts`                | Função `pendente()` e guarda `ehPendente()`.                                      |
-| `src/content/site.ts`                    | Nome do produto.                                                                  |
-| `src/components/ui/ImagemResponsiva.tsx` | Renderiza uma `Imagem` como `<picture>` com `srcset` em AVIF e WebP (ADR-016).    |
-| `src/types/imagens.d.ts`                 | Tipo dos imports de imagem com `?responsiva`.                                     |
-| `src/types/pagina-inicial.ts`            | Formato do conteúdo da página inicial (ADR-019).                                  |
-| `src/content/pagina-inicial.ts`          | Hero, 1ª Matéria, Quebra e Guia de Leitura, com os textos oficiais do Jornalismo. |
-| `src/content/materias.ts`                | Matérias Valdemar, Casarão, Ribamar, Quem pode agir e O futuro (ADR-022).         |
-| `src/content/texto.ts`                   | Ajudantes `negrito`, `sublinhado` e `negritoSublinhado` para texto corrido.       |
-| `src/pages/Inicio.tsx`                   | Página inicial (monta as seções com o conteúdo de `src/content`).                 |
-| `src/routes/index.tsx`                   | Definição das rotas (React Router v7, `createBrowserRouter`).                     |
+| Arquivo                                  | Papel                                                                                           |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `package.json`, `package-lock.json`      | Dependências e scripts.                                                                         |
+| `tsconfig.json`                          | TypeScript (configuração única: ver ADR-002).                                                   |
+| `vite.config.ts`                         | Vite com os plugins de React e Tailwind v4.                                                     |
+| `eslint.config.js`                       | ESLint flat config, com as travas editoriais e de design system.                                |
+| `.prettierrc.json`, `.prettierignore`    | Prettier.                                                                                       |
+| `.gitignore`                             | Git.                                                                                            |
+| `index.html`                             | Ponto de entrada do Vite.                                                                       |
+| `src/content/pendente.ts`                | Função `pendente()` e guarda `ehPendente()`.                                                    |
+| `src/content/site.ts`                    | Nome do produto.                                                                                |
+| `src/components/ui/ImagemResponsiva.tsx` | Renderiza uma `Imagem` como `<picture>` com `srcset` em AVIF e WebP (ADR-016).                  |
+| `src/types/imagens.d.ts`                 | Tipo dos imports de imagem com `?responsiva`.                                                   |
+| `src/types/pagina-inicial.ts`            | Formato do conteúdo da página inicial (ADR-019, refeito no redesenho, ADR-023).                 |
+| `src/types/historias.ts`                 | Formato do conteúdo das páginas das histórias (ADR-023).                                        |
+| `src/content/pagina-inicial.ts`          | Hero, índice e os seis capítulos da página inicial, com o texto do Figma.                       |
+| `src/content/rodape.ts`                  | Rodapé (créditos da equipe e contribuição).                                                     |
+| `src/content/creditos.ts`                | Crédito e licença das ilustrações e logos do Figma (ADR-023).                                   |
+| `src/content/casarao-da-varzea.ts` etc.  | Uma página de história por arquivo: Casarão, Ribamar, Teatro e suas subpáginas.                 |
+| `src/content/materias.ts`                | Matérias da página inicial antiga (ADR-022); sem uso desde o redesenho, decisão do responsável. |
+| `src/content/texto.ts`                   | Ajudantes `negrito`, `sublinhado` e `negritoSublinhado` para texto corrido.                     |
+| `src/pages/Inicio.tsx`                   | Página inicial (monta as seções com o conteúdo de `src/content`).                               |
+| `src/pages/<Historia>.tsx`               | Uma página por história, carregada com `lazy` em `/historias/<slug>` (ADR-023).                 |
+| `src/routes/index.tsx`                   | Definição das rotas (React Router v7, `createBrowserRouter`).                                   |
 
 `src/assets/images/logo.webp` é o logo do projeto (máscara do componente `Logo`).
 

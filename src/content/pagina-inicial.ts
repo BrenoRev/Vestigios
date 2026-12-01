@@ -1,15 +1,42 @@
+import iconeAutorizacao from "../assets/images/icone-autorizacao.svg";
+import iconeDeterioracaoFigurada from "../assets/images/icone-deterioracao-figurada.svg";
+import iconeDeterioracaoMaterial from "../assets/images/icone-deterioracao-material.svg";
+import iconeDono from "../assets/images/icone-dono.svg";
+import iconeIndenizacao from "../assets/images/icone-indenizacao.svg";
+import iconePropriedade from "../assets/images/icone-propriedade.svg";
+import iconeProtecao from "../assets/images/icone-protecao-do-imovel.svg";
 import type {
   ConteudoGuia,
+  ConteudoCapitulo1,
+  ConteudoFuturo,
   ConteudoHero,
+  ConteudoIndice,
   ConteudoMateria,
+  ConteudoPorTrasDasRuinas,
   ConteudoQuebra,
+  ConteudoQuemPodeMudar,
+  ConteudoTresHistorias,
   ItemNavegacao,
 } from "../types/pagina-inicial";
-import { pendente, provisorio } from "./pendente";
+import ilustracaoPredioEmTraco from "../assets/images/ilustracao-predio-em-traco.webp?responsiva";
+import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.webp?responsiva";
+import ilustracaoCaminhoDoTombamento from "../assets/images/ilustracao-caminho-do-tombamento.webp?responsiva";
+import ilustracaoFachada from "../assets/images/ilustracao-fachada-em-ruina.webp?responsiva";
+import ilustracaoPoste from "../assets/images/ilustracao-poste.webp?responsiva";
+import ilustracaoPosteDuplo from "../assets/images/ilustracao-poste-duplo.webp?responsiva";
+import ilustracaoVasoDeFlores from "../assets/images/ilustracao-vaso-de-flores.webp?responsiva";
+import rachadurasDesktop from "../assets/textures/rachaduras-desktop.webp?responsiva";
+import rachadurasMobile from "../assets/textures/rachaduras-mobile.webp?responsiva";
+import rachadurasTablet from "../assets/textures/rachaduras-tablet.webp?responsiva";
+import papelCap5Desktop from "../assets/textures/papel-cap5-desktop.webp?responsiva";
+import papelCap5Mobile from "../assets/textures/papel-cap5-mobile.webp?responsiva";
+import papelCap5Tablet from "../assets/textures/papel-cap5-tablet.webp?responsiva";
+import papelRasgadoFaixa from "../assets/textures/papel-rasgado-faixa.webp?responsiva";
+import papelRasgadoVertical from "../assets/textures/papel-rasgado-vertical.webp?responsiva";
+import papelRasgado from "../assets/textures/papel-rasgado.webp?responsiva";
+import { creditoEquipe } from "./creditos";
+import { pendente } from "./pendente";
 import { negrito, negritoSublinhado, sublinhado } from "./texto";
-
-const INTENCAO =
-  "afirma intenção como fato (regra editorial 2); Jornalismo reformula";
 
 export const rotuloNavegacao = "Capítulos da reportagem";
 
@@ -24,15 +51,70 @@ export const navegacao: readonly ItemNavegacao[] = [
 
 export const hero: ConteudoHero = {
   fundo: pendente(
-    "foto de fundo do Hero, com crédito e licença; Design e Jornalismo",
+    "foto de fundo do Hero (quadriculado no Figma), com crédito e licença; Design",
   ),
-  afirmacao: provisorio("O esvaziamento do Recife não é acidente", INTENCAO),
-  separador: ": ",
-  convite: provisorio(
-    "Explore as memórias e os interesses por trás dos prédios vazios do Recife.",
-    INTENCAO,
+  titulo: ["Recife:", "uma alma perdida", "em meio a destroços"],
+  subtitulo:
+    "O Conheça as histórias, os dados e o futuro de uma cidade que resiste",
+  selo: pendente(
+    "imagem quadrada no canto inferior do Hero (quadriculado no Figma, 60 × 60 no Desktop); Design",
   ),
-  botao: { rotulo: "Explorar o Mapa", alvo: "mapa-dos-dados" },
+};
+
+export const indice: ConteudoIndice = {
+  rotulo: "navegue pela matéria",
+  itens: [
+    {
+      numero: "01",
+      titulo: "Uma cidade em deterioração",
+      alvo: "uma-cidade-em-deterioracao",
+    },
+    { numero: "02", titulo: "Guia de leitura", alvo: "guia-de-leitura" },
+    {
+      numero: "03",
+      titulo: "O que está por trás das ruínas?",
+      alvo: "o-que-esta-por-tras-das-ruinas",
+    },
+    {
+      numero: "04",
+      titulo: "Três histórias uma mesma cidade",
+      alvo: "tres-historias-uma-mesma-cidade",
+    },
+    {
+      numero: "05",
+      titulo: "Quem pode mudar esse cenário?",
+      alvo: "quem-pode-mudar-esse-cenario",
+    },
+    {
+      numero: "06",
+      titulo: "O futuro que queremos",
+      alvo: "o-futuro-que-queremos",
+    },
+  ],
+  rotuloAbrir: "Abrir o índice da matéria",
+  rotuloFechar: "Fechar o índice da matéria",
+};
+
+export const capitulo1: ConteudoCapitulo1 = {
+  alvo: "uma-cidade-em-deterioracao",
+  rotulo: "Capítulo 1",
+  titulo: ["Uma cidade em", "deterioração"],
+  texto: [
+    "Recife, capital de Pernambuco, é conhecida como a Veneza Brasileira. Cidade do frevo, dos rios e dos manguezais. Terra de Lenine, Nação Zumbi e Reginaldo Rossi. Lar dos mais bravos Leões do Norte.\n\nMarcada por uma história de luta, cultura e beleza, a cidade carrega em seus prédios as memórias de quem passou por suas ruas e ajudou a construir sua identidade.\n\nMas, nas últimas décadas, parte desse patrimônio tem sido transformada em ruínas. O abandono e a deterioração de edifícios históricos avançam, enquanto ruas perdem movimento e espaços que antes faziam parte da vida cotidiana deixam de existir. Aos poucos, uma cidade conhecida por seu ritmo intenso parece perder parte de sua vitalidade.\n\nNesta reportagem, investigamos esse processo de deterioração por meio de dados, entrevistas e histórias que ajudam a compreender por que tantos edifícios estão sendo abandonados e quais fatores contribuem para esse cenário.\n\nA partir das trajetórias do ",
+    negrito("Teatro Valdemar de Oliveira"),
+    ", do ",
+    negrito("Casarão da Várzea"),
+    " e da ",
+    negrito("Igreja São José do Ribamar"),
+    ", acompanhamos as marcas do tempo em suas estruturas e, principalmente, os impactos dessas transformações na vida da população recifense.\n\nTambém investigamos quem são os órgãos responsáveis pela preservação desses espaços, quais medidas podem ser tomadas e que possibilidades existem para o futuro de uma cidade que já foi descrita como um organismo vivo e pulsante.",
+  ],
+  ilustracao: {
+    arquivo: ilustracaoFachada,
+    alt: "Desenho em traço de uma fachada antiga em ruína, com coluna, janela, porta e parede rachada.",
+    ...creditoEquipe,
+  },
+  lerMais: "Ler Mais",
+  lerMenos: "Ler Menos",
 };
 
 export const primeiraMateria: ConteudoMateria = {
@@ -70,30 +152,34 @@ export const quebra: ConteudoQuebra = {
     ],
     [
       "O Recife guarda nas paredes o que o tempo já esqueceu,",
-      "nos casarões de portas fechadas,",
-      "os sonhos de quem já viveu.",
+      "nos casarões de portas fechadas, os sonhos de quem já viveu.",
     ],
-    ["A cidade cresce, se apaga,", "vende o passado, esquece o chão."],
-    ["E o que resta da velha paisagem", "sobrevive na recordação."],
+    ["A cidade cresce, se apaga, vende o passado, esquece o chão."],
+    ["E o que resta da velha paisagem sobrevive na recordação."],
     ["Volte, Recife! Sua ausência me aperta o coração."],
-    ["Quantas gerações ainda vão te perder? Quantos te deixaram na mão?"],
+    ["Quantas gerações ainda vão te perder?", "Quantos te deixaram na mão?"],
     [
-      "Recife, não deixe que o tempo",
-      "leve o que não pode voltar:",
-      "uma cidade sem memória",
-      "desaprendeu a se amar.",
+      "Recife, não deixe que o tempo leve o que não pode voltar:",
+      "uma cidade sem memória desaprendeu a se amar.",
     ],
   ],
+  papel: { arquivo: papelRasgado, alt: "", ...creditoEquipe },
+  papelVertical: { arquivo: papelRasgadoVertical, alt: "", ...creditoEquipe },
+  poste: {
+    arquivo: ilustracaoPoste,
+    alt: "Desenho em traço de um poste de iluminação antigo.",
+    ...creditoEquipe,
+  },
 };
-
-const iconePendente = pendente("ícone do conceito, Design");
 
 export const guia: ConteudoGuia = {
   alvo: "guia-de-leitura",
-  rotulo: "Guia de Leitura",
+  rotulo: "Capítulo 2: Guia de Leitura",
   titulo: "Conceitos importantes para entender esta reportagem",
   introducao:
-    "Antes de seguir com a leitura, vale parar em alguns conceitos que ajudam a entender tudo o que vem depois.",
+    "Antes de seguir com a leitura, vale conhecer alguns conceitos que ajudam a entender o que vem pela frente.",
+  expandir: "Expandir",
+  recolher: "Recolher",
 
   prediosHistoricos: {
     cabecalho: {
@@ -108,13 +194,13 @@ export const guia: ConteudoGuia = {
       ],
     },
     imagem: pendente(
-      "imagem do capítulo 1 (231 × 332 no Desktop), com crédito e licença; Design e Jornalismo",
+      "imagem do capítulo 1 do guia (quadriculado no Figma: 231 × 332 no Desktop), Design",
     ),
     conceitos: [
       {
         titulo: "Memória e Identidade",
         texto:
-          "Mostram como as pessoas viviam, trabalhavam e se relacionavam em cada época.",
+          "Mostram como as pessoas viviam, trabalhavam e se relacionam em cada época;",
       },
       {
         titulo: "Valor arquitetônico",
@@ -134,24 +220,24 @@ export const guia: ConteudoGuia = {
       titulo: ["O que é ", sublinhado("deterioração"), "?"],
       paragrafos: [
         [
-          "Deterioração é o processo em que algo passa de um estado bom ou íntegro para um estado pior: sofre ",
-          negrito("dano, desgaste ou perda de qualidade."),
+          "Deterioração é o processo em que algo passa de um estado íntegro para um estado pior, sofrendo ",
+          negrito("danos, desgaste ou perda de qualidade."),
         ],
         "Nesta reportagem, a palavra aparece em dois sentidos:",
       ],
     },
     sentidos: [
       {
-        titulo: "Dano material ou físico",
+        titulo: "Material Ou Física",
         texto:
           "Desgaste, estrago ou apodrecimento de estruturas pelo uso ou pela ação do tempo, como infiltrações, rachaduras e telhados que cedem.",
-        icone: iconePendente,
+        icone: iconeDeterioracaoMaterial,
       },
       {
-        titulo: "Declínio figurado",
+        titulo: "Figurado",
         texto:
           "Estado de decadência de uma região, de uma instituição ou de uma sociedade, que perde vida, gente e função.",
-        icone: iconePendente,
+        icone: iconeDeterioracaoFigurada,
       },
     ],
   },
@@ -175,10 +261,10 @@ export const guia: ConteudoGuia = {
       titulo: ["O que muda quando um imóvel é ", negrito("tombado?")],
       efeitos: [
         {
-          titulo: ["Objetivo: mais ", sublinhado("proteção")],
+          titulo: ["Objetiva mais ", sublinhado("proteção")],
           texto:
-            "O tombamento impede a destruição, a demolição, a mutilação ou a descaracterização do bem, para que as próximas gerações também possam conhecê-lo.",
-          icone: iconePendente,
+            "O tombamento impede a destruição, demolição, mutilação ou descaracterização do bem.",
+          icone: iconeProtecao,
         },
         {
           titulo: [sublinhado("Não"), " é desapropriação!"],
@@ -187,7 +273,7 @@ export const guia: ConteudoGuia = {
             negrito("não toma posse"),
             " nem se torna dono do imóvel.",
           ],
-          icone: iconePendente,
+          icone: iconeDono,
         },
         {
           titulo: ["A ", sublinhado("propriedade"), " continua a mesma"],
@@ -197,22 +283,22 @@ export const guia: ConteudoGuia = {
             negrito("deveres de conservação"),
             " e limites de uso.",
           ],
-          icone: iconePendente,
+          icone: iconePropriedade,
         },
         {
           titulo: [sublinhado("Sem autorização"), ", nada acontece"],
           texto:
-            "Qualquer reforma, restauração, pintura ou modificação precisa de autorização prévia do órgão responsável.",
-          icone: iconePendente,
+            "Reformas, restaurações, pinturas e modificações precisam de autorização do órgão responsável.",
+          icone: iconeAutorizacao,
         },
         {
           titulo: ["Existe ", sublinhado("indenização"), "?"],
           texto: [
             "Em regra, não há indenização, ",
             negrito("pois o proprietário não perde o bem."),
-            " A exceção é quando existe prejuízo anormal e comprovado.",
+            "\nA exceção é quando existe prejuízo anormal e comprovado.",
           ],
-          icone: iconePendente,
+          icone: iconeIndenizacao,
         },
       ],
     },
@@ -222,7 +308,7 @@ export const guia: ConteudoGuia = {
         "Na esfera federal, o Decreto-Lei nº 25, de 1937, define o caminho:",
       etapas: [
         {
-          titulo: "Abertura de Processo",
+          titulo: "Abertura de\nProcesso",
           paragrafos: [
             [
               "O ",
@@ -233,7 +319,7 @@ export const guia: ConteudoGuia = {
           ],
         },
         {
-          titulo: "Notificação do proprietário",
+          titulo: "Notificação do\nproprietário",
           paragrafos: [
             "O proprietário recebe a notificação e tem 15 dias para concordar ou contestar.",
           ],
@@ -259,12 +345,16 @@ export const guia: ConteudoGuia = {
           ],
         },
       ],
+      ilustracao: {
+        arquivo: ilustracaoCaminhoDoTombamento,
+        alt: "Caminho sinuoso que liga cinco ícones circulares: uma lupa sobre uma casa, um calendário com relógio, setas de decisão entre um visto e um xis, um livro aberto e um sinal de alerta.",
+        ...creditoEquipe,
+      },
     },
     destaque: {
       titulo: "A proteção começa antes da decisão final",
       texto:
-        "O tombamento provisório já produz os mesmos efeitos de proteção do definitivo. Isso significa que a proteção começa assim que o proprietário recebe a notificação, sem precisar esperar o fim da análise.",
-      icone: iconePendente,
+        "O tombamento provisório já produz os mesmos efeitos de proteção do definitivo.\nIsso significa que a proteção começa assim que o proprietário recebe a notificação, sem precisar esperar o fim da análise.",
     },
   },
 
@@ -277,20 +367,20 @@ export const guia: ConteudoGuia = {
     },
     instituicoes: [
       {
-        esfera: [sublinhado("Federal")],
+        esfera: "Federal",
         nome: "Iphan",
-        logo: pendente("logo do Iphan, com licença de uso; Design"),
+        logo: pendente("logo do Iphan (quadriculado no Figma), Design"),
       },
       {
-        esfera: [sublinhado("Estadual")],
+        esfera: "Estadual",
         nome: "Fundarpe",
-        logo: pendente("logo da Fundarpe, com licença de uso; Design"),
+        logo: pendente("logo da Fundarpe (quadriculado no Figma), Design"),
       },
       {
-        esfera: [sublinhado("Municipal")],
+        esfera: "Municipal",
         nome: "Prefeitura",
         logo: pendente(
-          "logo da Prefeitura do Recife, com licença de uso; Design",
+          "logo da Prefeitura do Recife (quadriculado no Figma), Design",
         ),
       },
     ],
@@ -304,7 +394,7 @@ export const guia: ConteudoGuia = {
       negrito("por conta própria."),
     ],
     imagem: pendente(
-      "imagem do capítulo 4 (837 × 268 no Desktop), com crédito e licença; Design e Jornalismo",
+      "imagem do capítulo 4 do guia (quadriculado no Figma: 837 × 268 no Desktop), Design",
     ),
     impasse: [
       "É aqui que nasce um dos maiores impasses desta reportagem: ",
@@ -315,16 +405,14 @@ export const guia: ConteudoGuia = {
 
   duracao: {
     cabecalho: {
-      titulo: [sublinhado("Quanto tempo dura"), " um tombamento?"],
-      paragrafos: [
-        "O decreto fixa prazos curtos para cada etapa, mas não limita a duração total. Na prática, a análise pode durar anos. Dois casos mostram o tamanho da espera:",
-      ],
+      titulo: [sublinhado("Quanto tempo dura"), "\num tombamento?"],
+      paragrafos: ["Uma dimensão do problema aparece nos números:"],
     },
     estatisticas: [
       {
         numero: "23",
         unidade: "anos",
-        legenda: "Processo em trâmite de um imóvel em São Paulo",
+        legenda: "Processo em tramite\nde um imóvel em São Paulo",
       },
       {
         numero: "18",
@@ -332,9 +420,8 @@ export const guia: ConteudoGuia = {
         legenda: "Espera de um terreiro na Bahia",
       },
     ],
-    pendencia: pendente(
+    apuracao:
       "[Não encontramos um prazo médio oficial para os processos no Recife.]",
-    ),
   },
 
   panorama: {
@@ -343,9 +430,7 @@ export const guia: ConteudoGuia = {
         sublinhado("Quantos prédios"),
         " vivem essa situação no Recife?",
       ],
-      paragrafos: [
-        "Quatro recortes ajudam a dimensionar a situação: o que a cidade protege, o que está abandonado, o que corre risco de cair e o que a espera custa. Cada levantamento usou um recorte diferente, por isso os números não se somam.",
-      ],
+      paragrafos: [],
     },
     protegidos: {
       titulo: "Prédios protegidos",
@@ -367,7 +452,7 @@ export const guia: ConteudoGuia = {
     foraDaConta: {
       titulo: "E os que não estão nessa conta?",
       observacao: [
-        "Só no bairro de Santo Antônio, um levantamento da ONG Habitat para a Humanidade identificou ",
+        "só no bairro de Santo Antônio, um levantamento da ONG Habitat para a Humanidade identificou\n",
         negrito("42 imóveis sem uso"),
       ],
       estatisticas: [
@@ -384,31 +469,214 @@ export const guia: ConteudoGuia = {
           legenda: [
             "Imóveis do centro com",
             negrito(" risco estrutural alto ou muito alto. "),
-            "Segundo a Defesa Civil em 2025.",
+            "Segundo a defesa civil em 2026",
           ],
         },
       ],
-      pendencia: pendente(
+      apuracao:
         "[Os números vêm de levantamentos com recortes diferentes e não devem ser somados.]",
-      ),
     },
     custo: {
       titulo: "O que a espera custa?",
-      imagem: pendente(
-        "foto da demolição na Rua da Guia (454 × 331 no Desktop), crédito e licença; Jornalismo",
-      ),
+      foto: {
+        arquivo: fotoDemolicaoRuaDaGuia,
+        alt: "Registro da demolição do edifício localizado na Rua da Guia, no Bairro do Recife: um prédio de vários andares parcialmente derrubado ao lado de um guindaste amarelo.",
+        credito: "AC Demolidora",
+        licenca: "Uso autorizado, confirmado pelo responsável em 2026-12-01",
+        acervo: "AC Demolidora",
+      },
       texto: [
-        "O edifício nº 88 da Rua da Guia, no Bairro do Recife, passou ",
+        "O edifício nº 88 da Rua da Guia, \nno Bairro do Recife, passou ",
         negrito(
-          "mais de 20 anos abandonado e dez sob monitoramento da Defesa Civil",
+          "mais de \n20 anos abandonado e dez sob monitoramento da Defesa Civil",
         ),
-        ", até a ",
+        ", \naté a ",
         negritoSublinhado("demolição"),
-        " começar, em junho de 2022.",
+        " começar, em \njunho de 2022.",
       ],
-      pendencia: pendente(
-        "[Registro da demolição do edifício localizado na Rua da Guia, no Bairro do Recife.\n\nCrédito: a confirmar.]",
+      apuracao:
+        "[Registro da demolição do edifício localizado na Rua da Guia, no Bairro do Recife.\n\nCrédito: AC Demolidora.]",
+    },
+  },
+};
+
+export const porTrasDasRuinas: ConteudoPorTrasDasRuinas = {
+  alvo: "o-que-esta-por-tras-das-ruinas",
+  rotulo: "Capítulo 3:",
+  titulo: "O que está por trás das ruínas?",
+  texto:
+    "Conheça os dados por trás da deterioração do patrimônio histórico do Recife e entenda a dimensão desse problema.",
+  botao: "Destroço em Dados",
+  papel: { arquivo: papelRasgadoFaixa, alt: "", ...creditoEquipe },
+  ilustracao: {
+    arquivo: ilustracaoPredioEmTraco,
+    alt: "Desenho em traço branco de um prédio histórico de esquina, com duas cúpulas e fachada de muitas janelas.",
+    ...creditoEquipe,
+  },
+};
+
+export const tresHistorias: ConteudoTresHistorias = {
+  alvo: "tres-historias-uma-mesma-cidade",
+  rotulo: "Capítulo 4:",
+  titulo: "Três histórias uma mesma cidade",
+  texto:
+    "Conheça a trajetória do Teatro Valdemar de Oliveira e descubra como o abandono também marca outros patrimônios históricos do Recife. Percorra essas histórias e reconheça o que elas revelam sobre a memória e o futuro da cidade.",
+  botao: "Conheça sua História",
+  historias: [
+    {
+      titulo: "Teatro Valdemar de Oliveira",
+      rota: "/historias/teatro-valdemar-de-oliveira",
+    },
+    { titulo: "Casarão da\nVárzea", rota: "/historias/casarao-da-varzea" },
+    {
+      titulo: "Igreja São José do Ribamar",
+      rota: "/historias/igreja-sao-jose-do-ribamar",
+    },
+  ],
+  rachaduras: {
+    mobile: { arquivo: rachadurasMobile, alt: "", ...creditoEquipe },
+    tablet: { arquivo: rachadurasTablet, alt: "", ...creditoEquipe },
+    desktop: { arquivo: rachadurasDesktop, alt: "", ...creditoEquipe },
+  },
+};
+
+export const quemPodeMudar: ConteudoQuemPodeMudar = {
+  alvo: "quem-pode-mudar-esse-cenario",
+  rotulo: "Capítulo 5:",
+  titulo: "Quem pode mudar esse cenário?",
+  introducao:
+    "Entre responsabilidades públicas,\ninstrumentos legais e mobilização popular.",
+  papel: {
+    mobile: { arquivo: papelCap5Mobile, alt: "", ...creditoEquipe },
+    tablet: { arquivo: papelCap5Tablet, alt: "", ...creditoEquipe },
+    desktop: { arquivo: papelCap5Desktop, alt: "", ...creditoEquipe },
+  },
+  imagemAbertura: pendente(
+    "imagem da abertura do capítulo 5 (quadriculado no Figma: 478 × 356 no Desktop), Design",
+  ),
+  responsabilidade: {
+    titulo: "A responsabilidade pela preservação do centro",
+    texto: [
+      "A responsabilidade pelo centro do Recife é dividida entre vários agentes, ",
+      negrito("o Instituto do Patrimônio Histórico e Artístico (Iphan)"),
+      ", de ordem federal, a ",
+      negrito(
+        "Fundação do Patrimônio Histórico e Artístico do Estado de Pernambuco (Fundarpe) ",
       ),
+      "e a Prefeitura, de ordem estadual e municipal.\n\nEstas instituições, por via dos ",
+      negrito("Imóveis Especiais de Preservaçã"),
+      "o e da ",
+      negrito("Defesa Civil"),
+      ", decidem o que deve ser protegido e fiscalizam o estado dos prédios.",
+    ],
+  },
+  instrumentos: {
+    titulo: "Os instrumentos para combater o abandono",
+    texto:
+      "Para que essa proteção ocorra de maneira consolidada, a Prefeitura apresenta ferramentas previstas no Estatuto da Cidade e no Plano Diretor para cobrar os donos de imóveis vazios:",
+    itens: [
+      { numero: "1", titulo: "Parcelamento" },
+      {
+        numero: "2",
+        titulo: "Edificação\n\nOu\n\nUtilização Compulsórios (PEUC)",
+      },
+      { numero: "3", titulo: "IPTU Progressivo" },
+      {
+        numero: "4",
+        titulo: "Desapropiação",
+        nota: "Realizado em último caso",
+      },
+    ],
+    imagem: pendente(
+      "imagem dos instrumentos do capítulo 5 (quadriculado no Figma: 511 × 275 no Desktop), Design",
+    ),
+  },
+  numeros: {
+    titulo: "Os números por trás da preservação",
+    texto:
+      "No entanto, esses instrumentos ainda são pouco usados, enquanto as dívidas de IPTU no centro passam de",
+    moeda: "R$",
+    valor: "346.000.000",
+    fala: [
+      "Para o pesquisador João Paulo, funcionário da Prefeitura do Recife, a comprovação do funcionamento de uma política de reabilitação é simples:\n\n",
+      negrito(
+        "quanto maior o alcance de políticas sociais, mais gente estará morando no centro.",
+      ),
+    ],
+    imagemFala: pendente(
+      "imagem ao lado da fala de João Paulo (quadriculado no Figma: 381 × 156 no Desktop), Design",
+    ),
+    estimativa: [
+      "A estimativa da gestão é que a população da área central passe de cerca de:\n",
+      negrito("23 mil para 30 mil moradores"),
+      " nos ",
+      negrito("próximos cinco anos"),
+      ", com habitação para várias faixas de renda, incluindo moradia de interesse social.",
+    ],
+    imagemEstimativa: pendente(
+      "imagem da estimativa de moradores (quadriculado no Figma: 910 × 190 no Desktop), Design",
+    ),
+  },
+};
+
+export const futuroQueQueremos: ConteudoFuturo = {
+  alvo: "o-futuro-que-queremos",
+  rotulo: "Capítulo 6:",
+  titulo: "O futuro que queremos para a cidade",
+  preservar: {
+    titulo: "Preservar é manter a cidade viva",
+    introducao: [
+      "São construções que guardam",
+      negrito(" valor cultural, arquitetônico, social ou artístico"),
+      " e ajudam a",
+      negrito(" contar a história de uma cidade ou de um povo."),
+    ],
+    imagem: pendente(
+      'imagem de "Preservar é manter a cidade viva" no capítulo 6 (quadriculado no Figma: 719 × 268 no Desktop), Design',
+    ),
+    texto:
+      "A cidade respira cultura, memória e histórias de muitas pessoas que transitam por ela.\nNos prédios, não é diferente. Dentro desses espaços existem memórias, encontros e formações culturais que também fazem parte da vida urbana.\n\nRevitalizar e preservar esses locais vai muito além de movimentar um ponto turístico.\n\nÉ manter viva uma tradição que já existia, resgatar histórias e fortalecer comunidades e identidades que também constroem a cidade.",
+    vaso: {
+      arquivo: ilustracaoVasoDeFlores,
+      alt: "Desenho em traço de um vaso ornamentado com um grande arranjo de flores.",
+      ...creditoEquipe,
+    },
+  },
+  ocupacao: {
+    titulo: "Quem queremos que ocupe esses espaços?",
+    imagem: pendente(
+      'imagem de "Quem queremos que ocupe esses espaços?" no capítulo 6 (quadriculado no Figma: 279 × 390 no Desktop), Design',
+    ),
+    texto:
+      "Por isso, pensar no futuro de Recife também exige pensar em quem vai ocupar esses espaços.\n\nOs planos de revitalização costumam oferecer incentivos fiscais para grandes âncoras, mas uma perspectiva viável é que a Prefeitura subsidie aluguéis e zere impostos.\n\nAssim, coletivos culturais, artistas locais, pequenos artesãos e cooperativas podem ocupar os terrenos dos prédios abandonados e a cultura pode devolver a circulação de pessoas às ruas.\n\nAo invés de focar apenas em atrair construtoras para erguer “quitinetes de luxo”, o futuro do Recife passa também pelo retrofit, reforma e modernização de estruturas existentes, como antigos prédios comerciais, transformando-os em moradia popular.",
+  },
+  moradia: {
+    titulo: ["Moradia e reocupação: ", sublinhado("exemplos possíveis")],
+    texto:
+      "Movimentos de luta por moradia já demonstraram que prédios do INSS e de massas falidas podem ter estrutura suficiente para abrigar centenas de famílias de forma digna.\n\nUm dos exemplos mais recentes é o Edifício Segadas Viana, antigo prédio do INSS no bairro de Santo Antônio, ocupado desde 2021 por 120 famílias ligadas a movimentos sociais.\n\nApós um acordo entre o Governo de Pernambuco e o INSS, o Estado abriu um chamamento público para o projeto de retrofit e anunciou a destinação do imóvel à habitação de interesse social pelo programa Morar Bem PE.",
+    imagem: pendente(
+      'imagem de "Moradia e reocupação: exemplos possíveis" no capítulo 6 (quadriculado no Figma: 510 × 436 no Desktop), Design',
+    ),
+  },
+  semExpulsar: {
+    titulo: "Revitalizar sem expulsar",
+    texto:
+      "Apesar disso, revitalizar também exige cuidado com os efeitos dessas transformações.\n\nEspecialistas em retrofit para habitação social já alertam que, sem regras claras, o próprio processo pode se tornar uma nova frente da especulação imobiliária e da pressão sob os preços do entorno imediato.",
+    imagem: pendente(
+      'imagem de "Revitalizar sem expulsar" no capítulo 6 (quadriculado no Figma: 510 × 234 no Desktop), Design',
+    ),
+  },
+  recife: {
+    titulo: "O futuro que queremos para Recife",
+    texto:
+      "O futuro do Recife, portanto, não precisa significar apagar o que existe para construir algo novo.\n\nPode significar olhar para os espaços que já estão ali, reconhecer suas histórias e encontrar formas de devolvê-los à cidade.\n\nPorque revitalizar não é apenas reformar prédios.\n\nÉ decidir quem terá direito de viver, circular, trabalhar, criar e construir novas histórias dentro deles.",
+    imagem: pendente(
+      'imagem de "O futuro que queremos para Recife" no capítulo 6 (quadriculado no Figma: 474 × 416 no Desktop), Design',
+    ),
+    poste: {
+      arquivo: ilustracaoPosteDuplo,
+      alt: "Desenho em traço de um poste de iluminação antigo com duas luminárias.",
+      ...creditoEquipe,
     },
   },
 };

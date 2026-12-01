@@ -1,20 +1,21 @@
-import type { Pendente } from "../../types/content";
-
 interface PendenciaApuracaoProps {
-  pendencia: Pendente;
+  /** Texto final do componente "Pendência de apuração" do Figma (ADR-023). */
+  texto: string;
   className?: string;
+  /** Corpo do texto por breakpoint (o depoimento do Teatro fica em 12px também no Tablet). */
+  classeTamanho?: string;
 }
 
 export function PendenciaApuracao({
-  pendencia,
+  texto,
   className = "",
+  classeTamanho = "text-12 md:text-14",
 }: PendenciaApuracaoProps) {
   return (
     <p
-      data-pendente
-      className={`bg-papel-100 px-2 py-1 font-ibm-plex-mono text-14 leading-apuracao whitespace-pre-line text-ferrugem-700 ${className}`}
+      className={`bg-papel-100 px-2 py-1 font-ibm-plex-mono leading-apuracao whitespace-pre-line text-ferrugem-700 ${classeTamanho} ${className}`}
     >
-      {pendencia.descricao}
+      {texto}
     </p>
   );
 }

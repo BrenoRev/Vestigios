@@ -2,10 +2,8 @@
 
 > Todo agente lê este arquivo no início e o atualiza ao fim de cada tarefa. Manter curto e atual; histórico fica no Git e em `decisions.md`.
 
-**Fase atual:** 2, Figma e design tokens, concluída (ADR-017 e ADR-018); aguardando confirmação do responsável para a Fase 3 (layout base).
-**Última atualização:** 2026-11-27
-
-> **Esta cópia está na branch `prototipo/mapa-mock`, que é SÓ DE PROTÓTIPO e nunca vai para a `main`** (sem push, PR, merge ou Vercel, por ordem do responsável). Ela tem dados fictícios em `src/prototipo/mapa-mock.ts`.
+**Fase atual:** 4, com o redesenho do Figma de 2026-12-01 (ADR-023) implementado por completo na branch `feat/redesenho` (fila `.memory/fila-redesenho.md`, unidades 1 a 15). Próximo: PR, revisão e Fase 5.
+**Última atualização:** 2026-12-01
 
 ## Feito
 
@@ -30,31 +28,38 @@
 - Histórico da `main` reescrito em 2026-11-11 sem `Co-Authored-By` (force push autorizado, ruleset religado). Quem clonou antes precisa de `git fetch && git reset --hard origin/main`.
 - Fase 2 (parcial): `.fig` exportado pelo Design lido sem o MCP; `DESIGN_SYSTEM.md` e `.memory/figma_specs.md` preenchidos; tokens de cor (40 primitivas, 6 temas, 5 de dado) e espaço (10) em `tokens.css`; contraste WCAG calculado. ADR-017.
 - Fase 2 (decisões): as 12 decisões foram tomadas por delegação do responsável (ADR-018). `tokens.css` com famílias, raios, breakpoints `md`/`lg`, cores padrão removidas e troca de tema por `data-tema`; `fonts.css` com 16 pesos em 5 famílias; MCP lendo a cópia de trabalho do Figma. Verificado em página de teste.
-- Fases 3 e 4 (página inicial): Container, Navbar, Botão (temas A a F), Logo, Texto, marcadores de pendência e as quatro seções, com tokens de tipografia e efeitos (ADR-019). Medidas de Tablet e Mobile do Guia lidas do `.fig` porque o MCP do Figma bateu no limite de chamadas.
+- Fases 3 e 4 (primeira página inicial, ADR-019): Container, Navbar, Botão (temas A a F), Logo, Texto, marcadores de pendência e as quatro seções. Substituída pelo redesenho (ADR-023); a Navbar ficou só no `/prototipo/mapa`.
 - `.claude/` com 6 skills (extrair-design-tokens, implementar-secao, registrar-fonte, registrar-decisao, entregar-tarefa, fechamento) e 3 agentes de revisão (revisor-editorial, revisor-tecnico, revisor-fidelidade). ADR-010.
 
-- Textos oficiais do Jornalismo na página inicial (ADR-022): 1ª Matéria, Quebra e Guia confirmados; novas seções Valdemar, Casarão, Ribamar, Quem pode agir e O futuro usando o componente `Materia`. Pendências de fonte em `docs/fontes.md`.
+- Textos oficiais do Jornalismo na página inicial (ADR-022). O redesenho trocou esse texto pelo do Figma (ADR-023, adendo); as matérias antigas ficaram sem uso em `src/content/materias.ts` e `primeiraMateria` (decisão do responsável, ver fila, unidade 15).
 
 ## Em andamento
 
-- **Protótipo do mapa (branch `prototipo/mapa-mock`, commits locais, sem push nem PR):** rota `/prototipo/mapa` (lazy, 82 KB gzip) com mapa SVG pré-processado (`scripts/gerar-mapa-prototipo.mjs`: 94 bairros e 42 corpos d'água ≥ 2 ha da Prefeitura, fora do Git), 6 prédios reais com atributos fictícios, filtros Todos/situação, enquadramentos Recife/Centro, página inteira no tema claro C sobre `bg-pagina` (pedido do responsável, contra o "B · Mapa (noite)" do Fundamentos), abas e ficha, legenda, tabela acessível, Navbar e aviso "DADOS FICTÍCIOS — PROTÓTIPO". Marcador, Filtro e Aba seguem os PNGs exportados do Figma (`~/Downloads/Vestigio — Deterioração do Recife*.zip`), conferidos por `revisor-fidelidade` e `revisor-tecnico` (2026-11-16). O MCP do Figma conecta, mas recusa leitura: a conta tem só assento View. Decisões técnicas e de design em ADR-021 (só nesta branch); escolhas sem Figma listadas no fim do ADR-021 e no `DESIGN_SYSTEM.md`, para levar ao Design.
-  - **2026-11-23, mapa interativo (não commitado):** mapa maior (2/3 da largura no `lg`), zoom/arrasto/pinça, indicadores fictícios por bairro em coroplético (taxa) ou círculos (contagem), linha do tempo 2012–2026 com play, dica ao passar o cursor, painel do bairro com série, ranking e tabela dos bairros. Prédios viraram camada que liga e desliga; o marcador abre a ficha. `MapaPredios` foi substituído por `MapaInterativo`; `AbaPredio` ficou sem uso. Decisões no adendo de 2026-11-23 do ADR-021. Verificado: `npm run verificar`, `format:check` e capturas em 1440 px e 390 px (toque e movimento reduzido). Depois, no mesmo dia, virou tela cheia com cartões que abrem no clique (adendo "tela cheia" do ADR-021). Pendente: rodar `revisor-tecnico` e `revisor-fidelidade`; levar ao Design a lista de escolhas sem Figma do adendo.
-
-- Página inicial completa (Navbar, Hero, 1ª Matéria, Quebra, Guia de Leitura) nos três tamanhos, com o texto do Figma como provisório (ADR-019), na branch `feat/pagina-inicial`.
+- **Redesenho do Figma concluído (branch `feat/redesenho`, ADR-023), commits locais, sem push:** o Design refez a página principal e criou páginas para Teatro (com 4 subpáginas), Casarão e Ribamar. Ferramentas sem MCP em `scripts/` (`fig-extrair`, `fig-no`, `fig-svg`, `comparar-tela`, `textura-*`); o agente `implementador-figma` seguiu a fila em `.memory/fila-redesenho.md`, que guarda, por unidade, o que entrou, a diferença de altura medida e as notas para Design e Jornalismo.
+  - Commits por unidade: 1 tokens (`12f3974`), 2 Hero e navegação (`5d34632`), 3 Cap. 1 (`3fd6eda`), 4 Quebra poética (`458be23`), 5 Guia de Leitura (`5f600f5`), 6 Cap. 3 (`e0847c7`), 7 Cap. 4 (`87c05dc`), 8 Cap. 5 (`7221eae`), 9 Cap. 6 (`afc997b`), 10 Rodapé (`0fda658`), 11 Casarão da Várzea (`443d8f8`), 12 Igreja São José do Ribamar (`72c8f8f`), 13 abertura do Teatro (`ccae8b4`), 14 subpáginas do Teatro (`fb6c0c8` Por trás das cortinas, `154525e` O primeiro incêndio, `615e171` Do apogeu à ruína, `b2f03e5` quebras dos títulos, `ddfb38b` O futuro do Valdemar), 15 limpeza (`904f7fa`). Ajustes no caminho: Newsreader variável (`61e6111`, ADR-024), ícones do guia (`b7bcde8`), scripts das texturas (`0e6bfa1`), Public Sans Light (`6e10497`), IBM Plex Mono ExtraLight (`0e5ce35`), itálicos e nome do historiador no Ribamar (`d1ef5ce`).
+  - Rotas: `/` e `/historias/<slug>` (Casarão, Ribamar, Teatro e as quatro subpáginas do Teatro), com `lazy` dentro do layout `Raiz`. Diferença de altura contra as PNGs: 0 a 3px na maior parte das unidades; o que sobra vem do que ficou de fora por proibição editorial (Ribamar, abertura do Teatro) ou dos nomes reais no rodapé. Painéis em `figma/comparacoes/` (fora do Git).
+  - Conferência final (unidade 15): `/`, as três histórias e uma subpágina do Teatro em 360 e 1024, sem rolagem horizontal e sem erro de console; os cartões do Cap. 4 levam às três histórias.
+- **Mapa com dados fictícios na `main`:** os PRs #14 e #15 levaram `/prototipo/mapa` para a produção, contra o que o ADR-021 previa. O protótipo do mapa (`src/prototipo/`, `PrototipoMapa`, `MapaDosDados`, componentes ui do mapa e a `Navbar`) não foi tocado no redesenho.
 
 ## Bloqueado por decisão
 
-- **Design (confirmar, não bloqueia):** lista de exceções de tipografia e de espaço em `DESIGN_SYSTEM.md`; Selo de estatuto para `imprensa`; Space Grotesk em 2 textos de componentes; destino do botão "Explorar o Mapa"; correspondência entre capítulos e temas; as 6 cores fora das variáveis.
-- **Jornalismo (bloqueia o fechamento):** a frase do Hero afirma que o esvaziamento "não é acidente" (regra editorial 2); todas as cifras das telas precisam de fonte e ano em `docs/fontes.md`; rótulos da Navbar e textos das telas são só referência de layout. Detalhes em `figma_specs.md`, seção Alertas editoriais.
+Detalhes de cada ponto na seção "Notas para o Design e o Jornalismo" de `.memory/fila-redesenho.md`.
+
+- **Fotos (Design e Jornalismo):** todas as fotos que o Figma mostra como quadriculado entram como `EspacoReservado` com `pendente(...)` (página inicial, Casarão, Ribamar e Teatro); faltam as fotos com crédito e licença. As fotos dos fundos dos cartões e cabeçalhos do Teatro vieram com nome de arquivo da web e precisam de origem confirmada.
+- **E-mails da equipe (responsável):** o rodapé mostra só os nomes do README; os e-mails ficam `pendente` em `src/content/rodape.ts`.
+- **Destinos de botões (Design):** "Destroço em Dados" (Cap. 3) e "Enviar contribuição por email" (rodapé) não têm destino no Figma e entraram sem ação; rótulo dos cartões do Cap. 4 ("Conheça sua História" × "Começar a leitura").
+- **Grafias e trechos para o Jornalismo (bloqueia o fechamento):** textos transcritos literalmente do Figma com erro provável ("Do apogéu à ruina:", "Desapropiação", "O vestigios", "Jorge Souza" × "Jorge de Souza" etc.), a nota de apuração no texto do Ribamar, o que ficou de fora por proibição editorial (restos do Casarão no Ribamar, legenda da Rua da Guia e citação atribuída a Lorena Barlavento no Teatro) e as legendas "Lorem ipsum set" do Teatro.
+- **Fontes em `docs/fontes.md` (Jornalismo, bloqueia o fechamento):** cifras sem ano ("R$ 346.000.000"), datas, nomes, falas e matérias de imprensa de todas as páginas precisam de registro com URL e data de acesso.
+- **Mapa fictício na `main` (responsável):** decidir se `/prototipo/mapa` sai da produção; junto, o destino de `ui/AbaPredio.tsx` (sem uso) e da `Navbar`.
+- **Conteúdo e tokens sem uso (responsável):** `src/content/materias.ts` e `primeiraMateria` ficaram como referência; 8 tokens de `tokens.css` sem uso listados na fila (unidade 15).
 - **Configuração do projeto na Vercel:** confirmar que o Framework Preset é Vite, o Build Command é `npm run build`, o Output é `dist` e a versão de Node é compatível com `.nvmrc` (22). Não foi possível conferir daqui (CLI da Vercel deslogado).
-- **URL de produção:** o subdomínio `vestigios.vercel.app` pertence a outro projeto da Vercel (outro site). O responsável indicou `vestigios-2jqhu9vgh-brenorevs-projects.vercel.app`, agora usado nas docs e no About. Esse é um endereço de deploy específico (não acompanha deploys novos) e está atrás do login da Vercel (Deployment Protection). Falta definir um domínio de produção estável e público em Settings → Domains, e depois atualizar README, CLAUDE.md e o About.
-- **Mapas e gráficos:** técnica ou biblioteca, decidida por quem for implementar os mapas, depois de ver o protótipo.
+- **URL de produção:** o subdomínio `vestigios.vercel.app` pertence a outro projeto da Vercel. O endereço usado nas docs (`vestigios-2jqhu9vgh-brenorevs-projects.vercel.app`) é de um deploy específico e está atrás do login da Vercel; falta um domínio de produção estável e público em Settings → Domains, e depois atualizar README, CLAUDE.md e o About.
+- **Mapas e gráficos:** técnica ou biblioteca, decidida por quem for implementar os mapas.
 - **Página 404:** não está no Figma.
 - **Varredura de `.md` pelo Tailwind:** o v4 lê os `.md` do projeto e emite tokens citados neles; avaliar `@source not` (ver ADR-017).
 
 ## Próximo passo
 
-0. Revisar a PR da página inicial. Depois: Design confirma os pontos do ADR-019 (capítulos 4 a 6 no Mobile, ícones, Navbar fixa, foco); Jornalismo troca cada `provisorio(...)` por texto confirmado e registra as fontes (`docs/fontes.md`); o fechamento liga `BLOQUEIA_PRODUCAO`.
-
-1. Fase 5 (fechamento) depois que Jornalismo e Design resolverem os pontos acima.
-2. Levar a lista de exceções ao Design e os alertas editoriais ao Jornalismo.
+1. Abrir a PR de `feat/redesenho` para a `main` (com autorização do responsável para o push) e revisar com os agentes `revisor-tecnico`, `revisor-editorial` e `revisor-fidelidade`.
+2. Levar as notas da fila ao Design e ao Jornalismo; o Jornalismo registra as fontes e decide os trechos de fora.
+3. Fase 5 (fechamento): zerar `pendente(...)` e `provisorio(...)`, ligar `BLOQUEIA_PRODUCAO` e conferir tela a tela.
