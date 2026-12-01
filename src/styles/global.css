@@ -22,6 +22,10 @@
   width: 1.5px;
 }
 
+@utility largura-2-5 {
+  width: 2.5px;
+}
+
 @utility rolagem-oculta {
   scrollbar-width: none;
 

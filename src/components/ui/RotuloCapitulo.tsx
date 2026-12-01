@@ -10,7 +10,7 @@ interface RotuloCapituloProps {
 export function RotuloCapitulo({ texto, className = "" }: RotuloCapituloProps) {
   return (
     <p
-      className={`font-ibm-plex-mono leading-none whitespace-pre ${className}`}
+      className={`font-ibm-plex-mono leading-none whitespace-pre-wrap ${className}`}
     >
       <span aria-hidden className="font-bold text-laranja-400">
         {TRAVESSAO}

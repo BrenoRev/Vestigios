@@ -65,6 +65,7 @@ export interface ConteudoQuebra {
 
 export interface Cabecalho {
   titulo: Texto;
+  /** Parágrafos separados por linha em branco, como no frame. */
   paragrafos: readonly Texto[];
 }
 
@@ -74,7 +75,7 @@ export interface Conceito {
 }
 
 export interface Estatistica {
-  numero: Texto;
+  numero: string;
   unidade?: string;
   legenda: Texto;
 }
@@ -85,15 +86,9 @@ export interface Etapa {
 }
 
 export interface Instituicao {
-  esfera: Texto;
+  esfera: string;
   nome: string;
   logo: Pendente;
-}
-
-export interface Destaque {
-  titulo: Texto;
-  texto: Texto;
-  icone: Pendente;
 }
 
 export interface ConteudoGuia {
@@ -101,6 +96,9 @@ export interface ConteudoGuia {
   rotulo: string;
   titulo: string;
   introducao: string;
+  /** Nome acessível do botão "Expandir / Recolher" de cada capítulo do guia. */
+  expandir: string;
+  recolher: string;
   prediosHistoricos: {
     cabecalho: Cabecalho;
     imagem: Pendente;
@@ -120,8 +118,9 @@ export interface ConteudoGuia {
       titulo: Texto;
       introducao: Texto;
       etapas: readonly Etapa[];
+      ilustracao: Imagem;
     };
-    destaque: Destaque;
+    destaque: Conceito;
   };
   protecao: {
     cabecalho: Cabecalho;
@@ -134,7 +133,8 @@ export interface ConteudoGuia {
   duracao: {
     cabecalho: Cabecalho;
     estatisticas: readonly Estatistica[];
-    pendencia: Pendente;
+    /** Texto do componente "Pendência de apuração" do frame. */
+    apuracao: string;
   };
   panorama: {
     cabecalho: Cabecalho;
@@ -147,13 +147,14 @@ export interface ConteudoGuia {
       titulo: string;
       observacao: Texto;
       estatisticas: readonly Estatistica[];
-      pendencia: Pendente;
+      apuracao: string;
     };
     custo: {
       titulo: string;
-      imagem: Pendente;
+      foto: Imagem;
+      /** No Desktop as quebras de linha são as do frame; nos outros tamanhos o texto corre. */
       texto: Texto;
-      pendencia: Pendente;
+      apuracao: string;
     };
   };
 }

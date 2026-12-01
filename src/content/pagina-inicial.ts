@@ -7,6 +7,8 @@ import type {
   ConteudoQuebra,
   ItemNavegacao,
 } from "../types/pagina-inicial";
+import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.webp?responsiva";
+import ilustracaoCaminhoDoTombamento from "../assets/images/ilustracao-caminho-do-tombamento.webp?responsiva";
 import ilustracaoFachada from "../assets/images/ilustracao-fachada-em-ruina.webp?responsiva";
 import ilustracaoPoste from "../assets/images/ilustracao-poste.webp?responsiva";
 import papelRasgadoVertical from "../assets/textures/papel-rasgado-vertical.webp?responsiva";
@@ -149,14 +151,18 @@ export const quebra: ConteudoQuebra = {
   },
 };
 
-const iconePendente = pendente("ícone do conceito, Design");
+const iconePendente = pendente(
+  "ícone do conceito (quadrado vazio no Figma), Design",
+);
 
 export const guia: ConteudoGuia = {
   alvo: "guia-de-leitura",
-  rotulo: "Guia de Leitura",
+  rotulo: "Capítulo 2: Guia de Leitura",
   titulo: "Conceitos importantes para entender esta reportagem",
   introducao:
-    "Antes de seguir com a leitura, vale parar em alguns conceitos que ajudam a entender tudo o que vem depois.",
+    "Antes de seguir com a leitura, vale conhecer alguns conceitos que ajudam a entender o que vem pela frente.",
+  expandir: "Expandir",
+  recolher: "Recolher",
 
   prediosHistoricos: {
     cabecalho: {
@@ -171,13 +177,13 @@ export const guia: ConteudoGuia = {
       ],
     },
     imagem: pendente(
-      "imagem do capítulo 1 (231 × 332 no Desktop), com crédito e licença; Design e Jornalismo",
+      "imagem do capítulo 1 do guia (quadriculado no Figma: 231 × 332 no Desktop), Design",
     ),
     conceitos: [
       {
         titulo: "Memória e Identidade",
         texto:
-          "Mostram como as pessoas viviam, trabalhavam e se relacionavam em cada época.",
+          "Mostram como as pessoas viviam, trabalhavam e se relacionam em cada época;",
       },
       {
         titulo: "Valor arquitetônico",
@@ -197,21 +203,21 @@ export const guia: ConteudoGuia = {
       titulo: ["O que é ", sublinhado("deterioração"), "?"],
       paragrafos: [
         [
-          "Deterioração é o processo em que algo passa de um estado bom ou íntegro para um estado pior: sofre ",
-          negrito("dano, desgaste ou perda de qualidade."),
+          "Deterioração é o processo em que algo passa de um estado íntegro para um estado pior, sofrendo ",
+          negrito("danos, desgaste ou perda de qualidade."),
         ],
         "Nesta reportagem, a palavra aparece em dois sentidos:",
       ],
     },
     sentidos: [
       {
-        titulo: "Dano material ou físico",
+        titulo: "Material Ou Física",
         texto:
           "Desgaste, estrago ou apodrecimento de estruturas pelo uso ou pela ação do tempo, como infiltrações, rachaduras e telhados que cedem.",
         icone: iconePendente,
       },
       {
-        titulo: "Declínio figurado",
+        titulo: "Figurado",
         texto:
           "Estado de decadência de uma região, de uma instituição ou de uma sociedade, que perde vida, gente e função.",
         icone: iconePendente,
@@ -238,9 +244,9 @@ export const guia: ConteudoGuia = {
       titulo: ["O que muda quando um imóvel é ", negrito("tombado?")],
       efeitos: [
         {
-          titulo: ["Objetivo: mais ", sublinhado("proteção")],
+          titulo: ["Objetiva mais ", sublinhado("proteção")],
           texto:
-            "O tombamento impede a destruição, a demolição, a mutilação ou a descaracterização do bem, para que as próximas gerações também possam conhecê-lo.",
+            "O tombamento impede a destruição, demolição, mutilação ou descaracterização do bem.",
           icone: iconePendente,
         },
         {
@@ -265,7 +271,7 @@ export const guia: ConteudoGuia = {
         {
           titulo: [sublinhado("Sem autorização"), ", nada acontece"],
           texto:
-            "Qualquer reforma, restauração, pintura ou modificação precisa de autorização prévia do órgão responsável.",
+            "Reformas, restaurações, pinturas e modificações precisam de autorização do órgão responsável.",
           icone: iconePendente,
         },
         {
@@ -273,7 +279,7 @@ export const guia: ConteudoGuia = {
           texto: [
             "Em regra, não há indenização, ",
             negrito("pois o proprietário não perde o bem."),
-            " A exceção é quando existe prejuízo anormal e comprovado.",
+            "\nA exceção é quando existe prejuízo anormal e comprovado.",
           ],
           icone: iconePendente,
         },
@@ -285,7 +291,7 @@ export const guia: ConteudoGuia = {
         "Na esfera federal, o Decreto-Lei nº 25, de 1937, define o caminho:",
       etapas: [
         {
-          titulo: "Abertura de Processo",
+          titulo: "Abertura de\nProcesso",
           paragrafos: [
             [
               "O ",
@@ -296,7 +302,7 @@ export const guia: ConteudoGuia = {
           ],
         },
         {
-          titulo: "Notificação do proprietário",
+          titulo: "Notificação do\nproprietário",
           paragrafos: [
             "O proprietário recebe a notificação e tem 15 dias para concordar ou contestar.",
           ],
@@ -322,12 +328,16 @@ export const guia: ConteudoGuia = {
           ],
         },
       ],
+      ilustracao: {
+        arquivo: ilustracaoCaminhoDoTombamento,
+        alt: "Caminho sinuoso que liga cinco ícones circulares: uma lupa sobre uma casa, um calendário com relógio, setas de decisão entre um visto e um xis, um livro aberto e um sinal de alerta.",
+        ...creditoEquipe,
+      },
     },
     destaque: {
       titulo: "A proteção começa antes da decisão final",
       texto:
-        "O tombamento provisório já produz os mesmos efeitos de proteção do definitivo. Isso significa que a proteção começa assim que o proprietário recebe a notificação, sem precisar esperar o fim da análise.",
-      icone: iconePendente,
+        "O tombamento provisório já produz os mesmos efeitos de proteção do definitivo.\nIsso significa que a proteção começa assim que o proprietário recebe a notificação, sem precisar esperar o fim da análise.",
     },
   },
 
@@ -340,20 +350,20 @@ export const guia: ConteudoGuia = {
     },
     instituicoes: [
       {
-        esfera: [sublinhado("Federal")],
+        esfera: "Federal",
         nome: "Iphan",
-        logo: pendente("logo do Iphan, com licença de uso; Design"),
+        logo: pendente("logo do Iphan (quadriculado no Figma), Design"),
       },
       {
-        esfera: [sublinhado("Estadual")],
+        esfera: "Estadual",
         nome: "Fundarpe",
-        logo: pendente("logo da Fundarpe, com licença de uso; Design"),
+        logo: pendente("logo da Fundarpe (quadriculado no Figma), Design"),
       },
       {
-        esfera: [sublinhado("Municipal")],
+        esfera: "Municipal",
         nome: "Prefeitura",
         logo: pendente(
-          "logo da Prefeitura do Recife, com licença de uso; Design",
+          "logo da Prefeitura do Recife (quadriculado no Figma), Design",
         ),
       },
     ],
@@ -367,7 +377,7 @@ export const guia: ConteudoGuia = {
       negrito("por conta própria."),
     ],
     imagem: pendente(
-      "imagem do capítulo 4 (837 × 268 no Desktop), com crédito e licença; Design e Jornalismo",
+      "imagem do capítulo 4 do guia (quadriculado no Figma: 837 × 268 no Desktop), Design",
     ),
     impasse: [
       "É aqui que nasce um dos maiores impasses desta reportagem: ",
@@ -378,16 +388,14 @@ export const guia: ConteudoGuia = {
 
   duracao: {
     cabecalho: {
-      titulo: [sublinhado("Quanto tempo dura"), " um tombamento?"],
-      paragrafos: [
-        "O decreto fixa prazos curtos para cada etapa, mas não limita a duração total. Na prática, a análise pode durar anos. Dois casos mostram o tamanho da espera:",
-      ],
+      titulo: [sublinhado("Quanto tempo dura"), "\num tombamento?"],
+      paragrafos: ["Uma dimensão do problema aparece nos números:"],
     },
     estatisticas: [
       {
         numero: "23",
         unidade: "anos",
-        legenda: "Processo em trâmite de um imóvel em São Paulo",
+        legenda: "Processo em tramite\nde um imóvel em São Paulo",
       },
       {
         numero: "18",
@@ -395,9 +403,8 @@ export const guia: ConteudoGuia = {
         legenda: "Espera de um terreiro na Bahia",
       },
     ],
-    pendencia: pendente(
+    apuracao:
       "[Não encontramos um prazo médio oficial para os processos no Recife.]",
-    ),
   },
 
   panorama: {
@@ -406,9 +413,7 @@ export const guia: ConteudoGuia = {
         sublinhado("Quantos prédios"),
         " vivem essa situação no Recife?",
       ],
-      paragrafos: [
-        "Quatro recortes ajudam a dimensionar a situação: o que a cidade protege, o que está abandonado, o que corre risco de cair e o que a espera custa. Cada levantamento usou um recorte diferente, por isso os números não se somam.",
-      ],
+      paragrafos: [],
     },
     protegidos: {
       titulo: "Prédios protegidos",
@@ -430,7 +435,7 @@ export const guia: ConteudoGuia = {
     foraDaConta: {
       titulo: "E os que não estão nessa conta?",
       observacao: [
-        "Só no bairro de Santo Antônio, um levantamento da ONG Habitat para a Humanidade identificou ",
+        "só no bairro de Santo Antônio, um levantamento da ONG Habitat para a Humanidade identificou\n",
         negrito("42 imóveis sem uso"),
       ],
       estatisticas: [
@@ -447,31 +452,33 @@ export const guia: ConteudoGuia = {
           legenda: [
             "Imóveis do centro com",
             negrito(" risco estrutural alto ou muito alto. "),
-            "Segundo a Defesa Civil em 2025.",
+            "Segundo a defesa civil em 2026",
           ],
         },
       ],
-      pendencia: pendente(
+      apuracao:
         "[Os números vêm de levantamentos com recortes diferentes e não devem ser somados.]",
-      ),
     },
     custo: {
       titulo: "O que a espera custa?",
-      imagem: pendente(
-        "foto da demolição na Rua da Guia (454 × 331 no Desktop), crédito e licença; Jornalismo",
-      ),
+      foto: {
+        arquivo: fotoDemolicaoRuaDaGuia,
+        alt: "Registro da demolição do edifício localizado na Rua da Guia, no Bairro do Recife: um prédio de vários andares parcialmente derrubado ao lado de um guindaste amarelo.",
+        credito: "AC Demolidora",
+        licenca: "Uso autorizado, confirmado pelo responsável em 2026-12-01",
+        acervo: "AC Demolidora",
+      },
       texto: [
-        "O edifício nº 88 da Rua da Guia, no Bairro do Recife, passou ",
+        "O edifício nº 88 da Rua da Guia, \nno Bairro do Recife, passou ",
         negrito(
-          "mais de 20 anos abandonado e dez sob monitoramento da Defesa Civil",
+          "mais de \n20 anos abandonado e dez sob monitoramento da Defesa Civil",
         ),
-        ", até a ",
+        ", \naté a ",
         negritoSublinhado("demolição"),
-        " começar, em junho de 2022.",
+        " começar, em \njunho de 2022.",
       ],
-      pendencia: pendente(
-        "[Registro da demolição do edifício localizado na Rua da Guia, no Bairro do Recife.\n\nCrédito: a confirmar.]",
-      ),
+      apuracao:
+        "[Registro da demolição do edifício localizado na Rua da Guia, no Bairro do Recife.\n\nCrédito: AC Demolidora.]",
     },
   },
 };
