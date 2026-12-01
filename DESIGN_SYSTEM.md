@@ -224,7 +224,7 @@ Servidas por `@fontsource` (latim, `font-display: swap`), licença OFL-1.1 em to
 | Token                     | Família                                        | Pesos carregados        |
 | ------------------------- | ---------------------------------------------- | ----------------------- |
 | `--font-ibm-plex-mono`    | IBM Plex Mono                                  | 300, 400, 500, 600, 700 |
-| `--font-public-sans`      | Public Sans                                    | 400, 500, 600, 700      |
+| `--font-public-sans`      | Public Sans                                    | 300, 400, 500, 600, 700 |
 | `--font-work-sans`        | Work Sans                                      | 500, 600, 700           |
 | `--font-newsreader`       | Newsreader Variable (opsz automático, ADR-024) | 200 a 800               |
 | `--font-dm-serif-display` | DM Serif Display                               | 400                     |

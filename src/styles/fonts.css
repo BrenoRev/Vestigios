@@ -9,6 +9,7 @@
 /* Variável com eixo de tamanho óptico: o Figma usa opsz automático (ADR-024). */
 @import "@fontsource-variable/newsreader/opsz.css";
 
+@import "@fontsource/public-sans/latin-300.css";
 @import "@fontsource/public-sans/latin-400.css";
 @import "@fontsource/public-sans/latin-500.css";
 @import "@fontsource/public-sans/latin-600.css";
