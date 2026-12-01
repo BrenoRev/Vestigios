@@ -1,0 +1,66 @@
+# Fila do redesenho (Figma de 2026-12-01)
+
+> Lida e atualizada pelo agente `implementador-figma` (ADR-023). Uma unidade por vez, na ordem; marque `[~]` ao começar e `[x]` ao terminar, com o commit. Problema que trave a unidade: `[!]` e o motivo em uma linha.
+
+## Fontes do redesenho
+
+- `figma/Vestigio — Deterioração do Recife.fig`: cópia local de 2026-12-01 (fora do Git). Extraia com `node scripts/fig-extrair.mjs` → `figma/extraido/` (canvas, imagens, blobs).
+- `figma/prototipo/*.png`: exportações 1x dos frames (tabela abaixo). Algumas vêm com fundo transparente; a cor de fundo sai do `fig-no`.
+- `figma/Vestigio — Deterioração do Recife/*.png`: componentes (Menu Navegação, Botões, Acordeon, Texto expandido, Pendência de apuração, Menu páginas internas, Selo, Filtro, Aba, Marcador).
+- Ferramentas: `scripts/fig-no.mjs` (medidas e textos), `scripts/fig-svg.mjs` (vetor → SVG), `scripts/comparar-tela.mjs` (Chrome headless: Figma | site | diferença).
+- Página `2:2` "📐 Prototipação". Ilustrações soltas na página `0:1`; componentes na `2:3`.
+
+## Página principal (`/`), frame `275:3180` "Main"
+
+| Unidade                                  | Desktop 1024                                          | Tablet 768                                          | Mobile 360                                                 |
+| ---------------------------------------- | ----------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------- |
+| Hero                                     | `2:57` · `Hero Section-2.png`                         | `189:688` · `Hero Section-1.png`                    | `189:694` · `Hero Section.png`                             |
+| Cap. 1 "Uma cidade em deterioração"      | `189:591` · `1ª Matéria-2.png`                        | `189:754` · `1ª Matéria-1.png`                      | `217:535` · `Uma cidade em deterioração.png`               |
+| Quebra poética                           | `217:685` · `Quebra poética-2.png`                    | `245:1567` · `Quebra poética-1.png`                 | `245:1579` · `Quebra poética.png`                          |
+| Cap. 2 Guia de Leitura                   | `35:612` · `Guia de Leitura-2.png`                    | `234:848` · `Guia de Leitura-1.png`                 | `241:159` · `Guia de Leitura.png`                          |
+| Cap. 3 "O que está por trás das ruínas?" | `245:1732` · `O que está por trás das ruínas_.png`    | `138:168` · `Frame-18.png`                          | `245:1726` · `O que está por trás das ruinas.png`          |
+| Cap. 4 "Três histórias uma mesma cidade" | `247:16323` · `Três histórias uma mesma cidade-2.png` | `247:16254` · `…-1.png`                             | `247:16361` · `Três histórias uma mesma cidade.png`        |
+| Cap. 5 "Quem pode mudar esse cenário?"   | `247:16541` · `Quem pode mudar esse cenário-4.png`    | `275:4178` · `…-2.png`                              | `275:4248` · `Quem pode mudar esse cenário.png`            |
+| Cap. 6 "O futuro que queremos"           | `275:4858` · `Quem pode mudar esse cenário-5.png`     | `275:6806` · `…-3.png`                              | `275:7890` · `…-1.png`                                     |
+| Rodapé                                   | `275:9333` · `Hero Section-3.png`                     | `278:546` · `01 • Fluxo editorial — Tablet 768.png` | `278:494` · `01 • Fluxo editorial — Mobile 360.png`        |
+| Menu mobile aberto                       | —                                                     | —                                                   | `217:508` · `Menu Navegação - Mobile.png`; botão `217:348` |
+
+Página inteira: `7:5` (Desktop), `7:4` (Tablet), `7:3` (Mobile); visão geral em `Main.png`.
+
+## Páginas das histórias
+
+Rotas decididas no ADR-023: `/historias/<slug>`.
+
+| Página                                                               | Desktop 1024                   | Tablet 768                          | Mobile 360                          |
+| -------------------------------------------------------------------- | ------------------------------ | ----------------------------------- | ----------------------------------- |
+| Casarão da Várzea `/historias/casarao-da-varzea`                     | `257:439` · `Frame-3.png`      | `257:440` · `Frame-4.png`           | `257:441` · `Frame-5.png`           |
+| Igreja São José do Ribamar `/historias/igreja-sao-jose-do-ribamar`   | `275:3183` · `Frame.png`       | `275:3285` · `Frame-1.png`          | `275:3371` · `Frame-2.png`          |
+| Teatro Valdemar de Oliveira `/historias/teatro-valdemar-de-oliveira` | `187:73` · `Teatro - Desk.png` | `247:12531` · `Teatro - Tablet.png` | `247:14364` · `Teatro - Mobile.png` |
+| …/por-tras-das-cortinas                                              | `257:424` · `Frame-6.png`      | `267:984` · `Frame-14.png`          | `267:880` · `Frame-10.png`          |
+| …/o-primeiro-incendio                                                | `267:1063` · `Frame-7.png`     | `267:1195` · `Frame-15.png`         | `267:1131` · `Frame-11.png`         |
+| …/do-apogeu-a-ruina                                                  | `270:1613` · `Frame-8.png`     | `270:1705` · `Frame-16.png`         | `270:1658` · `Frame-12.png`         |
+| …/o-futuro-do-valdemar                                               | `274:2177` · `Frame-9.png`     | `274:2290` · `Frame-17.png`         | `274:2232` · `Frame-13.png`         |
+
+A Igreja do Ribamar repete a seção "Do movimento ao sumiço" no Desktop: implemente uma vez e anote para o Design.
+
+## Fila
+
+- [ ] 1. Tokens do redesenho: cores, tipos e espaços novos dos frames acima (variáveis do `.fig` e valores soltos) em `tokens.css` e `DESIGN_SYSTEM.md`.
+- [ ] 2. Hero e navegação (índice lateral do Desktop/Tablet, menu sanduíche do Mobile).
+- [ ] 3. Cap. 1 "Uma cidade em deterioração".
+- [ ] 4. Quebra poética.
+- [ ] 5. Cap. 2 Guia de Leitura (pode virar 5a, 5b… por bloco interno).
+- [ ] 6. Cap. 3 "O que está por trás das ruínas?".
+- [ ] 7. Cap. 4 "Três histórias uma mesma cidade" (cartões ligados às rotas das histórias).
+- [ ] 8. Cap. 5 "Quem pode mudar esse cenário?".
+- [ ] 9. Cap. 6 "O futuro que queremos para a cidade".
+- [ ] 10. Rodapé.
+- [ ] 11. Página do Casarão da Várzea.
+- [ ] 12. Página da Igreja São José do Ribamar.
+- [ ] 13. Página do Teatro Valdemar de Oliveira (abertura).
+- [ ] 14. Subpáginas do Teatro (quatro).
+- [ ] 15. Limpeza: remover da página inicial as seções antigas que o redesenho substituiu e componentes sem uso.
+
+## Notas para o Design e o Jornalismo
+
+(O agente acrescenta aqui o que o Figma não define, divergências e textos sem confirmação.)

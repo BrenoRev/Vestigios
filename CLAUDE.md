@@ -23,7 +23,7 @@ Em `.claude/` (ADR-010). Use a skill da etapa em vez de improvisar o fluxo:
 | `entregar-tarefa`       | Fechar qualquer tarefa: Definição de pronto, `agent_state.md`, commit, PR e checks.  |
 | `fechamento`            | Fase 5: checklist final antes da publicação.                                         |
 
-Agentes de revisão (só leem e apontam; não editam): `revisor-editorial` (proibições editoriais e rastreabilidade), `revisor-tecnico` (stack, tokens, performance, acessibilidade, comentários) e `revisor-fidelidade` (tela implementada contra o frame do Figma).
+Agentes de revisão (só leem e apontam; não editam): `revisor-editorial` (proibições editoriais e rastreabilidade), `revisor-tecnico` (stack, tokens, performance, acessibilidade, comentários) e `revisor-fidelidade` (tela implementada contra o frame do Figma). Para implementar: `implementador-figma`, que segue `.memory/fila-redesenho.md` uma unidade por vez e confere cada uma no Chrome em 360, 768 e 1024 (ADR-023).
 
 ## Contexto do produto
 
@@ -89,7 +89,7 @@ O Jornalismo fornece o conteúdo e **não edita o repositório**; um dev respons
 - **Cor:** utilitários semânticos de tema (`bg-fundo`, `text-texto`, `text-texto-suave`, `bg-superficie`, `bg-destaque`, `text-sobre-destaque`, `border-borda`) e as cores primitivas (`bg-terra-900`). Troque o tema com `data-tema="a1"` a `"c"` na seção (A1 é o padrão; o A2 não tem `border-borda`). As cores padrão do Tailwind foram removidas.
 - **Espaço e raio:** `p-espaco-5` quando o valor estiver na escala do Figma; senão o múltiplo de 4px do Tailwind (`p-2.5`). Raios: `rounded-raio-12` etc.
 - **Tipografia:** use `font-public-sans` e as demais famílias; a escala é criada junto de cada componente, lida do frame (`DESIGN_SYSTEM.md`, seção Tipografia). Só existem os breakpoints `md` (768) e `lg` (1024); a base é o Mobile (360).
-- **Figma:** o MCP lê a cópia de trabalho (`deTyWOTv6xMUkI0jWhaJPP`), não o original do Design; confira com o Design se o original mudou antes de cada fase.
+- **Figma:** a fonte de trabalho é a cópia local `figma/*.fig` (fora do Git), lida com `scripts/fig-extrair.mjs`, `fig-no.mjs` e `fig-svg.mjs`; a conferência visual usa `scripts/comparar-tela.mjs` (ADR-023). O MCP lê o original, mas tem cota baixa: use só para conferências pontuais. Peça ao Design um `.fig` novo quando o protótipo mudar.
 
 ## Orçamento de performance
 

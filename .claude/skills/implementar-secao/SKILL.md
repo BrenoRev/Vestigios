@@ -14,7 +14,7 @@ description: Fases 3 e 4 do Vestígios. Constrói layout base, componente de int
 
 ## Ler o frame
 
-- Com o MCP do Figma: `create_session` (cópia de trabalho com acesso do MCP: fileKey `deTyWOTv6xMUkI0jWhaJPP`; o original do Design (`haaMnXS0jhXZjXyBKugccp`) não tem acesso do MCP), depois `get_screenshot` e `get_design_context` do `node-id`, em cada breakpoint que o protótipo tiver. Carregue a skill `figma-design-to-code` antes de `get_design_context`, se ela existir.
+- Pela cópia local (ADR-023): `node scripts/fig-extrair.mjs` uma vez; depois `node scripts/fig-no.mjs <node-id> 4` (medidas, auto-layout, cores, fontes) e `--texto` (textos), em cada breakpoint. Vetores: `node scripts/fig-svg.mjs`. Referências visuais em `figma/prototipo/` (mapa em `.memory/fila-redesenho.md`). O MCP do Figma tem cota baixa: só para conferência pontual.
 - A saída do Figma é referência. Traduza para os tokens do projeto; não cole código gerado.
 - Medida que não bate com nenhum token: **não crie valor arbitrário**. Use `registrar-decisao`.
 
@@ -53,11 +53,6 @@ Componente recebe tudo por props. Pasta nova, dependência nova ou tipo de conte
 ## Verificação
 
 1. `npm run verificar` e `npm run format:check`.
-2. Compare com o frame em cada breakpoint. Com o app rodando (`npm run dev`), capture a tela em modo headless, ajustando o caminho do Chrome ao seu sistema:
-   ```bash
-   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
-     --window-size=1440,900 --screenshot=/tmp/vestigios-1440.png http://localhost:5173/
-   ```
-   Repita com `--force-prefers-reduced-motion` para conferir movimento reduzido.
+2. Compare com o frame em cada breakpoint com o app rodando (`npm run dev`): `node scripts/comparar-tela.mjs --url http://localhost:5173/<rota> --largura <360|768|1024> --seletor "#<id>" --ref "figma/prototipo/<arquivo>.png" --saida figma/comparacoes/<nome>` gera o painel Figma | site | diferença. Repita com `--reduzido` para movimento reduzido.
 3. Peça os agentes `revisor-fidelidade` (tela contra o frame) e `revisor-tecnico` (stack, tokens, performance, acessibilidade).
 4. Feche com `entregar-tarefa`.
