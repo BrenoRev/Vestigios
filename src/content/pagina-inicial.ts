@@ -8,6 +8,9 @@ import type {
   ItemNavegacao,
 } from "../types/pagina-inicial";
 import ilustracaoFachada from "../assets/images/ilustracao-fachada-em-ruina.webp?responsiva";
+import ilustracaoPoste from "../assets/images/ilustracao-poste.webp?responsiva";
+import papelRasgadoVertical from "../assets/textures/papel-rasgado-vertical.webp?responsiva";
+import papelRasgado from "../assets/textures/papel-rasgado.webp?responsiva";
 import { creditoEquipe } from "./creditos";
 import { pendente } from "./pendente";
 import { negrito, negritoSublinhado, sublinhado } from "./texto";
@@ -126,20 +129,24 @@ export const quebra: ConteudoQuebra = {
     ],
     [
       "O Recife guarda nas paredes o que o tempo já esqueceu,",
-      "nos casarões de portas fechadas,",
-      "os sonhos de quem já viveu.",
+      "nos casarões de portas fechadas, os sonhos de quem já viveu.",
     ],
-    ["A cidade cresce, se apaga,", "vende o passado, esquece o chão."],
-    ["E o que resta da velha paisagem", "sobrevive na recordação."],
+    ["A cidade cresce, se apaga, vende o passado, esquece o chão."],
+    ["E o que resta da velha paisagem sobrevive na recordação."],
     ["Volte, Recife! Sua ausência me aperta o coração."],
-    ["Quantas gerações ainda vão te perder? Quantos te deixaram na mão?"],
+    ["Quantas gerações ainda vão te perder?", "Quantos te deixaram na mão?"],
     [
-      "Recife, não deixe que o tempo",
-      "leve o que não pode voltar:",
-      "uma cidade sem memória",
-      "desaprendeu a se amar.",
+      "Recife, não deixe que o tempo leve o que não pode voltar:",
+      "uma cidade sem memória desaprendeu a se amar.",
     ],
   ],
+  papel: { arquivo: papelRasgado, alt: "", ...creditoEquipe },
+  papelVertical: { arquivo: papelRasgadoVertical, alt: "", ...creditoEquipe },
+  poste: {
+    arquivo: ilustracaoPoste,
+    alt: "Desenho em traço de um poste de iluminação antigo.",
+    ...creditoEquipe,
+  },
 };
 
 const iconePendente = pendente("ícone do conceito, Design");

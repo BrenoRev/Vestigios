@@ -1,11 +1,4 @@
-import type {
-  Imagem,
-  OuPendente,
-  Pendente,
-  Provisorio,
-  Texto,
-  TextoRico,
-} from "./content";
+import type { Imagem, OuPendente, Pendente, Texto, TextoRico } from "./content";
 
 export interface ItemNavegacao {
   rotulo: string;
@@ -63,7 +56,11 @@ export interface ConteudoMateria {
 export type Estrofes = readonly (readonly string[])[];
 
 export interface ConteudoQuebra {
-  estrofes: Estrofes | Provisorio<Estrofes>;
+  estrofes: Estrofes;
+  papel: Imagem;
+  /** O Mobile usa o mesmo papel girado 90°, exportado já na vertical. */
+  papelVertical: Imagem;
+  poste: Imagem;
 }
 
 export interface Cabecalho {
