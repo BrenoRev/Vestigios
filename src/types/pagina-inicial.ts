@@ -166,13 +166,13 @@ export interface ConteudoGuia {
   };
   deterioracao: {
     cabecalho: Cabecalho;
-    sentidos: readonly (Conceito & { icone: Pendente })[];
+    sentidos: readonly (Conceito & { icone: string })[];
   };
   tombamento: {
     cabecalho: Cabecalho;
     mudancas: {
       titulo: Texto;
-      efeitos: readonly (Conceito & { icone: Pendente })[];
+      efeitos: readonly (Conceito & { icone: string })[];
     };
     funcionamento: {
       titulo: Texto;

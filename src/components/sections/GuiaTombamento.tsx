@@ -1,7 +1,7 @@
 import type { ConteudoGuia } from "../../types/pagina-inicial";
 import { CapituloGuia, type IdentificacaoCapitulo } from "../ui/CapituloGuia";
-import { EspacoReservado } from "../ui/EspacoReservado";
 import { EtapaTombamento } from "../ui/EtapaTombamento";
+import { Icone } from "../ui/Icone";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
 import { Texto } from "../ui/Texto";
 
@@ -61,9 +61,9 @@ export function GuiaTombamento({ conteudo, capitulo }: GuiaTombamentoProps) {
                 <div
                   className={`flex items-center gap-4 ${TITULO_DOS_EFEITOS[indice] ?? ""}`}
                 >
-                  <EspacoReservado
-                    pendencia={efeito.icone}
-                    className="size-6.25 shrink-0 md:size-7.5"
+                  <Icone
+                    src={efeito.icone}
+                    className="size-6.25 shrink-0 text-tinta-600 md:size-7.5"
                   />
                   <h5 className="font-ibm-plex-mono text-18 leading-none font-semibold tracking-texto text-ferrugem-600 md:text-22">
                     <Texto valor={efeito.titulo} />

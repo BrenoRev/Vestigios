@@ -1,3 +1,10 @@
+import iconeAutorizacao from "../assets/images/icone-autorizacao.svg";
+import iconeDeterioracaoFigurada from "../assets/images/icone-deterioracao-figurada.svg";
+import iconeDeterioracaoMaterial from "../assets/images/icone-deterioracao-material.svg";
+import iconeDono from "../assets/images/icone-dono.svg";
+import iconeIndenizacao from "../assets/images/icone-indenizacao.svg";
+import iconePropriedade from "../assets/images/icone-propriedade.svg";
+import iconeProtecao from "../assets/images/icone-protecao-do-imovel.svg";
 import type {
   ConteudoGuia,
   ConteudoCapitulo1,
@@ -162,10 +169,6 @@ export const quebra: ConteudoQuebra = {
   },
 };
 
-const iconePendente = pendente(
-  "ícone do conceito (quadrado vazio no Figma), Design",
-);
-
 export const guia: ConteudoGuia = {
   alvo: "guia-de-leitura",
   rotulo: "Capítulo 2: Guia de Leitura",
@@ -225,13 +228,13 @@ export const guia: ConteudoGuia = {
         titulo: "Material Ou Física",
         texto:
           "Desgaste, estrago ou apodrecimento de estruturas pelo uso ou pela ação do tempo, como infiltrações, rachaduras e telhados que cedem.",
-        icone: iconePendente,
+        icone: iconeDeterioracaoMaterial,
       },
       {
         titulo: "Figurado",
         texto:
           "Estado de decadência de uma região, de uma instituição ou de uma sociedade, que perde vida, gente e função.",
-        icone: iconePendente,
+        icone: iconeDeterioracaoFigurada,
       },
     ],
   },
@@ -258,7 +261,7 @@ export const guia: ConteudoGuia = {
           titulo: ["Objetiva mais ", sublinhado("proteção")],
           texto:
             "O tombamento impede a destruição, demolição, mutilação ou descaracterização do bem.",
-          icone: iconePendente,
+          icone: iconeProtecao,
         },
         {
           titulo: [sublinhado("Não"), " é desapropriação!"],
@@ -267,7 +270,7 @@ export const guia: ConteudoGuia = {
             negrito("não toma posse"),
             " nem se torna dono do imóvel.",
           ],
-          icone: iconePendente,
+          icone: iconeDono,
         },
         {
           titulo: ["A ", sublinhado("propriedade"), " continua a mesma"],
@@ -277,13 +280,13 @@ export const guia: ConteudoGuia = {
             negrito("deveres de conservação"),
             " e limites de uso.",
           ],
-          icone: iconePendente,
+          icone: iconePropriedade,
         },
         {
           titulo: [sublinhado("Sem autorização"), ", nada acontece"],
           texto:
             "Reformas, restaurações, pinturas e modificações precisam de autorização do órgão responsável.",
-          icone: iconePendente,
+          icone: iconeAutorizacao,
         },
         {
           titulo: ["Existe ", sublinhado("indenização"), "?"],
@@ -292,7 +295,7 @@ export const guia: ConteudoGuia = {
             negrito("pois o proprietário não perde o bem."),
             "\nA exceção é quando existe prejuízo anormal e comprovado.",
           ],
-          icone: iconePendente,
+          icone: iconeIndenizacao,
         },
       ],
     },
