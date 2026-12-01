@@ -24,7 +24,7 @@ export const casaraoDaVarzea: ConteudoCasarao = {
       negrito("como residencial, hospital e, até mesmo, ocupação política."),
     ],
     imagem: pendente(
-      'foto de "Villa Therezinha: um século de transformações" na página do Casarão da Várzea (quadriculado no Figma: 346 × 382 no Desktop), Design',
+      'foto de "Villa Therezinha: um século de transformações" na página do Casarão da Várzea (quadriculado no Figma: 346 × 382 no Desktop); o Design pediu: fotografia do casarão, Design',
     ),
   },
   magitot: {
@@ -35,10 +35,10 @@ export const casaraoDaVarzea: ConteudoCasarao = {
     ],
     imagens: [
       pendente(
-        "foto de cima do bloco do Hospital Odontológico Magitot na página do Casarão da Várzea (quadriculado no Figma: 346 × 164 no Desktop), Design",
+        "ilustração de cima do bloco do Hospital Odontológico Magitot na página do Casarão da Várzea (quadriculado no Figma: 346 × 164 no Desktop); o Design pediu: fachada odontológica, Design",
       ),
       pendente(
-        "foto de baixo do bloco do Hospital Odontológico Magitot na página do Casarão da Várzea (quadriculado no Figma: 346 × 164 no Desktop), Design",
+        "ilustração de baixo do bloco do Hospital Odontológico Magitot na página do Casarão da Várzea (quadriculado no Figma: 346 × 164 no Desktop); o Design pediu: campanha política, Design",
       ),
     ],
   },
@@ -62,19 +62,19 @@ export const casaraoDaVarzea: ConteudoCasarao = {
     titulo: "Movimento Salve o Casarão da Várzea",
     galeria: [
       pendente(
-        "foto de esquerda da galeria do Movimento Salve o Casarão da Várzea (só Tablet e Desktop) na página do Casarão da Várzea (quadriculado no Figma: 110 × 315 no Desktop), Design",
+        "ilustração de esquerda da galeria do Movimento Salve o Casarão da Várzea (só Tablet e Desktop) na página do Casarão da Várzea (quadriculado no Figma: 110 × 315 no Desktop), Design",
       ),
       pendente(
         "foto de centro da galeria do Movimento Salve o Casarão da Várzea na página do Casarão da Várzea (quadriculado no Figma: 628 × 315 no Desktop), Design",
       ),
       pendente(
-        "foto de direita da galeria do Movimento Salve o Casarão da Várzea na página do Casarão da Várzea (quadriculado no Figma: 110 × 315 no Desktop), Design",
+        "ilustração de direita da galeria do Movimento Salve o Casarão da Várzea na página do Casarão da Várzea (quadriculado no Figma: 110 × 315 no Desktop), Design",
       ),
     ],
     texto:
       "Foi neste mesmo ano que surgiu o Movimento Salve o Casarão da Várzea, que reúne moradores e agentes culturais em defesa da preservação do patrimônio.\n\nO movimento busca a restauração do imóvel, o transformando em um espaço público e comunitário ao criar espaços culturais e educativos.\n\nEles chegaram a entrar em contato com a Diretoria de Preservação do Patrimônio Cultural (DPPC) e a Secretaria de Defesa Civil (SEDEC), com dúvidas sobre vistoria e laudo técnico da estrutura do imóvel, mas nunca tiveram respostas concretas.",
     imagem: pendente(
-      'foto de ao lado de "Foi neste mesmo ano que surgiu o Movimento…" na página do Casarão da Várzea (quadriculado no Figma: 457 × 416 no Desktop), Design',
+      'ilustração de ao lado de "Foi neste mesmo ano que surgiu o Movimento…" na página do Casarão da Várzea (quadriculado no Figma: 457 × 416 no Desktop); o Design pediu: placa com o nome do movimento, em tom de protesto, Design',
     ),
   },
   marcas: {
@@ -92,7 +92,7 @@ export const casaraoDaVarzea: ConteudoCasarao = {
     proposta:
       "O Movimento Salve o Casarão da Várzea chegou a planejar uma proposta de recuperação com estúdios de rádios comunitárias, salas de estudo, museus e espaços culturais, mas suas ideias não foram para frente.\n\nEsse longo processo de deterioração do patrimônio e negligência governamental fomentou, ao longo dos anos, a luta pela sua preservação.",
     imagem: pendente(
-      'foto de "Uma decisão judicial sem restauração" na página do Casarão da Várzea (quadriculado no Figma: 450 × 138 no Desktop), Design',
+      'ilustração de "Uma decisão judicial sem restauração" na página do Casarão da Várzea (quadriculado no Figma: 450 × 138 no Desktop), Design',
     ),
   },
   revitalizacao: {
@@ -103,7 +103,7 @@ export const casaraoDaVarzea: ConteudoCasarao = {
         "Alguns anos mais tarde, em 2024, o movimento apresentou outra proposta para ocupar o espaço: um Mercado Público Cultural.\n\nA criação deste projeto defendia o comércio popular, exposições, cursos, apresentações artísticas e horta comunitária. A ideia era articular cultura, economia, educação e sociabilidade, se tornando a discussão mais importante e atual para o futuro do casarão.\n\nA proposta começou a ser articulada entre a Prefeitura e os responsáveis pelo movimento, chegando a ser um debate na Câmara Municipal do Recife.\n\nAlém disso, o projeto promove a transformação da edificação em um antro de integração cultural, social e comercial. Em decorrência disso, em julho de 2025, a Prefeitura anunciou o isolamento da área com tapumes para realizar ações de zeladoria.",
       imagens: [
         pendente(
-          'foto de cima de "Um Mercado Público Cultural para a Várzea" na página do Casarão da Várzea (quadriculado no Figma: 346 × 282 no Desktop), Design',
+          'ilustração de cima de "Um Mercado Público Cultural para a Várzea" na página do Casarão da Várzea (quadriculado no Figma: 346 × 282 no Desktop), Design',
         ),
         pendente(
           'foto de baixo de "Um Mercado Público Cultural para a Várzea" na página do Casarão da Várzea (quadriculado no Figma: 346 × 300 no Desktop), Design',
@@ -115,7 +115,7 @@ export const casaraoDaVarzea: ConteudoCasarao = {
       texto:
         "Desde lá, a atualização mais recente é que uma empresa de engenharia foi contratada para fazer estudos e projetos urbanísticos para restauro e revitalização do prédio.\n\nApesar de demonstrar um avanço no desenvolvimento do projeto, isso não significa a contratação da empresa que executará a restauração.\n\nPara além da estrutura, o casarão precisa ser compreendido dentro do contexto cultural do bairro como um todo. O imóvel está localizado próximo à Praça da Várzea, um espaço que conecta o patrimônio com toda a dinâmica cultural e social do bairro.",
       imagem: pendente(
-        'foto de "Estudos e projetos para o restauro" na página do Casarão da Várzea (quadriculado no Figma: 346 × 338 no Desktop), Design',
+        'ilustração de "Estudos e projetos para o restauro" na página do Casarão da Várzea (quadriculado no Figma: 346 × 338 no Desktop); o Design pediu: planejamento e estudos, Design',
       ),
     },
   },
@@ -129,7 +129,7 @@ export const casaraoDaVarzea: ConteudoCasarao = {
         'foto de cima de "O que esperar do futuro do Casarão?" na página do Casarão da Várzea (quadriculado no Figma: 346 × 347 no Desktop), Design',
       ),
       pendente(
-        'foto de baixo de "O que esperar do futuro do Casarão?" na página do Casarão da Várzea (quadriculado no Figma: 346 × 369 no Desktop), Design',
+        'ilustração de baixo de "O que esperar do futuro do Casarão?" na página do Casarão da Várzea (quadriculado no Figma: 346 × 369 no Desktop); o Design pediu: porta-retrato com a foto do casarão, Design',
       ),
     ],
   },

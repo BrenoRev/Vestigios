@@ -48,7 +48,7 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
       ),
     ],
     imagem: foto(
-      'foto de "A noite em que o teatro foi tomado pelo fogo" (442 × 462 no Desktop, 349 × 104 no Tablet, 319 × 129 no Mobile)',
+      'ilustração de chamas para "A noite em que o teatro foi tomado pelo fogo" (442 × 462 no Desktop, 349 × 104 no Tablet, 319 × 129 no Mobile)',
     ),
   },
   mobilizacao: {

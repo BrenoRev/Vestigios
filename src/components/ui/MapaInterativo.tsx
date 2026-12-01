@@ -205,7 +205,7 @@ export function MapaInterativo({
   }
 
   const botaoZoom =
-    "flex size-11 cursor-pointer items-center justify-center border border-borda bg-superficie text-texto shadow-cartao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+    "flex size-11 cursor-pointer items-center justify-center border border-borda bg-superficie text-texto shadow-elevado focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
   return (
     <div
@@ -312,7 +312,7 @@ export function MapaInterativo({
           style={{
             transform: `translate(${String(cursor.x + 16)}px, ${String(cursor.y + 16)}px)`,
           }}
-          className="pointer-events-none absolute top-0 left-0 z-20 max-w-60 bg-superficie p-espaco-3 font-space-grotesk text-14 leading-apuracao text-texto shadow-cartao"
+          className="pointer-events-none absolute top-0 left-0 z-20 max-w-60 rounded-raio-2 bg-superficie p-espaco-3 font-public-sans text-14 leading-apuracao text-texto shadow-elevado"
         >
           {dica(bairroRealcado)}
         </div>
@@ -331,7 +331,7 @@ export function MapaInterativo({
           onClick={() => {
             zoomEm(1.6);
           }}
-          className={botaoZoom}
+          className={`${botaoZoom} rounded-t-raio-2`}
         >
           <PlusIcon aria-hidden size={20} />
         </button>
@@ -343,7 +343,7 @@ export function MapaInterativo({
           onClick={() => {
             zoomEm(1 / 1.6);
           }}
-          className={`${botaoZoom} border-t-0 disabled:cursor-default disabled:text-texto-suave`}
+          className={`${botaoZoom} rounded-b-raio-2 border-t-0 disabled:cursor-default disabled:text-texto-suave`}
         >
           <MinusIcon aria-hidden size={20} />
         </button>
@@ -352,7 +352,7 @@ export function MapaInterativo({
           aria-label={textos.inicio}
           title={textos.inicio}
           onClick={reiniciar}
-          className={`${botaoZoom} mt-espaco-2`}
+          className={`${botaoZoom} mt-espaco-2 rounded-raio-2`}
         >
           <CornersOutIcon aria-hidden size={20} />
         </button>
@@ -395,7 +395,7 @@ export function MapaInterativo({
             style={
               gaveta ? undefined : { transformOrigin: posicaoCartao.origem }
             }
-            className={`absolute z-30 overflow-y-auto bg-superficie shadow-cartao ${gaveta ? "inset-x-espaco-2 bottom-espaco-2 max-h-3/5" : "top-0 left-0 max-h-4/5 w-85"}`}
+            className={`absolute z-30 overflow-y-auto rounded-raio-2 bg-superficie shadow-elevado ${gaveta ? "inset-x-espaco-2 bottom-espaco-2 max-h-3/5" : "top-0 left-0 max-h-4/5 w-85"}`}
           >
             <button
               type="button"
@@ -416,7 +416,7 @@ export function MapaInterativo({
           role="status"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="pointer-events-none absolute bottom-espaco-6 left-1/2 z-40 -translate-x-1/2 bg-noite-900 px-espaco-4 py-espaco-2 font-space-grotesk text-15 leading-mapa-corpo text-noite-100 shadow-cartao"
+          className="pointer-events-none absolute bottom-espaco-6 left-1/2 z-40 -translate-x-1/2 rounded-raio-2 bg-noite-900 px-espaco-4 py-espaco-2 font-public-sans text-15 leading-texto text-noite-100 shadow-elevado"
         >
           {textos.dicaRolagem}
         </m.p>

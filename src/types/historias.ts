@@ -13,7 +13,8 @@ export interface ConteudoCabecalhoHistoria {
   /** Trilha abreviada do Mobile, quando o frame a encurta (Teatro). */
   caminhoMobile?: string;
   titulo: string;
-  subtitulo: string;
+  /** O mapa não tem subtítulo. */
+  subtitulo?: string;
 }
 
 export interface BlocoHistoria {
@@ -127,6 +128,8 @@ export interface ConteudoTeatro {
   abertura: {
     texto: TextoRico;
     imagem: Pendente;
+    /** Crédito da foto de abertura (comentário "Creditos da imagem" do Design). */
+    legenda: string;
     faixa: Pendente;
   };
   inauguracao: { texto: TextoRico; imagem: Pendente; legenda: string };

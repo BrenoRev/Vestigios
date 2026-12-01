@@ -47,7 +47,7 @@ export function GraficoSerie({
   const ultimo = anos.at(-1);
 
   return (
-    <figure className="font-space-grotesk">
+    <figure className="font-public-sans">
       <figcaption className="text-14 leading-apuracao text-texto-suave">
         {titulo}
       </figcaption>

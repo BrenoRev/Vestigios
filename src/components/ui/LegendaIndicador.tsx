@@ -27,7 +27,7 @@ export function LegendaIndicador({
   const r = raioMaximoPx;
   const lado = r * 2 + 2;
   return (
-    <div className="font-space-grotesk text-14 leading-apuracao">
+    <div className="font-public-sans text-14 leading-apuracao">
       <p className="text-texto-suave">{titulo}</p>
       {classes && (
         <ul className="mt-espaco-2 flex flex-col gap-espaco-1">

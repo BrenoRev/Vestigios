@@ -60,13 +60,13 @@ O leitor não está no repositório (exigiria uma dependência fora da stack). P
 
 > Ordem do Figma lido na Fase 2. O redesenho de 2026-12-01 (ADR-023) trocou essa estrutura: seções, frames, rotas e componentes atuais estão em `.memory/fila-redesenho.md`.
 
-| Ordem | Seção           | Frame (Desktop) | Dimensões (Desktop) | Componente em `src/components/sections/`      |
-| ----- | --------------- | --------------- | ------------------- | --------------------------------------------- |
-| 1     | Hero Section    | dentro de `7:5` | 1024 × 542          | `HeroSection.tsx`                             |
-| 2     | 1ª Matéria      | dentro de `7:5` | 1024 × 924          | `UmaCidadeEmDeterioracao.tsx`                 |
-| 3     | Quebra          | dentro de `7:5` | 1024 × 1376         | `Quebra.tsx`                                  |
-| 4     | Guia de Leitura | dentro de `7:5` | 1024 × 5440         | `GuiaDeLeitura.tsx` e seis `Guia*.tsx`        |
-| n/d   | Navbar          | instância       | 1024 × 55           | `layout/Navbar.tsx` (só no `/prototipo/mapa`) |
+| Ordem | Seção           | Frame (Desktop) | Dimensões (Desktop) | Componente em `src/components/sections/` |
+| ----- | --------------- | --------------- | ------------------- | ---------------------------------------- |
+| 1     | Hero Section    | dentro de `7:5` | 1024 × 542          | `HeroSection.tsx`                        |
+| 2     | 1ª Matéria      | dentro de `7:5` | 1024 × 924          | `UmaCidadeEmDeterioracao.tsx`            |
+| 3     | Quebra          | dentro de `7:5` | 1024 × 1376         | `Quebra.tsx`                             |
+| 4     | Guia de Leitura | dentro de `7:5` | 1024 × 5440         | `GuiaDeLeitura.tsx` e seis `Guia*.tsx`   |
+| n/d   | Navbar          | instância       | 1024 × 55           | removida em 2026-12-01 (era só do mapa)  |
 
 Na Fase 2, o texto dessas telas entrou em `src/content/pagina-inicial.ts` como conteúdo provisório (ADR-019). Desde o redesenho, o texto do Figma é final e entra sem `provisorio(...)` (ADR-023).
 

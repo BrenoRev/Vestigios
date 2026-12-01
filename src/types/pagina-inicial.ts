@@ -1,11 +1,5 @@
 import type { Imagem, OuPendente, Pendente, Texto, TextoRico } from "./content";
 
-export interface ItemNavegacao {
-  rotulo: string;
-  /** Id da seção de destino. */
-  alvo: string;
-}
-
 export interface ItemIndice {
   numero: string;
   titulo: string;
@@ -25,7 +19,8 @@ export interface ConteudoHero {
   /** Uma entrada por linha, como as quebras do frame. */
   titulo: readonly string[];
   subtitulo: string;
-  selo: Pendente;
+  /** Seta do canto do Hero: leva ao capítulo 4 (comentários do Design no Figma). */
+  seta: { rotulo: string; alvo: string };
 }
 
 export interface ConteudoCapitulo1 {
@@ -69,6 +64,8 @@ export interface ConteudoPorTrasDasRuinas {
   titulo: string;
   texto: string;
   botao: string;
+  /** Destino do botão: o mapa, como o Design pede no comentário "Levar para o mapa". */
+  rotaBotao: string;
   papel: Imagem;
   ilustracao: Imagem;
 }

@@ -1,18 +1,29 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useProgressoLeitura } from "../../hooks/useProgressoLeitura";
 import type { ConteudoIndice } from "../../types/pagina-inicial";
-import { IndiceMateria } from "../ui/IndiceMateria";
+import { ID_INDICE_LATERAL, IndiceMateria } from "../ui/IndiceMateria";
 
 interface MenuMobileProps {
   conteudo: ConteudoIndice;
 }
 
 // Transição do protótipo: MOVE_FROM_LEFT, 0,25 s, OUT_CUBIC com a curva [0, 0, 0.58, 1].
+// Comportamento descrito nos comentários do Design no Figma (ADR-023): no Mobile, sanduíche
+// até o leitor passar o banner e "Menu Guia" (número do capítulo) depois; no Tablet e no
+// Desktop, o "Menu Guia" flutua quando o índice lateral sai da tela.
 const transicao = { duration: 0.25, ease: [0, 0, 0.58, 1] } as const;
 
 export function MenuMobile({ conteudo }: MenuMobileProps) {
   const [aberto, setAberto] = useState(false);
-  const [ativo, setAtivo] = useState(conteudo.itens[0]?.alvo ?? "");
+  const alvos = useMemo(
+    () => conteudo.itens.map((item) => item.alvo),
+    [conteudo],
+  );
+  const { atual, indiceForaDaTela } = useProgressoLeitura(
+    alvos,
+    ID_INDICE_LATERAL,
+  );
   const botaoAbrir = useRef<HTMLButtonElement>(null);
   const botaoFechar = useRef<HTMLButtonElement>(null);
 
@@ -34,21 +45,37 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
   }
 
   return (
-    <div className="md:hidden">
-      <button
-        ref={botaoAbrir}
-        type="button"
-        aria-label={conteudo.rotuloAbrir}
-        aria-expanded={aberto}
-        onClick={() => {
-          setAberto(true);
-        }}
-        className="fixed top-4 left-5.5 z-20 flex h-10.5 w-5 flex-col justify-end gap-1.25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-laranja-400"
-      >
-        <span className="h-0.75 w-full bg-laranja-400" />
-        <span className="h-0.75 w-full bg-laranja-400" />
-        <span className="h-0.75 w-full bg-laranja-400" />
-      </button>
+    <div>
+      {atual < 0 ? (
+        <button
+          ref={botaoAbrir}
+          type="button"
+          aria-label={conteudo.rotuloAbrir}
+          aria-expanded={aberto}
+          onClick={() => {
+            setAberto(true);
+          }}
+          className="fixed top-4 left-5.5 z-20 flex h-10.5 w-5 flex-col justify-end gap-1.25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-laranja-400 md:hidden"
+        >
+          <span className="h-0.75 w-full bg-laranja-400" />
+          <span className="h-0.75 w-full bg-laranja-400" />
+          <span className="h-0.75 w-full bg-laranja-400" />
+        </button>
+      ) : (
+        <button
+          ref={botaoAbrir}
+          type="button"
+          aria-label={conteudo.rotuloAbrir}
+          aria-expanded={aberto}
+          onClick={() => {
+            setAberto(true);
+          }}
+          className={`fixed top-9.25 left-5.5 z-20 size-7 items-center justify-center rounded-raio-cheio bg-laranja-400 font-public-sans text-14 leading-legenda text-terra-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra-900 md:left-12 lg:left-13 ${indiceForaDaTela ? "flex" : "flex md:hidden"}`}
+        >
+          <span className="font-bold">{atual + 1}</span>
+          <span>{"/" + String(conteudo.itens.length)}</span>
+        </button>
+      )}
       <AnimatePresence>
         {aberto ? (
           <div className="fixed inset-0 z-30">
@@ -83,9 +110,8 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
               </button>
               <IndiceMateria
                 conteudo={conteudo}
-                ativo={ativo}
-                onEscolher={(alvo) => {
-                  setAtivo(alvo);
+                atual={Math.max(atual, 0)}
+                onEscolher={() => {
                   setAberto(false);
                 }}
                 variante="gaveta"

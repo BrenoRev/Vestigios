@@ -95,10 +95,11 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
       " de um espaço que, durante décadas, foi parte da formação cultural do Recife.",
     ],
     imagem: pendente(
-      "foto ao lado do texto de abertura do Teatro (quadriculado no Figma: 541 × 514 no Desktop), Design",
+      "foto ao lado do texto de abertura do Teatro (quadriculado no Figma: 541 × 514 no Desktop); o Design pediu: fotografia do Teatro Valdemar, Design",
     ),
+    legenda: legendaDoFigma,
     faixa: pendente(
-      "imagem em faixa sob a foto de abertura do Teatro (quadriculado no Figma: 362 × 68 no Desktop), Design",
+      "ilustração em faixa sob a foto de abertura do Teatro (quadriculado no Figma: 362 × 68 no Desktop); o Design pediu: ruínas, Design",
     ),
   },
   inauguracao: {
@@ -116,7 +117,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
       " (TAP), criado em 1941. \n\nDepois da morte de seu fundador, em 1977, o teatro recebeu o nome que carrega até hoje. Mais do que um lugar para apresentações, o Valdemar funcionou como espaço de formação. \n\nPor seus palcos passaram cursos, ensaios, montagens e grupos que ajudaram a formar diferentes gerações de artistas pernambucanos. \n\nPara alguns deles, a relação com o teatro começou ainda antes de subir ao palco.",
     ],
     imagem: pendente(
-      'foto ao lado de "Localizado na Praça Oswaldo Cruz…" na página do Teatro (quadriculado no Figma: 362 × 406 no Desktop; só Tablet e Desktop), Design',
+      'foto ao lado de "Localizado na Praça Oswaldo Cruz…" na página do Teatro (quadriculado no Figma: 362 × 406 no Desktop; só Tablet e Desktop); o Design pediu: fotografia de Valdemar de Oliveira, Design',
     ),
     legenda: legendaDoFigma,
   },

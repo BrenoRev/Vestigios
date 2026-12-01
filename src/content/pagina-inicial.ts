@@ -16,7 +16,6 @@ import type {
   ConteudoQuebra,
   ConteudoQuemPodeMudar,
   ConteudoTresHistorias,
-  ItemNavegacao,
 } from "../types/pagina-inicial";
 import ilustracaoPredioEmTraco from "../assets/images/ilustracao-predio-em-traco.webp?responsiva";
 import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.webp?responsiva";
@@ -38,17 +37,6 @@ import { creditoEquipe } from "./creditos";
 import { pendente } from "./pendente";
 import { negrito, negritoSublinhado, sublinhado } from "./texto";
 
-export const rotuloNavegacao = "Capítulos da reportagem";
-
-export const navegacao: readonly ItemNavegacao[] = [
-  { rotulo: "O Recife", alvo: "o-recife" },
-  { rotulo: "Guia de Leitura", alvo: "guia-de-leitura" },
-  { rotulo: "o Problema", alvo: "o-problema" },
-  { rotulo: "mapa dos dados", alvo: "mapa-dos-dados" },
-  { rotulo: "os responsáveis", alvo: "os-responsaveis" },
-  { rotulo: "o futuro", alvo: "o-futuro" },
-];
-
 export const hero: ConteudoHero = {
   fundo: pendente(
     "foto de fundo do Hero (quadriculado no Figma), com crédito e licença; Design",
@@ -56,9 +44,10 @@ export const hero: ConteudoHero = {
   titulo: ["Recife:", "uma alma perdida", "em meio a destroços"],
   subtitulo:
     "O Conheça as histórias, os dados e o futuro de uma cidade que resiste",
-  selo: pendente(
-    "imagem quadrada no canto inferior do Hero (quadriculado no Figma, 60 × 60 no Desktop); Design",
-  ),
+  seta: {
+    rotulo: "Ir para o capítulo 4: Três histórias uma mesma cidade",
+    alvo: "tres-historias-uma-mesma-cidade",
+  },
 };
 
 export const indice: ConteudoIndice = {
@@ -194,7 +183,7 @@ export const guia: ConteudoGuia = {
       ],
     },
     imagem: pendente(
-      "imagem do capítulo 1 do guia (quadriculado no Figma: 231 × 332 no Desktop), Design",
+      "foto do capítulo 1 do guia (quadriculado no Figma: 231 × 332 no Desktop), Design",
     ),
     conceitos: [
       {
@@ -273,7 +262,7 @@ export const guia: ConteudoGuia = {
             negrito("não toma posse"),
             " nem se torna dono do imóvel.",
           ],
-          icone: iconeDono,
+          icone: iconePropriedade,
         },
         {
           titulo: ["A ", sublinhado("propriedade"), " continua a mesma"],
@@ -283,7 +272,7 @@ export const guia: ConteudoGuia = {
             negrito("deveres de conservação"),
             " e limites de uso.",
           ],
-          icone: iconePropriedade,
+          icone: iconeDono,
         },
         {
           titulo: [sublinhado("Sem autorização"), ", nada acontece"],
@@ -369,18 +358,22 @@ export const guia: ConteudoGuia = {
       {
         esfera: "Federal",
         nome: "Iphan",
-        logo: pendente("logo do Iphan (quadriculado no Figma), Design"),
+        logo: pendente(
+          "ilustração: silhueta do Brasil, para a esfera federal (o Design pediu nos comentários do Figma), Design",
+        ),
       },
       {
         esfera: "Estadual",
         nome: "Fundarpe",
-        logo: pendente("logo da Fundarpe (quadriculado no Figma), Design"),
+        logo: pendente(
+          "ilustração: silhueta de Pernambuco, para a esfera estadual (o Design pediu nos comentários do Figma), Design",
+        ),
       },
       {
         esfera: "Municipal",
         nome: "Prefeitura",
         logo: pendente(
-          "logo da Prefeitura do Recife (quadriculado no Figma), Design",
+          "ilustração: silhueta do Recife, para a esfera municipal (o Design pediu nos comentários do Figma), Design",
         ),
       },
     ],
@@ -394,7 +387,7 @@ export const guia: ConteudoGuia = {
       negrito("por conta própria."),
     ],
     imagem: pendente(
-      "imagem do capítulo 4 do guia (quadriculado no Figma: 837 × 268 no Desktop), Design",
+      "ilustração do capítulo 4 do guia (quadriculado no Figma: 837 × 268 no Desktop); o Design pediu: prédio largo e alto com danos materiais e, no chão, uma pessoa pequena com um rolo de tinta (o peso de uma só pessoa manter o imóvel), Design",
     ),
     impasse: [
       "É aqui que nasce um dos maiores impasses desta reportagem: ",
@@ -507,6 +500,7 @@ export const porTrasDasRuinas: ConteudoPorTrasDasRuinas = {
   texto:
     "Conheça os dados por trás da deterioração do patrimônio histórico do Recife e entenda a dimensão desse problema.",
   botao: "Destroço em Dados",
+  rotaBotao: "/mapa",
   papel: { arquivo: papelRasgadoFaixa, alt: "", ...creditoEquipe },
   ilustracao: {
     arquivo: ilustracaoPredioEmTraco,
@@ -604,7 +598,7 @@ export const quemPodeMudar: ConteudoQuemPodeMudar = {
       ),
     ],
     imagemFala: pendente(
-      "imagem ao lado da fala de João Paulo (quadriculado no Figma: 381 × 156 no Desktop), Design",
+      "ilustração ao lado da fala de João Paulo (quadriculado no Figma: 381 × 156 no Desktop); o Design pediu: pessoas ganhando chaves de casas, Design",
     ),
     estimativa: [
       "A estimativa da gestão é que a população da área central passe de cerca de:\n",

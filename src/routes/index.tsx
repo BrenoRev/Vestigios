@@ -64,12 +64,14 @@ export const router = createBrowserRouter([
         },
       },
       {
-        path: "/prototipo/mapa",
+        path: "/mapa",
         lazy: async () => {
-          const { PrototipoMapa } = await import("../pages/PrototipoMapa");
-          return { Component: PrototipoMapa };
+          const { Mapa } = await import("../pages/Mapa");
+          return { Component: Mapa };
         },
       },
+      // Endereço antigo, já publicado e citado nas docs (ADR-021).
+      { path: "/prototipo/mapa", loader: () => redirect("/mapa") },
       { path: "*", loader: () => redirect("/") },
     ],
   },

@@ -129,6 +129,10 @@ export function TeatroValdemarDeOliveira() {
                 pendencia={abertura.imagem}
                 className="h-78.75 md:h-128.5"
               />
+              <PendenciaApuracao
+                texto={abertura.legenda}
+                className="flex h-11.25 items-center lg:h-10.75"
+              />
               <EspacoReservado
                 pendencia={abertura.faixa}
                 className="h-17 lg:w-90.5"

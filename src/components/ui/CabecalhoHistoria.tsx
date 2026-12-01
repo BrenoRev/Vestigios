@@ -12,7 +12,7 @@ interface CabecalhoHistoriaProps {
   classeTrilha?: string;
   classeTitulo?: string;
   classeSubtitulo?: string;
-  /** Destino da seta: a página principal nas histórias, a abertura do Teatro nas subpáginas. */
+  /** Destino da seta: a página principal nas histórias, a abertura do Teatro nas subpáginas, o capítulo 3 no mapa. */
   destino?: string;
   /** Cor da seta e da trilha (laranja nas histórias, tinta ou página nas subpáginas do Teatro). */
   classeCor?: string;
@@ -72,7 +72,11 @@ export function CabecalhoHistoria({
         className={`font-newsreader leading-none font-semibold text-pagina ${classeEspaco}`}
       >
         <span className={`block ${classeTitulo}`}>{conteudo.titulo}</span>
-        <span className={`block ${classeSubtitulo}`}>{conteudo.subtitulo}</span>
+        {conteudo.subtitulo ? (
+          <span className={`block ${classeSubtitulo}`}>
+            {conteudo.subtitulo}
+          </span>
+        ) : null}
       </h1>
     </header>
   );

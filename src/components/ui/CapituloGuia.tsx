@@ -25,7 +25,7 @@ interface CapituloGuiaProps {
   classeConteudo: string;
   /** Espaço entre os blocos do corpo. */
   classeCorpo: string;
-  /** No Mobile, o botão aberto fica no fim do corpo (capítulos 1 a 3); nos outros, não existe. */
+  /** No Mobile, o botão aberto fica no fim do corpo (capítulos 1 a 3); nos outros, continua no título. */
   botaoNoMobile?: boolean;
   /** Recebe o botão do Mobile, para a seção o pôr onde o frame o põe. */
   children: (botaoMobile: ReactNode) => ReactNode;
@@ -43,7 +43,8 @@ export function CapituloGuia({
   botaoNoMobile = false,
   children,
 }: CapituloGuiaProps) {
-  const [aberto, setAberto] = useState(true);
+  // Comentário do Design no Figma: só o primeiro capítulo começa aberto (ADR-023).
+  const [aberto, setAberto] = useState(numero === 1);
   const idCorpo = useId();
 
   function botao(className: string) {
@@ -70,7 +71,7 @@ export function CapituloGuia({
     );
   }
 
-  const botaoNoTitulo = aberto ? "hidden md:flex" : "flex";
+  const botaoNoTitulo = aberto && botaoNoMobile ? "hidden md:flex" : "flex";
   const botaoMobile = botaoNoMobile && aberto ? botao("flex md:hidden") : null;
 
   return (

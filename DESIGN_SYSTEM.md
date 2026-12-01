@@ -306,9 +306,9 @@ O protótipo tem 31 interações, de dois tipos.
 
 **Hover do botão:** o preenchimento muda para uma cor literal mais escura (tema B: `#7a3b12` para `#53290e`; C: `#0a0d11`; D: `#7b290d`; E: `#df9450`). Isso é animação de cor, não de `transform`/`opacity`, e essas quatro cores não existem como variável. A curva numérica de `OUT_CUBIC` ainda precisa ser confirmada no Figma. **Decisão (ADR-018):** o hover é uma camada sobreposta, com a cor de hover, que anima só `opacity` (visual idêntico ao do protótipo e dentro do orçamento). A curva numérica de `OUT_CUBIC` e as cores de hover viram token junto do componente Botão.
 
-## Tokens do protótipo do mapa (branch `prototipo/mapa-mock`, ADR-021)
+## Tokens do mapa (ADR-021)
 
-Só existem nesta branch. Lidos dos PNGs que o Design exportou do Fundamentos e da página Componentes (o MCP do Figma não tem acesso de leitura com o assento atual).
+Vieram com o protótipo do mapa. Lidos dos PNGs que o Design exportou do Fundamentos e da página Componentes (o MCP do Figma não tem acesso de leitura com o assento atual).
 
 | Token                         | Valor                   | Origem no Figma                                       |
 | ----------------------------- | ----------------------- | ----------------------------------------------------- |
@@ -324,4 +324,4 @@ Medidas dos componentes: Marcador Padrão 18 px com borda 2 px `noite/900`, Sele
 
 A imagem "Escala tipográfica responsiva" (Título 28/36/40, Corpo 16/18/18, Legenda 12/12/14) contradiz os estilos fixos `B · Mapa/*`; o protótipo segue os estilos fixos. A confirmar com o Design.
 
-A pedido do responsável, a página do mapa usa o tema claro C sobre `bg-pagina`, como a página inicial, e não o tema B do Fundamentos. A água fica em `papel/200` em vez de `dado/agua`.
+A pedido do responsável, a página do mapa usa o tema claro C nas superfícies de dado (mapa, painéis, cartões e listas), e não o tema B do Fundamentos. A água fica em `papel/200` em vez de `dado/agua`. Desde 2026-12-01 a página `/mapa` segue a identidade das telas novas: fundo `rio/700` do capítulo 3, títulos em Newsreader, texto em Public Sans e rótulos em IBM Plex Mono; só o Filtro continua em Space Grotesk, como no Figma. `leading-mapa-ficha` e `leading-mapa-titulo` ficaram sem uso (ADR-021, adendo da rota final).

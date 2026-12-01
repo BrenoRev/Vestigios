@@ -1,5 +1,6 @@
 import type { SituacaoPredio } from "../../types/mapa";
-import { COR_SITUACAO } from "./MarcadorPredio";
+import { AvisoDadosFicticios } from "./AvisoDadosFicticios";
+import { SeloSituacao } from "./SeloSituacao";
 
 export interface CampoFicha {
   rotulo: string;
@@ -37,33 +38,29 @@ export function FichaPredio({
       id={id}
       role={abaId ? "tabpanel" : undefined}
       aria-labelledby={abaId}
-      className="bg-superficie p-espaco-5"
+      className="bg-superficie p-espaco-5 font-public-sans"
     >
-      <p className="font-ibm-plex-mono text-12 leading-apuracao text-destaque">
-        {aviso}
-      </p>
-      <h2 className="mt-espaco-3 font-space-grotesk text-28 leading-mapa-ficha font-bold">
+      <AvisoDadosFicticios texto={aviso} />
+      <h2 className="mt-espaco-3 pr-espaco-6 font-newsreader text-28 leading-none font-semibold">
         {nome}
       </h2>
-      <p className="mt-espaco-3 inline-flex items-center gap-espaco-2 font-space-grotesk text-15 leading-mapa-corpo">
-        <span
-          aria-hidden
-          className={`size-4.5 rounded-raio-cheio border-2 border-noite-900 ${COR_SITUACAO[situacao]}`}
-        />
-        {rotuloSituacao}
+      <p className="mt-espaco-3">
+        <SeloSituacao situacao={situacao} rotulo={rotuloSituacao} />
       </p>
-      <dl className="mt-espaco-5 grid grid-cols-2 gap-x-espaco-4 gap-y-espaco-3 font-space-grotesk text-15 leading-mapa-corpo">
+      <dl className="mt-espaco-5 grid grid-cols-2 gap-x-espaco-4 gap-y-espaco-3 text-15 leading-texto">
         {campos.map((campo) => (
           <div key={campo.rotulo}>
-            <dt className="text-texto-suave">{campo.rotulo}</dt>
+            <dt className="font-ibm-plex-mono text-12 leading-apuracao text-texto-suave">
+              {campo.rotulo}
+            </dt>
             <dd>{campo.valor}</dd>
           </div>
         ))}
       </dl>
-      <h3 className="mt-espaco-5 font-space-grotesk text-15 leading-mapa-corpo text-texto-suave">
+      <h3 className="mt-espaco-5 font-ibm-plex-mono text-12 leading-apuracao text-texto-suave">
         {rotuloMemoria}
       </h3>
-      <p className="font-space-grotesk text-15 leading-mapa-corpo">{memoria}</p>
+      <p className="text-15 leading-texto">{memoria}</p>
       {notas.map((nota) => (
         <p
           key={nota}
