@@ -49,8 +49,10 @@ export function TeatroOPrimeiroIncendio() {
           className="flex flex-col gap-7 md:gap-9 lg:flex-row"
         >
           <div className="flex flex-col gap-5.5 lg:flex-1">
-            {/* No Tablet o frame quebra o título antes de "tomado" (dois espaços no texto); a largura reproduz a quebra. */}
-            <h2 id="noite" className={`md:w-110 lg:w-auto ${TITULO}`}>
+            <h2
+              id="noite"
+              className={`md:whitespace-pre-line lg:whitespace-normal ${TITULO}`}
+            >
               {noite.titulo}
             </h2>
             <div className="flex flex-col lg:gap-6.5">
@@ -115,8 +117,7 @@ export function TeatroOPrimeiroIncendio() {
               pendencia={retorno.imagemTitulo}
               className="h-20 w-full md:absolute md:top-0 md:right-0 md:h-18 md:w-70.5 lg:h-20 lg:w-77.5"
             />
-            {/* As larguras reproduzem a quebra depois de "à" (dois espaços no texto) e deixam a foto ao lado livre. */}
-            <h2 id="retorno" className={`md:w-100 lg:w-108.5 ${TITULO}`}>
+            <h2 id="retorno" className={`md:whitespace-pre-line ${TITULO}`}>
               {retorno.titulo}
             </h2>
           </div>

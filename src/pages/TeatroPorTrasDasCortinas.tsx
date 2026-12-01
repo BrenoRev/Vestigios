@@ -135,7 +135,7 @@ export function TeatroPorTrasDasCortinas() {
         >
           <div className="relative flex flex-col gap-5.5 md:flex-row">
             <div className="flex flex-col gap-5.5 md:w-101.75 md:shrink-0 lg:w-124.75">
-              <h2 id="passagem" className={TITULO}>
+              <h2 id="passagem" className={`lg:whitespace-pre-line ${TITULO}`}>
                 {passagem.titulo}
               </h2>
               <p

@@ -37,7 +37,7 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     ),
   },
   fechado: {
-    titulo: "Fechado para revitalização, interrompido  pela pandemia",
+    titulo: "Fechado para revitalização, interrompido \npela pandemia",
     texto:
       "Sem poder receber o público de maneira apropriada, o teatro fechou suas portas em 2015, alegando um processo de revitalização. Após cumprir com as exigências, o Valdemar de Oliveira reabre as portas, seguindo seu calendário normalmente. Cinco anos após essa pequena intervenção, a casa de espetáculos encara mais uma bronca: a pandemia de Covid-19, em março de 2020. \n\nCom alertas restringindo aglomerações em locais fechados, o teatro não vê outra saída e fecha suas portas novamente. Ao longo da tensa quarentena que o mundo atravessava, o Valdemar de Oliveira tentou se proteger de mais descuidos - o que não foi possível.",
     foto: {
@@ -48,7 +48,7 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     },
   },
   arrombamentos: {
-    titulo: "Arrombamentos, furtos e depredação",
+    titulo: "Arrombamentos, \nfurtos e depredação",
     texto:
       "Segundo a Folha de Pernambuco, em 2023 – quando o teatro completava três anos do encerramento de suas atividades –, o espaço se tornava alvo de frequentes arrombamentos, roubos e depredações de todo o tipo. \n\nAlém de acumular mais problemas estruturais, o Valdemar de Oliveira sofreu desfalques na fiação, inteiramente furtada, lidando também com a destruição de bens como bebedouros, ventiladores e importantes troféus.",
     foto: {
@@ -66,7 +66,7 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     "”. \n\nThiana também acrescentou que a pouca intervenção dos associados se dava a um “desejo de ceder o teatro a alguma entidade que quisesse reformá-lo”.",
   ],
   segundoIncendio: {
-    titulo: ["O segundo incêndio:", "mais uma ferida na história do Valdemar"],
+    titulo: "O segundo incêndio: \nmais uma ferida na história do Valdemar",
     texto: [
       "Mesmo assim, as boas intenções não tiveram tempo de serem concretizadas. Na madrugada de ",
       negrito("7 de fevereiro de 2024, mais um incêndio atingia o teatro. "),

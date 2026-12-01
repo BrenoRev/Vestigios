@@ -233,8 +233,7 @@ export interface ConteudoDoApogeuARuina {
   arrombamentos: { titulo: string; texto: TextoRico; foto: FotoLegendada };
   entrevista: TextoRico;
   segundoIncendio: {
-    /** Uma entrada por linha: o frame quebra depois de "incêndio:" com dois espaços. */
-    titulo: readonly string[];
+    titulo: string;
     texto: TextoRico;
     foto: FotoLegendada;
   };

@@ -77,7 +77,7 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
     ],
   },
   passagem: {
-    titulo: "A passagem de uma geração para outra",
+    titulo: "A passagem de uma geração \npara outra",
     texto:
       "Apesar disso, o contato afetivo não só ocorria fora dos palcos. O público era bastante participativo ao contemplar, aplaudir, elogiar e criticar as apresentações, e isso impactava na vida dos atores e em suas visões sobre a rotina teatral. \n\nTodas as críticas construtivas e elogios impactaram a vida profissional de diversos artistas, refletindo a importância do Valdemar como um dos maiores teatros tradicionais de Pernambuco. \n\nEssa convivência e sonho derivado de um aprendizado também passava para a próxima geração, dando continuidade a determinadas personagens ou montagens de cena. A passagem de bastão era significativa e feita com bastante respeito.",
     imagem: foto(

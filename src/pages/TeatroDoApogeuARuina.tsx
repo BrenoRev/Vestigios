@@ -70,8 +70,7 @@ export function TeatroDoApogeuARuina() {
         </section>
 
         <section aria-labelledby="fechado" className="flex flex-col gap-5.5">
-          {/* No Desktop o frame quebra o título antes de "pela" (dois espaços no texto); a largura reproduz a quebra. */}
-          <h2 id="fechado" className={`lg:w-193.75 ${TITULO}`}>
+          <h2 id="fechado" className={`lg:whitespace-pre-line ${TITULO}`}>
             {fechado.titulo}
           </h2>
           <div className="flex flex-col gap-5.5 md:flex-row md:items-center md:justify-between md:gap-0">
@@ -93,8 +92,10 @@ export function TeatroDoApogeuARuina() {
           className="flex flex-col gap-5 md:flex-row md:justify-between md:gap-0"
         >
           <div className="flex flex-col gap-7.75 md:w-95.5 lg:w-145.75">
-            {/* No Mobile e no Tablet o frame quebra depois de "Arrombamentos," (dois espaços no texto). */}
-            <h2 id="arrombamentos" className={`w-62 md:w-auto ${TITULO}`}>
+            <h2
+              id="arrombamentos"
+              className={`whitespace-pre-line lg:whitespace-normal ${TITULO}`}
+            >
               {arrombamentos.titulo}
             </h2>
             <p className={TEXTO}>
@@ -117,12 +118,8 @@ export function TeatroDoApogeuARuina() {
           aria-labelledby="segundo-incendio"
           className="flex flex-col gap-5.5"
         >
-          <h2 id="segundo-incendio" className={TITULO}>
-            {segundoIncendio.titulo.map((linha) => (
-              <span key={linha} className="block">
-                {linha}
-              </span>
-            ))}
+          <h2 id="segundo-incendio" className={`whitespace-pre-line ${TITULO}`}>
+            {segundoIncendio.titulo}
           </h2>
           <p className={TEXTO}>
             <Texto valor={segundoIncendio.texto} />

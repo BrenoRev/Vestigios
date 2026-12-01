@@ -31,7 +31,7 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
     },
   },
   noite: {
-    titulo: "A noite em que o teatro foi tomado pelo fogo",
+    titulo: "A noite em que o teatro foi \ntomado pelo fogo",
     texto: [
       "No dia ",
       negrito("19 de outubro de 1980"),
@@ -70,7 +70,7 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
     ],
   },
   retorno: {
-    titulo: "O retorno aos palcos e à  memória recifense",
+    titulo: "O retorno aos palcos e à \nmemória recifense",
     imagemTitulo: foto(
       'imagem em faixa ao lado do título "O retorno aos palcos e à memória recifense" (310 × 80 no Desktop)',
     ),
