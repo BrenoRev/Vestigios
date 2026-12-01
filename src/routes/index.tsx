@@ -56,6 +56,14 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: "/historias/teatro-valdemar-de-oliveira/o-futuro-do-valdemar",
+        lazy: async () => {
+          const { TeatroOFuturoDoValdemar } =
+            await import("../pages/TeatroOFuturoDoValdemar");
+          return { Component: TeatroOFuturoDoValdemar };
+        },
+      },
+      {
         path: "/prototipo/mapa",
         lazy: async () => {
           const { PrototipoMapa } = await import("../pages/PrototipoMapa");

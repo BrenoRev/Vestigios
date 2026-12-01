@@ -1,4 +1,5 @@
 import type { Imagem, Pendente, TextoRico } from "./content";
+import type { Historia } from "./pagina-inicial";
 
 export interface ConteudoCabecalhoHistoria {
   /** Nome acessível da seta de retorno, que no frame só tem o ícone. */
@@ -248,4 +249,25 @@ export interface ConteudoDoApogeuARuina {
     imagem: Pendente;
   };
   proximo: CapituloTeatro;
+}
+
+export interface ConteudoOFuturoDoValdemar {
+  cabecalho: CabecalhoSubpaginaTeatro;
+  alem: { titulo: string; texto: TextoRico; imagem: Pendente };
+  reconstrucao: {
+    titulo: string;
+    imagem: Pendente;
+    introducao: string;
+    citacao: TextoRico;
+    /** O Mobile só mostra a da direita. */
+    imagemEsquerda: Pendente;
+    imagemDireita: Pendente;
+  };
+  ressurgir: { titulo: string; texto: TextoRico; imagem: Pendente };
+  outras: {
+    titulo: string;
+    botao: string;
+    historias: readonly Historia[];
+    papel: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
+  };
 }

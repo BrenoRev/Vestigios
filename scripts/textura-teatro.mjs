@@ -1,8 +1,9 @@
-// Fundos dos cartões "Conheça sua história" e papel rasgado de "Vozes que
-// guardam a memória" na abertura do Teatro Valdemar de Oliveira (187:73,
-// 247:12531, 247:14364). Cada cartão é a foto do .fig recortada pelo
-// transform da pintura (modo STRETCH), esticada ao tamanho do cartão e
-// pintada com a opacidade do frame sobre a cor de fundo: uma WebP opaca.
+// Texturas compostas do Teatro Valdemar de Oliveira: fundos dos cartões
+// "Conheça sua história" e papel rasgado de "Vozes que guardam a memória" na
+// abertura (187:73, 247:12531, 247:14364); faixas do cabeçalho, cartões finais
+// e papel de "Conheça outras histórias" nas subpáginas. Cada imagem é a foto do
+// .fig recortada pelo transform da pintura (modo STRETCH), esticada ao tamanho
+// do nó e pintada com a opacidade do frame sobre a cor de fundo.
 // node scripts/textura-teatro.mjs <no> <saida.webp>
 import fs from "node:fs";
 import sharp from "sharp";
@@ -28,16 +29,38 @@ const arquivo = fs
 const original = sharp(`figma/extraido/imagens/${arquivo}`);
 const { width: iw, height: ih } = await original.metadata();
 
-const recorte = await original
-  .extract({
-    left: Math.max(0, Math.round(P.m02 * iw)),
-    top: Math.round(P.m12 * ih),
-    width: Math.min(iw, Math.round(P.m00 * iw)),
-    height: Math.round(P.m11 * ih),
-  })
-  .resize(w, h, { fit: "fill" })
+// O transform leva o frame (0 a 1) à imagem: x = m00·u + m02. Quando ele sai
+// da imagem (escala acima de 1), a sobra fica transparente, como no Figma.
+const u0 = Math.max(0, -P.m02 / P.m00);
+const u1 = Math.min(1, (1 - P.m02) / P.m00);
+const v0 = Math.max(0, -P.m12 / P.m11);
+const v1 = Math.min(1, (1 - P.m12) / P.m11);
+const area = {
+  left: Math.round((P.m00 * u0 + P.m02) * iw),
+  top: Math.round((P.m11 * v0 + P.m12) * ih),
+};
+area.width = Math.min(iw - area.left, Math.round((u1 - u0) * P.m00 * iw));
+area.height = Math.min(ih - area.top, Math.round((v1 - v0) * P.m11 * ih));
+const dentro = {
+  left: Math.round(u0 * w),
+  top: Math.round(v0 * h),
+  width: Math.round((u1 - u0) * w),
+  height: Math.round((v1 - v0) * h),
+};
+const pedaco = await original
+  .extract(area)
+  .resize(dentro.width, dentro.height, { fit: "fill" })
   .ensureAlpha()
   .toBuffer();
+const recorte =
+  dentro.width === w && dentro.height === h
+    ? pedaco
+    : await sharp({
+        create: { width: w, height: h, channels: 4, background: "#0000" },
+      })
+        .composite([{ input: pedaco, left: dentro.left, top: dentro.top }])
+        .png()
+        .toBuffer();
 
 // O papel rasgado não tem cor de fundo e guarda a transparência; nos cartões,
 // a foto com a opacidade do frame sobre a cor sólida é uma mistura linear.
