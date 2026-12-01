@@ -11,7 +11,7 @@ import type { BaseMapa } from "../types/mapa";
 const base: BaseMapa = baseMapa;
 const serie = gerarIndicadoresMock(base);
 
-export function PrototipoMapa() {
+export function Mapa() {
   return (
     <div data-tema="c" className="min-h-dvh bg-pagina text-texto">
       <p

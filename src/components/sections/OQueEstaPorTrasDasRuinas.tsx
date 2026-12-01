@@ -39,7 +39,12 @@ export function OQueEstaPorTrasDasRuinas({
         </p>
       </header>
       <div className="relative">
-        <Botao rotulo={conteudo.botao} tema="E" tamanho="tablet-desktop" />
+        <Botao
+          rotulo={conteudo.botao}
+          rota={conteudo.rotaBotao}
+          tema="E"
+          tamanho="tablet-desktop"
+        />
       </div>
       <div className="relative h-61 w-full md:h-129.75 lg:h-160.25">
         <ImagemResponsiva

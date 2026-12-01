@@ -512,6 +512,7 @@ export const porTrasDasRuinas: ConteudoPorTrasDasRuinas = {
   texto:
     "Conheça os dados por trás da deterioração do patrimônio histórico do Recife e entenda a dimensão desse problema.",
   botao: "Destroço em Dados",
+  rotaBotao: "/mapa",
   papel: { arquivo: papelRasgadoFaixa, alt: "", ...creditoEquipe },
   ilustracao: {
     arquivo: ilustracaoPredioEmTraco,

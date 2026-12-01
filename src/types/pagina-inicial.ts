@@ -70,6 +70,8 @@ export interface ConteudoPorTrasDasRuinas {
   titulo: string;
   texto: string;
   botao: string;
+  /** Destino do botão: o mapa, como o Design pede no comentário "Levar para o mapa". */
+  rotaBotao: string;
   papel: Imagem;
   ilustracao: Imagem;
 }
