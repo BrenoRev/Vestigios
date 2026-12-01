@@ -1,4 +1,5 @@
 import { MenuMobile } from "../components/layout/MenuMobile";
+import { Rodape } from "../components/layout/Rodape";
 import { GuiaDeLeitura } from "../components/sections/GuiaDeLeitura";
 import { HeroSection } from "../components/sections/HeroSection";
 import { Materia } from "../components/sections/Materia";
@@ -26,6 +27,7 @@ import {
   quemPodeMudar,
   tresHistorias,
 } from "../content/pagina-inicial";
+import { rodape } from "../content/rodape";
 
 export function Inicio() {
   return (
@@ -46,6 +48,7 @@ export function Inicio() {
         <Materia conteudo={responsaveis} />
         <Materia conteudo={futuro} />
       </main>
+      <Rodape conteudo={rodape} />
     </div>
   );
 }

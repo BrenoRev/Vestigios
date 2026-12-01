@@ -1,4 +1,5 @@
-type Tema = "A" | "B" | "C" | "D" | "E" | "F";
+/** "B-claro": instância Tema=B do rodapé com as cores trocadas para areia/100 e terra/900. */
+type Tema = "A" | "B" | "B-claro" | "C" | "D" | "E" | "F";
 
 type BotaoProps = {
   rotulo: string;
@@ -26,6 +27,7 @@ const ESTILOS: Record<Tema, { base: string; hover?: string }> = {
     base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
   },
   B: { base: "bg-ferrugem-600 text-areia-100", hover: "bg-botao-b-hover" },
+  "B-claro": { base: "bg-areia-100 text-terra-900" },
   C: {
     base: "borda-1-5 border-noite-100 bg-noite-900 text-noite-100",
     hover: "bg-botao-c-hover",

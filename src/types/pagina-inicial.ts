@@ -235,3 +235,21 @@ export interface ConteudoGuia {
     };
   };
 }
+
+export interface CursoRodape {
+  curso: string;
+  pessoas: readonly string[];
+}
+
+export interface ConteudoRodape {
+  alvo: string;
+  logoUfpe: Imagem;
+  logoVestigios: Imagem;
+  apresentacao: string;
+  textura: Imagem;
+  docente: { titulo: string; pessoas: readonly string[] };
+  discente: { titulo: string; cursos: readonly CursoRodape[] };
+  /** O Figma mostra um e-mail sob cada nome; até chegarem, o rodapé mostra só os nomes. */
+  emails: Pendente;
+  contribuicao: { titulo: string; descricao: string; botao: string };
+}
