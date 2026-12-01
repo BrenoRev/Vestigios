@@ -220,13 +220,13 @@ Exceções para o Design confirmar (provável desvio): rótulos de esfera de 22 
 
 Servidas por `@fontsource` (latim, `font-display: swap`), licença OFL-1.1 em todas. Pesos: os que as telas e os componentes usam.
 
-| Token                     | Família          | Pesos carregados        |
-| ------------------------- | ---------------- | ----------------------- |
-| `--font-ibm-plex-mono`    | IBM Plex Mono    | 300, 400, 500, 600, 700 |
-| `--font-public-sans`      | Public Sans      | 400, 500, 600, 700      |
-| `--font-work-sans`        | Work Sans        | 500, 600, 700           |
-| `--font-newsreader`       | Newsreader       | 400, 500, 600           |
-| `--font-dm-serif-display` | DM Serif Display | 400                     |
+| Token                     | Família                                        | Pesos carregados        |
+| ------------------------- | ---------------------------------------------- | ----------------------- |
+| `--font-ibm-plex-mono`    | IBM Plex Mono                                  | 300, 400, 500, 600, 700 |
+| `--font-public-sans`      | Public Sans                                    | 400, 500, 600, 700      |
+| `--font-work-sans`        | Work Sans                                      | 500, 600, 700           |
+| `--font-newsreader`       | Newsreader Variable (opsz automático, ADR-024) | 200 a 800               |
+| `--font-dm-serif-display` | DM Serif Display                               | 400                     |
 
 Fora do carregamento: **Space Grotesk** (Regular em 2 textos de componentes, a confirmar), **Pacifico** (é a fonte base da frase do Hero, mas o texto visível usa Public Sans), **Inter** e **Inria Serif** (só nos frames de exploração de 1280).
 

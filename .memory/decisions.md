@@ -258,3 +258,11 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
 - **Alternativas descartadas:** `kiwi-schema` como dependência (o leitor próprio tem cerca de 100 linhas e evita Stop & Ask de dependência); plano Education do Figma (depende de verificação de cada estudante e não resolve o trabalho offline); colar o código gerado pelo MCP (medidas fixas e fora dos tokens).
 - **Consequência:** qualquer integrante com o `.fig` em `figma/` roda o mesmo fluxo. A página principal antiga é substituída seção por seção; a limpeza dos componentes sem uso fica para a última unidade da fila.
 - **Adendo (2026-12-01, pedido do responsável):** nada provisório. Texto, imagens, ilustrações e logos do Figma são finais, com autoria e licença confirmadas pelo responsável. O texto do Figma é transcrito literalmente e vence os textos registrados antes (ADR-022) onde divergirem; as matérias das histórias continuam em `src/content/` para as páginas próprias. No tipo `Imagem`: `credito` "Equipe Vestígios", `licenca` "Própria, uso autorizado pela equipe", `acervo` "Vestígios" (ou o nome da instituição, nos logos institucionais). Isso substitui o item 5 acima no que diz respeito a `provisorio(...)`.
+
+## ADR-024: Newsreader pela versão variável
+
+- **Data:** 2026-12-01
+- **Contexto:** os títulos em Newsreader saíam cerca de 13% mais largos que no Figma, com quebras de linha diferentes. O Figma usa a fonte variável com o eixo de tamanho óptico (`opsz`) automático; o `@fontsource/newsreader` estático não tem esse eixo.
+- **Decisão (autorizada pelo responsável):** trocar `@fontsource/newsreader` por `@fontsource-variable/newsreader` (`opsz.css`, família "Newsreader Variable"). O navegador aplica o tamanho óptico sozinho (`font-optical-sizing: auto`). Conferido no Hero: título igual ao Figma em 1024 e 360.
+- **Alternativas descartadas:** manter a estática (títulos mais largos que o protótipo); ajustar `letter-spacing` à mão (não reproduz o desenho das letras em cada tamanho).
+- **Consequência:** um arquivo woff2 variável por subconjunto no lugar de três pesos estáticos; só o subconjunto latino é baixado.
