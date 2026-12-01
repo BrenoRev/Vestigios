@@ -11,7 +11,7 @@ import type { TextosMapa } from "../types/mapa";
 /** O Figma não desenha o mapa: a trilha segue a das histórias e parte do capítulo 3, onde fica o botão "Destroço em Dados". */
 export const cabecalhoMapa: ConteudoCabecalhoHistoria = {
   rotuloRetornar: "Voltar para o capítulo 3 da página principal",
-  caminho: "Vestigios / 03 O que está por trás das ruínas ",
+  caminho: "Vestígios / 03 O que está por trás das ruínas ",
   atual: "/ Mapa dos Dados",
   titulo: "Mapa dos Dados",
 };
@@ -19,7 +19,7 @@ export const cabecalhoMapa: ConteudoCabecalhoHistoria = {
 export const textosMapa: TextosMapa = {
   aviso: "DADOS FICTÍCIOS — PROTÓTIPO",
   introducao:
-    "Protótipo de interação. Os bairros e os prédios são reais; os indicadores, a situação, as datas, os usos e os textos são inventados para teste.",
+    "Protótipo de interação. Os bairros e os prédios são reais. Os indicadores, a situação, as datas, os usos e os textos foram inventados para teste.",
   rotuloMapa: "Mapa do Recife com os prédios",
   situacoes: {
     abandonado: "Abandonado",
