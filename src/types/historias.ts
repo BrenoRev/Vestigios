@@ -7,6 +7,8 @@ export interface ConteudoCabecalhoHistoria {
   caminho: string;
   /** Trecho final da trilha, em Regular. */
   atual: string;
+  /** No Tablet e no Mobile do Ribamar a trilha inteira é ExtraLight. */
+  atualRegularSoNoDesktop?: boolean;
   titulo: string;
   subtitulo: string;
 }
@@ -48,4 +50,45 @@ export interface ConteudoCasarao {
     texto: TextoRico;
     imagens: readonly [Pendente, Pendente];
   };
+}
+
+export interface ConteudoRibamar {
+  cabecalho: ConteudoCabecalhoHistoria;
+  origem: BlocoHistoria;
+  significado: BlocoHistoria;
+  irmandade: BlocoHistoria;
+  estrutura: {
+    titulo: string;
+    subtitulo: string;
+    introducao: string;
+    texto: TextoRico;
+    imagem: Pendente;
+  };
+  fachada: BlocoHistoria;
+  rota: {
+    titulo: string;
+    subtitulo: string;
+    /** O Mobile intercala uma imagem depois de cada parte; no Tablet e no Desktop as partes são parágrafos seguidos. */
+    partes: readonly [TextoRico, TextoRico, TextoRico];
+    imagens: readonly [Pendente, Pendente, Pendente];
+  };
+  movimento: {
+    titulo: string;
+    cotidiano: Omit<BlocoHistoria, "imagem"> & {
+      /** A segunda só aparece no Tablet e no Desktop. */
+      imagens: readonly [Pendente, Pendente];
+    };
+    deterioracao: BlocoHistoria;
+  };
+  restauracao: {
+    titulo: string;
+    investimento: Omit<BlocoHistoria, "imagem">;
+    importancia: BlocoHistoria;
+  };
+  curiosa: {
+    titulo: string;
+    nome: Omit<BlocoHistoria, "imagem">;
+    degraus: BlocoHistoria;
+  };
+  futuro: { titulo: string; texto: TextoRico; imagem: Pendente };
 }

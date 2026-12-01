@@ -3,13 +3,15 @@ import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { Texto } from "../components/ui/Texto";
 import { casaraoDaVarzea } from "../content/casarao-da-varzea";
 
-const TITULO =
-  "font-newsreader leading-none font-semibold whitespace-pre-line text-pagina";
+const TITULO_BASE =
+  "font-newsreader leading-none font-semibold whitespace-pre-line";
+const TITULO = `${TITULO_BASE} text-pagina`;
 const TAMANHO_TITULO = "text-28 md:text-36 lg:text-40";
 const TITULO_SECAO =
   "font-newsreader text-36 leading-none font-semibold text-pagina md:text-48 lg:text-64";
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px).
-const TEXTO = "font-public-sans tracking-texto whitespace-pre-line text-pagina";
+const TEXTO_BASE = "font-public-sans tracking-texto whitespace-pre-line";
+const TEXTO = `${TEXTO_BASE} text-pagina`;
 const TAMANHO_TEXTO = "text-16 leading-5.75 md:text-18 md:leading-6.5";
 
 export function CasaraoDaVarzea() {
@@ -30,7 +32,10 @@ export function CasaraoDaVarzea() {
   return (
     <div className="bg-fundo-historia">
       <main className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-12 md:p-12 lg:gap-11.5 lg:p-13">
-        <CabecalhoHistoria conteudo={cabecalho} />
+        <CabecalhoHistoria
+          conteudo={cabecalho}
+          classeEspaco="mt-7 md:mt-12 lg:mt-6"
+        />
 
         <section className="flex flex-col gap-7 md:flex-row md:gap-9 lg:items-start lg:justify-between lg:gap-0">
           <div className="flex flex-col gap-7 md:flex-1 md:gap-10.5 lg:w-134 lg:flex-none lg:gap-5.5">
@@ -89,7 +94,7 @@ export function CasaraoDaVarzea() {
         <section className="flex flex-col gap-7 md:gap-12 lg:gap-11.5">
           <div className="flex flex-col gap-2.5 md:gap-espaco-2">
             <h2
-              className={`text-center text-ruina-100 ${TITULO} ${TAMANHO_TITULO}`}
+              className={`text-center text-ruina-100 ${TITULO_BASE} ${TAMANHO_TITULO}`}
             >
               {movimento.titulo}
             </h2>
@@ -110,7 +115,7 @@ export function CasaraoDaVarzea() {
           </div>
           <div className="flex flex-col gap-espaco-6 md:flex-row md:gap-espaco-6 lg:gap-11.5">
             <p
-              className={`font-medium text-ruina-100 md:w-104.25 md:shrink-0 ${TEXTO} ${TAMANHO_TEXTO}`}
+              className={`font-medium text-ruina-100 md:w-104.25 md:shrink-0 ${TEXTO_BASE} ${TAMANHO_TEXTO}`}
             >
               <Texto valor={movimento.texto} />
             </p>

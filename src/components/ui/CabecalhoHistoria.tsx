@@ -5,16 +5,17 @@ import { Icone } from "./Icone";
 
 interface CabecalhoHistoriaProps {
   conteudo: ConteudoCabecalhoHistoria;
-  className?: string;
+  /** Distância entre a trilha e o título, que acompanha o espaçamento de cada frame. */
+  classeEspaco: string;
 }
 
 // A seta é a instância "Retornar" do Menu Navegação, espelhada e fora do fluxo no frame; o clique leva ao topo da página principal (frame 7:3).
 export function CabecalhoHistoria({
   conteudo,
-  className = "",
+  classeEspaco,
 }: CabecalhoHistoriaProps) {
   return (
-    <header className={`relative flex flex-col ${className}`}>
+    <header className="relative flex flex-col">
       <Link
         to="/"
         aria-label={conteudo.rotuloRetornar}
@@ -25,10 +26,20 @@ export function CabecalhoHistoria({
       <p className="flex h-19.25 w-78.75 items-end font-ibm-plex-mono text-12 leading-apuracao text-laranja-400 md:h-14.25 md:w-auto md:text-16 lg:h-13.5">
         <span>
           <span className="font-extralight">{conteudo.caminho}</span>
-          {conteudo.atual}
+          <span
+            className={
+              conteudo.atualRegularSoNoDesktop
+                ? "font-extralight lg:font-normal"
+                : undefined
+            }
+          >
+            {conteudo.atual}
+          </span>
         </span>
       </p>
-      <h1 className="mt-7 font-newsreader leading-none font-semibold text-pagina md:mt-12 lg:mt-6">
+      <h1
+        className={`font-newsreader leading-none font-semibold text-pagina ${classeEspaco}`}
+      >
         <span className="block text-36 md:text-48 lg:text-56">
           {conteudo.titulo}
         </span>

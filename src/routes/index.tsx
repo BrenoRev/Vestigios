@@ -16,6 +16,14 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: "/historias/igreja-sao-jose-do-ribamar",
+        lazy: async () => {
+          const { IgrejaSaoJoseDoRibamar } =
+            await import("../pages/IgrejaSaoJoseDoRibamar");
+          return { Component: IgrejaSaoJoseDoRibamar };
+        },
+      },
+      {
         path: "/prototipo/mapa",
         lazy: async () => {
           const { PrototipoMapa } = await import("../pages/PrototipoMapa");
