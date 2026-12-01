@@ -13,22 +13,22 @@ Status usado:
 
 Os itens 1 a 7 já foram ajustados no site (PR #17, adendo do ADR-023). O item 8 depende de decisão.
 
-| #   | Onde                                           | O que o Design pediu                                                                                                   | Situação                                              |
-| --- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| 1   | Guia, "O que muda quando um imóvel é tombado?" | Ícone "Sem desapropriação" em "Não é desapropriação!" e ícone "Dono" em "A propriedade continua a mesma".              | Ajustado: os dois ícones estavam trocados.            |
-| 2   | Hero, quadrado no canto                        | Ícone de seta que leva ao capítulo 4 ("Levar para matéria 4").                                                         | Ajustado: seta para baixo com link para o capítulo 4. |
-| 3   | Menu no Mobile                                 | Sanduíche até passar o banner; depois o "Menu Guia" com "1/6", "2/6"… conforme a rolagem, que abre o índice ao clicar. | Ajustado.                                             |
-| 4   | Índice no Tablet e no Desktop                  | Quando o índice sai da tela, vira o "Menu Guia" flutuante.                                                             | Ajustado.                                             |
-| 5   | Estados do índice (componente "Sess")          | Seções lidas em laranja, atual em negrito com ponto maior, futuras em cinza.                                           | Ajustado.                                             |
-| 6   | Acordeão do Guia                               | Só o primeiro item começa aberto, nos três tamanhos.                                                                   | Ajustado; todos abrem e fecham nos três tamanhos.     |
-| 7   | Teatro, foto de abertura                       | A faixa sob a foto é o lugar do crédito da imagem.                                                                     | Ajustado: a faixa voltou, com o crédito a preencher.  |
-| 8   | Capítulo 3, botão "Destroço em Dados"          | Leva para o mapa.                                                                                                      | Decidir: o único mapa hoje tem dados fictícios.       |
+| #   | Onde                                           | O que o Design pediu                                                                                                   | Situação                                               |
+| --- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 1   | Guia, "O que muda quando um imóvel é tombado?" | Ícone "Sem desapropriação" em "Não é desapropriação!" e ícone "Dono" em "A propriedade continua a mesma".              | Ajustado: os dois ícones estavam trocados.             |
+| 2   | Hero, quadrado no canto                        | Ícone de seta que leva ao capítulo 4 ("Levar para matéria 4").                                                         | Ajustado: seta para baixo com link para o capítulo 4.  |
+| 3   | Menu no Mobile                                 | Sanduíche até passar o banner; depois o "Menu Guia" com "1/6", "2/6"… conforme a rolagem, que abre o índice ao clicar. | Ajustado.                                              |
+| 4   | Índice no Tablet e no Desktop                  | Quando o índice sai da tela, vira o "Menu Guia" flutuante.                                                             | Ajustado.                                              |
+| 5   | Estados do índice (componente "Sess")          | Seções lidas em laranja, atual em negrito com ponto maior, futuras em cinza.                                           | Ajustado.                                              |
+| 6   | Acordeão do Guia                               | Só o primeiro item começa aberto, nos três tamanhos.                                                                   | Ajustado; todos abrem e fecham nos três tamanhos.      |
+| 7   | Teatro, foto de abertura                       | A faixa sob a foto é o lugar do crédito da imagem.                                                                     | Ajustado: a faixa voltou, com o crédito a preencher.   |
+| 8   | Capítulo 3, botão "Destroço em Dados"          | Leva para o mapa.                                                                                                      | Feito: leva a `/mapa`, com o aviso de dados fictícios. |
 
 As descrições das pendências também mudaram: os três "logos" do bloco "Quem protege" (Iphan, Fundarpe, Prefeitura) são as silhuetas do Brasil, de Pernambuco e do Recife, e cada espaço vazio diz se ali vai foto ou ilustração. As faixas "Lorem ipsum set" do Teatro são o lugar do crédito de cada foto.
 
 ## Decidir
 
-- **Mapa (Capítulo 3):** o Design quer que "Destroço em Dados" leve ao mapa. O único mapa hoje é `/prototipo/mapa`, com dados fictícios. Ligar o botão a ele publica dados inventados; o caminho é esperar o mapa com dados reais ou ligar a uma versão sem os dados fictícios.
+- **Mapa (Capítulo 3):** o Design quer que "Destroço em Dados" leve ao mapa. Decidido pelo responsável em 2026-12-01: o botão leva a `/mapa`, que mantém os dados fictícios com o aviso "DADOS FICTÍCIOS — PROTÓTIPO" visível sem interação, até os dados reais chegarem (ADR-021, adendo da rota final). O visual do mapa não tem frame no Figma; as escolhas estão no adendo, para o Design validar.
 - **Botões dos cartões do Teatro no Tablet** (`247:12531`): os três comentários estão um cartão fora do lugar. O botão de "Do apogeu à ruína:" diz "Abrir Por trás das cortinas", o de "O primeiro incêndio:" diz "Abrir Do apogeu à ruína" e o de "O futuro do Valdemar" diz "Abrir O primeiro incêndio". Deve ser sobra de antes de os cartões trocarem de ordem no Tablet. O site leva cada cartão à página do próprio título; o Design confirma.
 - **Caminho do tombamento no Tablet e no Mobile** (Guia, Desktop `7:5`): "Ilustração: ajustar para o formato da tela tablet e mobile". É tarefa do Design; o site usa o que está hoje nos frames de cada tamanho e precisa ser atualizado quando a ilustração nova chegar.
 - **Teatro, ilustração sem definição** (`275:3181`): "Ilustração: nao sei oq sugerir :P", com a resposta de Raphaella: "o local ta certo?". Sem ação para o site até o Design fechar.
