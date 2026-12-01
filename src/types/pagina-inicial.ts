@@ -25,7 +25,8 @@ export interface ConteudoHero {
   /** Uma entrada por linha, como as quebras do frame. */
   titulo: readonly string[];
   subtitulo: string;
-  selo: Pendente;
+  /** Seta do canto do Hero: leva ao capítulo 4 (comentários do Design no Figma). */
+  seta: { rotulo: string; alvo: string };
 }
 
 export interface ConteudoCapitulo1 {

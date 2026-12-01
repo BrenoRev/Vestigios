@@ -21,7 +21,7 @@ export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
     texto:
       "A Igreja de São José do Ribamar foi, primariamente, fundada por marceneiros e carpinteiros em 1653 – tendo estes se articulado com instituições paroquiais, que por sua vez criaram a Irmandade dos Marceneiros, Carpinteiros e Pedreiros –, foi concluída apenas em 1735. Em 1752 a irmandade pediu à Câmara do Recife o registro de um terreno junto à cacimba do Cajueiro para fundar o templo em honra de São José, padroeiro dos artífices.\n\nO bispo de Olinda autorizou a obra no mesmo ano e exigiu cinco degraus acima da rua, para proteger a igreja das cheias do rio. A pedra fundamental foi lançada em 29 de junho de 1752, e a imagem do santo entrou no templo em 1754, na presença do governador Correia de Sá.",
     imagem: pendente(
-      'foto de "A origem de um templo construído por trabalhadores" na página da Igreja São José do Ribamar (quadriculado no Figma: 346 × 466 no Desktop), Design',
+      'ilustração de "A origem de um templo construído por trabalhadores" na página da Igreja São José do Ribamar (quadriculado no Figma: 346 × 466 no Desktop); o Design pediu: ilustração do lugar, Design',
     ),
   },
   significado: {
@@ -29,7 +29,7 @@ export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
     texto:
       'O nome "Ribamar" indica um lugar à beira-mar, e a igreja ficava de fato à margem do Capibaribe. Hoje ela está a cerca de 200 metros da água, por causa dos aterros dos séculos XIX e XX.\n\nA tradição que liga o templo a uma capela de 1653, no fim do período holandês, é contestada. O pesquisador Ricardo Pacheco, em seu livro "Um templo e seus tempos: a igreja de São José do Ribamar do Recife", considera que essa data foi gravada na fachada só no início do século XX, para associar o prédio ao período holandês.',
     imagem: pendente(
-      'foto de "O significado de Ribamar e as origens contestadas" na página da Igreja São José do Ribamar (quadriculado no Figma: 346 × 362 no Desktop), Design',
+      'foto de "O significado de Ribamar e as origens contestadas" na página da Igreja São José do Ribamar (quadriculado no Figma: 346 × 362 no Desktop); o Design pediu: fachada da igreja, Design',
     ),
   },
   irmandade: {
@@ -48,7 +48,7 @@ export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
     texto:
       "Sobre o arco da capela-mor estão as datas 1752 e 1778, que marcam duas etapas de obra.\n\n\nA estrutura original, a volumetria e a disposição dos altares são características da arquitetura religiosa do século XVIII.\n\n\nOs altares laterais foram sendo construídos pelas irmandades ao longo do século XIX, e em 1896 a igreja reabriu depois de três anos de reformas internas.",
     imagem: pendente(
-      'foto de "A estrutura da Igreja" na página da Igreja São José do Ribamar (quadriculado no Figma: 457 × 338 no Desktop), Design',
+      'ilustração de "A estrutura da Igreja" na página da Igreja São José do Ribamar (quadriculado no Figma: 457 × 338 no Desktop); o Design pediu: que relacione o descritivo das estruturas com as datas 1752 e 1778, Design',
     ),
   },
   fachada: {
@@ -102,7 +102,7 @@ export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
       texto:
         "A deterioração da Igreja de São José do Ribamar ocorreu por uma combinação de descaso administrativo, umidade do solo e intervenções inadequadas ao longo do tempo.\n\nConforme apontam análises historiográficas e de conservação do patrimônio, como os estudos detalhados pelo historiador Ricardo Pacheco e especialistas em restauro —, o templo sofreu grave degradação física impulsionada por fatores estruturais. Erguida em uma antiga área de manguezal, a edificação enfrenta crônica saturação e salinização por capilaridade.\n\nA degradação acelerou-se drasticamente após o rompimento não tratado de uma das tesouras da cobertura de madeira.\n\nSem reparo imediato ao longo dos anos, a sobrecarga sobre a estrutura causou a ruína parcial do telhado, infiltrações contínuas, danos graves aos forros e piso de assoalho, além do comprometimento de alvenarias e elementos artísticos, resultando na interdição parcial do templo até a viabilização de obras de restauro e consolidação estrutural.",
       imagem: pendente(
-        'foto de "O processo de deterioração" na página da Igreja São José do Ribamar (quadriculado no Figma: 346 × 281 no Desktop), Design',
+        'ilustração de "O processo de deterioração" na página da Igreja São José do Ribamar (quadriculado no Figma: 346 × 281 no Desktop); o Design pediu: ruínas, Design',
       ),
     },
   },

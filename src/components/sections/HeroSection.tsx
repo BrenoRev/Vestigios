@@ -1,7 +1,7 @@
+import { ArrowDownIcon } from "@phosphor-icons/react";
 import { ehPendente } from "../../content/pendente";
 import type { ConteudoHero } from "../../types/pagina-inicial";
 import { Container } from "../layout/Container";
-import { EspacoReservado } from "../ui/EspacoReservado";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
 import { Logo } from "../ui/Logo";
 
@@ -10,7 +10,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ conteudo }: HeroSectionProps) {
-  const { fundo, titulo, subtitulo, selo } = conteudo;
+  const { fundo, titulo, subtitulo, seta } = conteudo;
 
   return (
     <section id="hero" className="relative overflow-hidden bg-fundo-hero">
@@ -44,10 +44,13 @@ export function HeroSection({ conteudo }: HeroSectionProps) {
             </p>
           </div>
         </div>
-        <EspacoReservado
-          pendencia={selo}
-          className="size-9 shrink-0 md:size-12 lg:size-15"
-        />
+        <a
+          href={`#${seta.alvo}`}
+          aria-label={seta.rotulo}
+          className="flex size-9 shrink-0 items-center justify-center text-pagina focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:size-12 lg:size-15"
+        >
+          <ArrowDownIcon aria-hidden weight="light" className="size-full" />
+        </a>
       </Container>
     </section>
   );

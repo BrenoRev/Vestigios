@@ -33,7 +33,7 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     texto:
       "No novo milênio, o Valdemar de Oliveira continuava a atrair mais pessoas, dedicando-se à promoção de festivais teatrais e às peças para o público infanto-juvenil. Entretanto, a esperança de um futuro estável para o teatro foi interrompida por pontuais problemas técnicos na segurança interna do espaço.\n\nO Corpo de Bombeiros, em uma de suas vistorias, apreendeu extintores de incêndio fora do prazo de validade, além de apontarem lacunas técnicas nas imediações do palco: placas para saídas de emergência desgastadas, ausência de cômodos para acessibilidade, entre outros.",
     imagem: foto(
-      'foto de "Os primeiros sinais de deterioração" (442 × 442 no Desktop)',
+      'ilustração de deterioração para "Os primeiros sinais de deterioração" (442 × 442 no Desktop)',
     ),
   },
   fechado: {
@@ -81,7 +81,7 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     titulo: "O abandono e as promessas de revitalização",
     tituloMobile: "O abandono \ne as promessas \nde revitalização",
     imagemTituloMobile: foto(
-      'imagem ao lado do título "O abandono e as promessas de revitalização" (115 × 84, só no Mobile)',
+      'ilustração ao lado do título "O abandono e as promessas de revitalização" (115 × 84, só no Mobile)',
     ),
     texto: [
       "Desde então, o teatro segue abandonado às traças, sem receber amparo efetivo. Mesmo com promessas recentes de revitalização e tombamento por parte da ",
