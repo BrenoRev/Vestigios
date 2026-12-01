@@ -123,6 +123,23 @@ export interface ConteudoQuemPodeMudar {
   };
 }
 
+export interface BlocoFuturo {
+  titulo: Texto;
+  texto: Texto;
+  imagem: Pendente;
+}
+
+export interface ConteudoFuturo {
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  preservar: BlocoFuturo & { introducao: Texto; vaso: Imagem };
+  ocupacao: BlocoFuturo;
+  moradia: BlocoFuturo;
+  semExpulsar: BlocoFuturo;
+  recife: BlocoFuturo & { poste: Imagem };
+}
+
 export interface Cabecalho {
   titulo: Texto;
   /** Parágrafos separados por linha em branco, como no frame. */

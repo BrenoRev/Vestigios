@@ -8,6 +8,7 @@ import iconeProtecao from "../assets/images/icone-protecao-do-imovel.svg";
 import type {
   ConteudoGuia,
   ConteudoCapitulo1,
+  ConteudoFuturo,
   ConteudoHero,
   ConteudoIndice,
   ConteudoMateria,
@@ -22,6 +23,8 @@ import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.
 import ilustracaoCaminhoDoTombamento from "../assets/images/ilustracao-caminho-do-tombamento.webp?responsiva";
 import ilustracaoFachada from "../assets/images/ilustracao-fachada-em-ruina.webp?responsiva";
 import ilustracaoPoste from "../assets/images/ilustracao-poste.webp?responsiva";
+import ilustracaoPosteDuplo from "../assets/images/ilustracao-poste-duplo.webp?responsiva";
+import ilustracaoVasoDeFlores from "../assets/images/ilustracao-vaso-de-flores.webp?responsiva";
 import rachadurasDesktop from "../assets/textures/rachaduras-desktop.webp?responsiva";
 import rachadurasMobile from "../assets/textures/rachaduras-mobile.webp?responsiva";
 import rachadurasTablet from "../assets/textures/rachaduras-tablet.webp?responsiva";
@@ -613,5 +616,67 @@ export const quemPodeMudar: ConteudoQuemPodeMudar = {
     imagemEstimativa: pendente(
       "imagem da estimativa de moradores (quadriculado no Figma: 910 × 190 no Desktop), Design",
     ),
+  },
+};
+
+export const futuroQueQueremos: ConteudoFuturo = {
+  alvo: "o-futuro-que-queremos",
+  rotulo: "Capítulo 6:",
+  titulo: "O futuro que queremos para a cidade",
+  preservar: {
+    titulo: "Preservar é manter a cidade viva",
+    introducao: [
+      "São construções que guardam",
+      negrito(" valor cultural, arquitetônico, social ou artístico"),
+      " e ajudam a",
+      negrito(" contar a história de uma cidade ou de um povo."),
+    ],
+    imagem: pendente(
+      'imagem de "Preservar é manter a cidade viva" no capítulo 6 (quadriculado no Figma: 719 × 268 no Desktop), Design',
+    ),
+    texto:
+      "A cidade respira cultura, memória e histórias de muitas pessoas que transitam por ela.\nNos prédios, não é diferente. Dentro desses espaços existem memórias, encontros e formações culturais que também fazem parte da vida urbana.\n\nRevitalizar e preservar esses locais vai muito além de movimentar um ponto turístico.\n\nÉ manter viva uma tradição que já existia, resgatar histórias e fortalecer comunidades e identidades que também constroem a cidade.",
+    vaso: {
+      arquivo: ilustracaoVasoDeFlores,
+      alt: "Desenho em traço de um vaso ornamentado com um grande arranjo de flores.",
+      ...creditoEquipe,
+    },
+  },
+  ocupacao: {
+    titulo: "Quem queremos que ocupe esses espaços?",
+    imagem: pendente(
+      'imagem de "Quem queremos que ocupe esses espaços?" no capítulo 6 (quadriculado no Figma: 279 × 390 no Desktop), Design',
+    ),
+    texto:
+      "Por isso, pensar no futuro de Recife também exige pensar em quem vai ocupar esses espaços.\n\nOs planos de revitalização costumam oferecer incentivos fiscais para grandes âncoras, mas uma perspectiva viável é que a Prefeitura subsidie aluguéis e zere impostos.\n\nAssim, coletivos culturais, artistas locais, pequenos artesãos e cooperativas podem ocupar os terrenos dos prédios abandonados e a cultura pode devolver a circulação de pessoas às ruas.\n\nAo invés de focar apenas em atrair construtoras para erguer “quitinetes de luxo”, o futuro do Recife passa também pelo retrofit, reforma e modernização de estruturas existentes, como antigos prédios comerciais, transformando-os em moradia popular.",
+  },
+  moradia: {
+    titulo: ["Moradia e reocupação: ", sublinhado("exemplos possíveis")],
+    texto:
+      "Movimentos de luta por moradia já demonstraram que prédios do INSS e de massas falidas podem ter estrutura suficiente para abrigar centenas de famílias de forma digna.\n\nUm dos exemplos mais recentes é o Edifício Segadas Viana, antigo prédio do INSS no bairro de Santo Antônio, ocupado desde 2021 por 120 famílias ligadas a movimentos sociais.\n\nApós um acordo entre o Governo de Pernambuco e o INSS, o Estado abriu um chamamento público para o projeto de retrofit e anunciou a destinação do imóvel à habitação de interesse social pelo programa Morar Bem PE.",
+    imagem: pendente(
+      'imagem de "Moradia e reocupação: exemplos possíveis" no capítulo 6 (quadriculado no Figma: 510 × 436 no Desktop), Design',
+    ),
+  },
+  semExpulsar: {
+    titulo: "Revitalizar sem expulsar",
+    texto:
+      "Apesar disso, revitalizar também exige cuidado com os efeitos dessas transformações.\n\nEspecialistas em retrofit para habitação social já alertam que, sem regras claras, o próprio processo pode se tornar uma nova frente da especulação imobiliária e da pressão sob os preços do entorno imediato.",
+    imagem: pendente(
+      'imagem de "Revitalizar sem expulsar" no capítulo 6 (quadriculado no Figma: 510 × 234 no Desktop), Design',
+    ),
+  },
+  recife: {
+    titulo: "O futuro que queremos para Recife",
+    texto:
+      "O futuro do Recife, portanto, não precisa significar apagar o que existe para construir algo novo.\n\nPode significar olhar para os espaços que já estão ali, reconhecer suas histórias e encontrar formas de devolvê-los à cidade.\n\nPorque revitalizar não é apenas reformar prédios.\n\nÉ decidir quem terá direito de viver, circular, trabalhar, criar e construir novas histórias dentro deles.",
+    imagem: pendente(
+      'imagem de "O futuro que queremos para Recife" no capítulo 6 (quadriculado no Figma: 474 × 416 no Desktop), Design',
+    ),
+    poste: {
+      arquivo: ilustracaoPosteDuplo,
+      alt: "Desenho em traço de um poste de iluminação antigo com duas luminárias.",
+      ...creditoEquipe,
+    },
   },
 };
