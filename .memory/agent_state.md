@@ -36,6 +36,8 @@
 ## Em andamento
 
 - **Redesenho do Figma (branch `feat/redesenho`, ADR-023):** o Design refez a página principal e criou páginas para Teatro (com 4 subpáginas), Casarão e Ribamar. Ferramentas sem MCP em `scripts/` (`fig-extrair`, `fig-no`, `fig-svg`, `comparar-tela`); o agente `implementador-figma` segue a fila em `.memory/fila-redesenho.md`, com status por unidade e notas para Design e Jornalismo.
+  - Feito (2026-12-01, commits locais, sem push): 1 tokens (`12f3974`), 2 Hero e navegação (`5d34632`), 3 Cap. 1 (`3fd6eda`), 4 Quebra poética (`458be23`). Texto do Figma é final e entra sem `provisorio` (regra do responsável de 2026-12-01); ilustrações com `creditoEquipe` (`src/content/creditos.ts`). A frase antiga do Hero ("não é acidente") saiu com o redesenho. A Navbar antiga saiu da `/` e só resta no `/prototipo/mapa`.
+  - Próximo: unidade 5 (Guia de Leitura), com diagnóstico já anotado na fila. Diferença conhecida em todas as seções: Newsreader estática fica ~13% mais larga que no Figma (falta o eixo de tamanho óptico; decidir se entra `@fontsource-variable/newsreader`).
 - **Mapa com dados fictícios na `main`:** os PRs #14 e #15 levaram `/prototipo/mapa` para a produção, contra o que o ADR-021 previa. Falta o responsável decidir se a rota sai da produção.
 
 ## Bloqueado por decisão
