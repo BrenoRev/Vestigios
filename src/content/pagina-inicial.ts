@@ -1,11 +1,14 @@
 import type {
   ConteudoGuia,
+  ConteudoCapitulo1,
   ConteudoHero,
   ConteudoIndice,
   ConteudoMateria,
   ConteudoQuebra,
   ItemNavegacao,
 } from "../types/pagina-inicial";
+import ilustracaoFachada from "../assets/images/ilustracao-fachada-em-ruina.webp?responsiva";
+import { creditoEquipe } from "./creditos";
 import { pendente } from "./pendente";
 import { negrito, negritoSublinhado, sublinhado } from "./texto";
 
@@ -64,6 +67,28 @@ export const indice: ConteudoIndice = {
   ],
   rotuloAbrir: "Abrir o índice da matéria",
   rotuloFechar: "Fechar o índice da matéria",
+};
+
+export const capitulo1: ConteudoCapitulo1 = {
+  alvo: "uma-cidade-em-deterioracao",
+  rotulo: "Capítulo 1",
+  titulo: ["Uma cidade em", "deterioração"],
+  texto: [
+    "Recife, capital de Pernambuco, é conhecida como a Veneza Brasileira. Cidade do frevo, dos rios e dos manguezais. Terra de Lenine, Nação Zumbi e Reginaldo Rossi. Lar dos mais bravos Leões do Norte.\n\nMarcada por uma história de luta, cultura e beleza, a cidade carrega em seus prédios as memórias de quem passou por suas ruas e ajudou a construir sua identidade.\n\nMas, nas últimas décadas, parte desse patrimônio tem sido transformada em ruínas. O abandono e a deterioração de edifícios históricos avançam, enquanto ruas perdem movimento e espaços que antes faziam parte da vida cotidiana deixam de existir. Aos poucos, uma cidade conhecida por seu ritmo intenso parece perder parte de sua vitalidade.\n\nNesta reportagem, investigamos esse processo de deterioração por meio de dados, entrevistas e histórias que ajudam a compreender por que tantos edifícios estão sendo abandonados e quais fatores contribuem para esse cenário.\n\nA partir das trajetórias do ",
+    negrito("Teatro Valdemar de Oliveira"),
+    ", do ",
+    negrito("Casarão da Várzea"),
+    " e da ",
+    negrito("Igreja São José do Ribamar"),
+    ", acompanhamos as marcas do tempo em suas estruturas e, principalmente, os impactos dessas transformações na vida da população recifense.\n\nTambém investigamos quem são os órgãos responsáveis pela preservação desses espaços, quais medidas podem ser tomadas e que possibilidades existem para o futuro de uma cidade que já foi descrita como um organismo vivo e pulsante.",
+  ],
+  ilustracao: {
+    arquivo: ilustracaoFachada,
+    alt: "Desenho em traço de uma fachada antiga em ruína, com coluna, janela, porta e parede rachada.",
+    ...creditoEquipe,
+  },
+  lerMais: "Ler Mais",
+  lerMenos: "Ler Menos",
 };
 
 export const primeiraMateria: ConteudoMateria = {

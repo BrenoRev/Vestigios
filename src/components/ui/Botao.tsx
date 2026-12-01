@@ -1,10 +1,19 @@
 type Tema = "A" | "B" | "C" | "D" | "E" | "F";
 
-interface BotaoProps {
+type BotaoProps = {
   rotulo: string;
-  alvo: string;
   tema?: Tema;
-}
+  /** "tablet" fixa a variante Tamanho=Tablet em todos os breakpoints, como o Figma faz em alguns usos. */
+  tamanho?: "responsivo" | "tablet";
+} & (
+  | { alvo: string; onClick?: never; expandido?: never }
+  | { onClick: () => void; expandido?: boolean; alvo?: never }
+);
+
+const TAMANHOS = {
+  responsivo: "px-3.5 py-2 text-14 md:text-16 lg:px-6 lg:py-3 lg:text-22",
+  tablet: "px-3.5 py-2 text-16",
+};
 
 const ESTILOS: Record<Tema, { base: string; hover?: string }> = {
   A: {
@@ -20,14 +29,16 @@ const ESTILOS: Record<Tema, { base: string; hover?: string }> = {
   F: { base: "borda-1-5 border-branco text-branco backdrop-blur-botao" },
 };
 
-export function Botao({ rotulo, alvo, tema = "B" }: BotaoProps) {
+export function Botao({
+  rotulo,
+  tema = "B",
+  tamanho = "responsivo",
+  ...acao
+}: BotaoProps) {
   const { base, hover } = ESTILOS[tema];
-
-  return (
-    <a
-      href={`#${alvo}`}
-      className={`group relative inline-flex min-h-11 items-center justify-center rounded-raio-12 px-3.5 py-2 font-work-sans text-14 leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:text-16 lg:px-6 lg:py-3 lg:text-22 ${base}`}
-    >
+  const classes = `group relative inline-flex min-h-11 items-center justify-center rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${TAMANHOS[tamanho]} ${base}`;
+  const conteudo = (
+    <>
       {hover ? (
         <span
           aria-hidden
@@ -35,6 +46,24 @@ export function Botao({ rotulo, alvo, tema = "B" }: BotaoProps) {
         />
       ) : null}
       <span className="relative">{rotulo}</span>
+    </>
+  );
+
+  if (acao.onClick)
+    return (
+      <button
+        type="button"
+        onClick={acao.onClick}
+        aria-expanded={acao.expandido}
+        className={classes}
+      >
+        {conteudo}
+      </button>
+    );
+
+  return (
+    <a href={`#${acao.alvo}`} className={classes}>
+      {conteudo}
     </a>
   );
 }

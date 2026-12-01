@@ -3,6 +3,7 @@ import { GuiaDeLeitura } from "../components/sections/GuiaDeLeitura";
 import { HeroSection } from "../components/sections/HeroSection";
 import { Materia } from "../components/sections/Materia";
 import { Quebra } from "../components/sections/Quebra";
+import { UmaCidadeEmDeterioracao } from "../components/sections/UmaCidadeEmDeterioracao";
 import {
   casarao,
   futuro,
@@ -11,10 +12,10 @@ import {
   valdemar,
 } from "../content/materias";
 import {
+  capitulo1,
   guia,
   hero,
   indice,
-  primeiraMateria,
   quebra,
 } from "../content/pagina-inicial";
 
@@ -24,7 +25,7 @@ export function Inicio() {
       <MenuMobile conteudo={indice} />
       <main>
         <HeroSection conteudo={hero} />
-        <Materia conteudo={primeiraMateria} />
+        <UmaCidadeEmDeterioracao conteudo={capitulo1} indice={indice} />
         <Quebra conteudo={quebra} />
         <GuiaDeLeitura conteudo={guia} />
         <Materia conteudo={valdemar} />

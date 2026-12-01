@@ -4,6 +4,7 @@ import type {
   Pendente,
   Provisorio,
   Texto,
+  TextoRico,
 } from "./content";
 
 export interface ItemNavegacao {
@@ -32,6 +33,18 @@ export interface ConteudoHero {
   titulo: readonly string[];
   subtitulo: string;
   selo: Pendente;
+}
+
+export interface ConteudoCapitulo1 {
+  alvo: string;
+  rotulo: string;
+  /** Uma entrada por linha, como as quebras do frame. */
+  titulo: readonly string[];
+  /** Parágrafos separados por linha em branco, como no frame. */
+  texto: TextoRico;
+  ilustracao: Imagem;
+  lerMais: string;
+  lerMenos: string;
 }
 
 export interface BlocoMateria {
