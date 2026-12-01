@@ -12,9 +12,15 @@ interface CabecalhoHistoriaProps {
   classeTrilha?: string;
   classeTitulo?: string;
   classeSubtitulo?: string;
+  /** Destino da seta: a página principal nas histórias, a abertura do Teatro nas subpáginas. */
+  destino?: string;
+  /** Cor da seta e da trilha (laranja nas histórias, tinta ou página nas subpáginas do Teatro). */
+  classeCor?: string;
+  /** Posição horizontal da seta em relação à trilha. */
+  classePosicaoX?: string;
 }
 
-// A seta é a instância "Retornar" do Menu Navegação, espelhada e fora do fluxo no frame; o clique leva ao topo da página principal (frame 7:3).
+// A seta é a instância "Retornar" do Menu Navegação, espelhada e fora do fluxo no frame; nas histórias o clique leva ao topo da página principal (frame 7:3).
 export function CabecalhoHistoria({
   conteudo,
   classeEspaco,
@@ -23,18 +29,21 @@ export function CabecalhoHistoria({
   classeTitulo = "text-36 md:text-48 lg:text-56",
   // O Figma encolhe a linha de tamanho misto: o subtítulo sobe 2, 3 e 4px em relação à entrelinha de 100%.
   classeSubtitulo = "-mt-0.5 text-28 md:-mt-0.75 md:text-36 lg:-mt-1 lg:text-40",
+  destino = "/",
+  classeCor = "text-laranja-400",
+  classePosicaoX = "left-0 lg:-left-1",
 }: CabecalhoHistoriaProps) {
   return (
     <header className="relative flex flex-col">
       <Link
-        to="/"
+        to={destino}
         aria-label={conteudo.rotuloRetornar}
-        className={`absolute left-0 flex size-8 items-center justify-center rounded-raio-cheio text-laranja-400 focus-visible:outline-2 focus-visible:outline-laranja-400 lg:-left-1 ${classeRetornar}`}
+        className={`absolute flex size-8 items-center justify-center rounded-raio-cheio focus-visible:outline-2 focus-visible:outline-current ${classeCor} ${classePosicaoX} ${classeRetornar}`}
       >
         <Icone src={iconeRetornar} className="h-3.75 w-5.5 -scale-x-100" />
       </Link>
       <p
-        className={`flex items-end font-ibm-plex-mono leading-apuracao text-laranja-400 ${classeTrilha}`}
+        className={`flex items-end font-ibm-plex-mono leading-apuracao ${classeCor} ${classeTrilha}`}
       >
         <span>
           {conteudo.caminhoMobile ? (

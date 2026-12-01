@@ -8,15 +8,69 @@ import fundoIncendioMobile from "../assets/images/teatro-cartao-incendio-mobile.
 import fundoIncendioTablet from "../assets/images/teatro-cartao-incendio-tablet.webp?responsiva";
 import ilustracaoTeatro from "../assets/images/ilustracao-teatro-em-traco.webp?responsiva";
 import papelRasgadoVozes from "../assets/textures/papel-rasgado-vozes-teatro.webp?responsiva";
-import type { ConteudoTeatro } from "../types/historias";
+import type { CapituloTeatro, ConteudoTeatro } from "../types/historias";
 import { creditoEquipe } from "./creditos";
 import { pendente } from "./pendente";
 import { italico, negrito } from "./texto";
 
 // O componente "Pendência de apuração" do Figma traz este texto em todas as legendas de foto do Teatro; o check-conteudo o lista até a legenda chegar.
-const LEGENDA_DO_FIGMA = "Lorem ipsum set";
+export const legendaDoFigma = "Lorem ipsum set";
 
-const BASE = "/historias/teatro-valdemar-de-oliveira";
+export const rotaTeatro = "/historias/teatro-valdemar-de-oliveira";
+
+export const capituloCortinas: CapituloTeatro = {
+  titulo: "Por trás das cortinas",
+  texto:
+    "Havia uma equipe dedicada, uma família e um sentimento de pertencimento que fez do Valdemar um espaço único.",
+  botao: "Veja os bastidores",
+  rota: `${rotaTeatro}/por-tras-das-cortinas`,
+  fundo: {
+    mobile: { arquivo: fundoCortinas, alt: "", ...creditoEquipe },
+    tablet: { arquivo: fundoCortinas, alt: "", ...creditoEquipe },
+    desktop: { arquivo: fundoCortinas, alt: "", ...creditoEquipe },
+  },
+};
+
+export const capituloIncendio: CapituloTeatro = {
+  titulo: "O primeiro incêndio:",
+  texto:
+    "Em 1980, um incêndio marcou o teatro. Mas também mobilizou artistas e a cidade e prol da sua recuperação.",
+  botao: "Entenda essa história",
+  botaoTabletMobile: "Entenda a história",
+  rota: `${rotaTeatro}/o-primeiro-incendio`,
+  fundo: {
+    mobile: { arquivo: fundoIncendioMobile, alt: "", ...creditoEquipe },
+    tablet: { arquivo: fundoIncendioTablet, alt: "", ...creditoEquipe },
+    desktop: { arquivo: fundoIncendioDesktop, alt: "", ...creditoEquipe },
+  },
+};
+
+export const capituloApogeu: CapituloTeatro = {
+  titulo: "Do apogeu à ruína",
+  tituloTabletMobile: "Do apogeu à ruína:",
+  texto:
+    "Entre reaberturas, novos desafios e outro incêndio, o Valdemar enfrentou um longo caminho até o abandono.",
+  botao: "Veja a linha do tempo",
+  botaoTabletMobile: "Entenda a história",
+  rota: `${rotaTeatro}/do-apogeu-a-ruina`,
+  fundo: {
+    mobile: { arquivo: fundoApogeuMobile, alt: "", ...creditoEquipe },
+    tablet: { arquivo: fundoApogeuTablet, alt: "", ...creditoEquipe },
+    desktop: { arquivo: fundoApogeuDesktop, alt: "", ...creditoEquipe },
+  },
+};
+
+export const capituloFuturo: CapituloTeatro = {
+  titulo: "O futuro do Valdemar",
+  texto: "Uma história que ainda não terminou",
+  botao: "Explore as possibilidades",
+  rota: `${rotaTeatro}/o-futuro-do-valdemar`,
+  fundo: {
+    mobile: { arquivo: fundoFuturo, alt: "", ...creditoEquipe },
+    tablet: { arquivo: fundoFuturo, alt: "", ...creditoEquipe },
+    desktop: { arquivo: fundoFuturo, alt: "", ...creditoEquipe },
+  },
+};
 
 /** Texto do Figma de 2026-12-01 (frames `187:73`, `247:12531` e `247:14364`), transcrito literalmente (ADR-023). */
 export const teatroValdemarDeOliveira: ConteudoTeatro = {
@@ -64,7 +118,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
     imagem: pendente(
       'foto ao lado de "Localizado na Praça Oswaldo Cruz…" na página do Teatro (quadriculado no Figma: 362 × 406 no Desktop; só Tablet e Desktop), Design',
     ),
-    legenda: LEGENDA_DO_FIGMA,
+    legenda: legendaDoFigma,
   },
   vozes: {
     titulo: "Vozes que guardam a memória",
@@ -81,7 +135,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
         foto: pendente(
           "retrato de Marcos Alves no cartão e no depoimento (quadriculado no Figma: 228 × 195 no cartão, 299 × 495 no depoimento do Desktop), Design",
         ),
-        legendaFoto: LEGENDA_DO_FIGMA,
+        legendaFoto: legendaDoFigma,
         blocos: [
           {
             texto: [
@@ -105,7 +159,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
         foto: pendente(
           "retrato de Marcos Portela no cartão e no depoimento (quadriculado no Figma: 228 × 195 no cartão, 299 × 767 no depoimento do Desktop), Design",
         ),
-        legendaFoto: LEGENDA_DO_FIGMA,
+        legendaFoto: legendaDoFigma,
         blocos: [
           {
             texto:
@@ -133,7 +187,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
         foto: pendente(
           "retrato de Lívia Souza no cartão e no depoimento (quadriculado no Figma: 228 × 195 no cartão, 299 × 738 no depoimento do Desktop), Design",
         ),
-        legendaFoto: LEGENDA_DO_FIGMA,
+        legendaFoto: legendaDoFigma,
         blocos: [
           {
             texto:
@@ -184,57 +238,6 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
     iconeBotao: pendente(
       "ícone dos botões dos cartões “Conheça sua história” do Teatro (quadriculado de 30 × 30 no componente Botões, Tema=F + icon), Design",
     ),
-    lista: [
-      {
-        titulo: "Por trás das cortinas",
-        texto:
-          "Havia uma equipe dedicada, uma família e um sentimento de pertencimento que fez do Valdemar um espaço único.",
-        botao: "Veja os bastidores",
-        rota: `${BASE}/por-tras-das-cortinas`,
-        fundo: {
-          mobile: { arquivo: fundoCortinas, alt: "", ...creditoEquipe },
-          tablet: { arquivo: fundoCortinas, alt: "", ...creditoEquipe },
-          desktop: { arquivo: fundoCortinas, alt: "", ...creditoEquipe },
-        },
-      },
-      {
-        titulo: "O primeiro incêndio:",
-        texto:
-          "Em 1980, um incêndio marcou o teatro. Mas também mobilizou artistas e a cidade e prol da sua recuperação.",
-        botao: "Entenda essa história",
-        botaoTabletMobile: "Entenda a história",
-        rota: `${BASE}/o-primeiro-incendio`,
-        fundo: {
-          mobile: { arquivo: fundoIncendioMobile, alt: "", ...creditoEquipe },
-          tablet: { arquivo: fundoIncendioTablet, alt: "", ...creditoEquipe },
-          desktop: { arquivo: fundoIncendioDesktop, alt: "", ...creditoEquipe },
-        },
-      },
-      {
-        titulo: "Do apogeu à ruína",
-        tituloTabletMobile: "Do apogeu à ruína:",
-        texto:
-          "Entre reaberturas, novos desafios e outro incêndio, o Valdemar enfrentou um longo caminho até o abandono.",
-        botao: "Veja a linha do tempo",
-        botaoTabletMobile: "Entenda a história",
-        rota: `${BASE}/do-apogeu-a-ruina`,
-        fundo: {
-          mobile: { arquivo: fundoApogeuMobile, alt: "", ...creditoEquipe },
-          tablet: { arquivo: fundoApogeuTablet, alt: "", ...creditoEquipe },
-          desktop: { arquivo: fundoApogeuDesktop, alt: "", ...creditoEquipe },
-        },
-      },
-      {
-        titulo: "O futuro do Valdemar",
-        texto: "Uma história que ainda não terminou",
-        botao: "Explore as possibilidades",
-        rota: `${BASE}/o-futuro-do-valdemar`,
-        fundo: {
-          mobile: { arquivo: fundoFuturo, alt: "", ...creditoEquipe },
-          tablet: { arquivo: fundoFuturo, alt: "", ...creditoEquipe },
-          desktop: { arquivo: fundoFuturo, alt: "", ...creditoEquipe },
-        },
-      },
-    ],
+    lista: [capituloCortinas, capituloIncendio, capituloApogeu, capituloFuturo],
   },
 };

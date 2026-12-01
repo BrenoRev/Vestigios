@@ -32,6 +32,14 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: "/historias/teatro-valdemar-de-oliveira/por-tras-das-cortinas",
+        lazy: async () => {
+          const { TeatroPorTrasDasCortinas } =
+            await import("../pages/TeatroPorTrasDasCortinas");
+          return { Component: TeatroPorTrasDasCortinas };
+        },
+      },
+      {
         path: "/prototipo/mapa",
         lazy: async () => {
           const { PrototipoMapa } = await import("../pages/PrototipoMapa");

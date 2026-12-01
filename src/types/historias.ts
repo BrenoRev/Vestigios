@@ -155,3 +155,45 @@ export interface ConteudoTeatro {
     lista: readonly CapituloTeatro[];
   };
 }
+
+/** Foto quadriculada no Figma com o componente "Pendência de apuração" sob ela. */
+export interface FotoLegendada {
+  imagem: Pendente;
+  legenda: string;
+}
+
+/** Cabeçalho das subpáginas do Teatro: trilha, título e a foto da faixa, uma por breakpoint. */
+export interface CabecalhoSubpaginaTeatro {
+  conteudo: ConteudoCabecalhoHistoria;
+  fundo: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
+}
+
+export interface ConteudoPorTrasDasCortinas {
+  cabecalho: CabecalhoSubpaginaTeatro;
+  abertura: {
+    texto: TextoRico;
+    /** O Mobile junta os dois parágrafos num só. */
+    textoMobile: TextoRico;
+    foto: FotoLegendada;
+  };
+  influencia: TextoRico;
+  tradicao: { texto: TextoRico; foto: FotoLegendada };
+  coletivo: { titulo: string; texto: TextoRico; foto: FotoLegendada };
+  camarins: { citacao: TextoRico; autor: TextoRico };
+  passagem: {
+    titulo: string;
+    texto: TextoRico;
+    imagem: Pendente;
+    lembranca: { texto: TextoRico; citacao: TextoRico; foto: FotoLegendada };
+  };
+  aprendizado: {
+    titulo: string;
+    texto: TextoRico;
+    citacao: TextoRico;
+    autor: TextoRico;
+    foto: FotoLegendada;
+  };
+  magia: { titulo: string; texto: TextoRico };
+  /** Cartão que leva à subpágina seguinte, com o rótulo e o recorte da foto deste frame. */
+  proximo: CapituloTeatro;
+}

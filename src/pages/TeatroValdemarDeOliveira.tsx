@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { Botao } from "../components/ui/Botao";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
+import {
+  CartaoCapituloTeatro,
+  type MedidasCartaoCapitulo,
+} from "../components/ui/CartaoCapituloTeatro";
 import { CartaoDepoimento } from "../components/ui/CartaoDepoimento";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
@@ -43,7 +46,7 @@ const ANOS_MARCOS = [
 ];
 
 // Uma entrada por cartão, na ordem do conteúdo (a do Desktop): o Tablet e o Mobile trocam o segundo e o terceiro de lugar, e cada cartão tem medidas e variante de botão próprias no frame.
-const CARTOES_CAPITULO = [
+const CARTOES_CAPITULO: MedidasCartaoCapitulo[] = [
   {
     cartao: "gap-5 px-4 md:px-11",
     blocoTitulo: "",
@@ -281,67 +284,14 @@ export function TeatroValdemarDeOliveira() {
           <ul className="flex flex-col gap-9 md:gap-11.25 lg:gap-10.5">
             {capitulos.lista.map((capitulo, indice) => {
               const medidas = CARTOES_CAPITULO[indice];
-              return (
-                <li
+              return medidas ? (
+                <CartaoCapituloTeatro
                   key={capitulo.rota}
-                  className={`relative flex flex-col items-center overflow-hidden rounded-raio-16 py-7.5 text-center text-pagina shadow-elevado lg:h-52.25 lg:flex-row lg:items-end lg:justify-between lg:gap-4.5 lg:text-left ${medidas?.cartao ?? ""}`}
-                >
-                  <div className="absolute inset-0">
-                    <ImagemResponsiva
-                      imagem={capitulo.fundo.mobile}
-                      sizes="316px"
-                      className="absolute inset-0 size-full object-fill md:hidden"
-                    />
-                    <ImagemResponsiva
-                      imagem={capitulo.fundo.tablet}
-                      sizes="672px"
-                      className="absolute inset-0 hidden size-full object-fill md:block lg:hidden"
-                    />
-                    <ImagemResponsiva
-                      imagem={capitulo.fundo.desktop}
-                      sizes="920px"
-                      className="absolute inset-0 hidden size-full object-fill lg:block"
-                    />
-                  </div>
-                  <div
-                    className={`relative flex flex-col ${medidas?.blocoTitulo ?? ""}`}
-                  >
-                    <h3 className={`${medidas?.titulo ?? ""} ${TITULO}`}>
-                      <span className="lg:hidden">
-                        {capitulo.tituloTabletMobile ?? capitulo.titulo}
-                      </span>
-                      <span className="hidden lg:inline">
-                        {capitulo.titulo}
-                      </span>
-                    </h3>
-                    <p
-                      className={`font-public-sans text-16 leading-5.75 tracking-texto md:text-18 md:leading-6.5 ${medidas?.texto ?? ""}`}
-                    >
-                      {capitulo.texto}
-                    </p>
-                  </div>
-                  <span className="relative shrink-0">
-                    <span className="lg:hidden">
-                      <Botao
-                        rotulo={capitulo.botaoTabletMobile ?? capitulo.botao}
-                        tema="F"
-                        classeTamanho={medidas?.botao}
-                        icone={capitulos.iconeBotao}
-                        rota={capitulo.rota}
-                      />
-                    </span>
-                    <span className="hidden lg:inline">
-                      <Botao
-                        rotulo={capitulo.botao}
-                        tema="F"
-                        classeTamanho={medidas?.botao}
-                        icone={capitulos.iconeBotao}
-                        rota={capitulo.rota}
-                      />
-                    </span>
-                  </span>
-                </li>
-              );
+                  capitulo={capitulo}
+                  iconeBotao={capitulos.iconeBotao}
+                  medidas={medidas}
+                />
+              ) : null;
             })}
           </ul>
         </section>
