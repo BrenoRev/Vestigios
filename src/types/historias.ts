@@ -197,3 +197,31 @@ export interface ConteudoPorTrasDasCortinas {
   /** Cartão que leva à subpágina seguinte, com o rótulo e o recorte da foto deste frame. */
   proximo: CapituloTeatro;
 }
+
+export interface ConteudoOPrimeiroIncendio {
+  cabecalho: CabecalhoSubpaginaTeatro;
+  noite: {
+    titulo: string;
+    texto: TextoRico;
+    /** No Desktop segue o texto como último parágrafo; no Tablet e no Mobile fica ao lado ou acima da foto. */
+    nota: TextoRico;
+    imagem: Pendente;
+  };
+  mobilizacao: {
+    titulo: string;
+    texto: TextoRico;
+    foto: FotoLegendada;
+    citacao: TextoRico;
+    autor: TextoRico;
+    reinauguracao: TextoRico;
+  };
+  retorno: {
+    titulo: string;
+    /** Foto em faixa ao lado do título (acima dele no Mobile). */
+    imagemTitulo: Pendente;
+    texto: TextoRico;
+    foto: FotoLegendada;
+  };
+  cinderela: { titulo: string; texto: TextoRico };
+  proximo: CapituloTeatro;
+}

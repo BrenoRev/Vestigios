@@ -18,6 +18,8 @@ interface CabecalhoHistoriaProps {
   classeCor?: string;
   /** Posição horizontal da seta em relação à trilha. */
   classePosicaoX?: string;
+  /** Quando o frame põe o trecho final da trilha numa linha própria (Tablet de "O primeiro incêndio"). */
+  classeAtual?: string;
 }
 
 // A seta é a instância "Retornar" do Menu Navegação, espelhada e fora do fluxo no frame; nas histórias o clique leva ao topo da página principal (frame 7:3).
@@ -32,6 +34,7 @@ export function CabecalhoHistoria({
   destino = "/",
   classeCor = "text-laranja-400",
   classePosicaoX = "left-0 lg:-left-1",
+  classeAtual = "",
 }: CabecalhoHistoriaProps) {
   return (
     <header className="relative flex flex-col">
@@ -59,11 +62,7 @@ export function CabecalhoHistoria({
             <span className="font-extralight">{conteudo.caminho}</span>
           )}
           <span
-            className={
-              conteudo.atualRegularSoNoDesktop
-                ? "font-extralight lg:font-normal"
-                : undefined
-            }
+            className={`${conteudo.atualRegularSoNoDesktop ? "font-extralight lg:font-normal" : ""} ${classeAtual}`}
           >
             {conteudo.atual}
           </span>

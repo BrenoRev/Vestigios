@@ -40,6 +40,14 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: "/historias/teatro-valdemar-de-oliveira/o-primeiro-incendio",
+        lazy: async () => {
+          const { TeatroOPrimeiroIncendio } =
+            await import("../pages/TeatroOPrimeiroIncendio");
+          return { Component: TeatroOPrimeiroIncendio };
+        },
+      },
+      {
         path: "/prototipo/mapa",
         lazy: async () => {
           const { PrototipoMapa } = await import("../pages/PrototipoMapa");

@@ -1,8 +1,8 @@
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
+import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
 import { FotoComLegenda } from "../components/ui/FotoComLegenda";
-import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { teatroPorTrasDasCortinas } from "../content/teatro-por-tras-das-cortinas";
 import {
@@ -42,26 +42,10 @@ export function TeatroPorTrasDasCortinas() {
       id="por-tras-das-cortinas"
       className="relative overflow-hidden bg-ruina-100"
     >
-      <div className="absolute inset-x-0 top-0.25 h-66.25 border-b border-borda-cabecalho-teatro md:h-60.5 lg:top-0 lg:h-81.25">
-        <ImagemResponsiva
-          imagem={cabecalho.fundo.mobile}
-          sizes="360px"
-          primeiraDobra
-          className="absolute inset-0 size-full object-cover md:hidden"
-        />
-        <ImagemResponsiva
-          imagem={cabecalho.fundo.tablet}
-          sizes="770px"
-          primeiraDobra
-          className="absolute inset-0 hidden size-full object-cover md:block lg:hidden"
-        />
-        <ImagemResponsiva
-          imagem={cabecalho.fundo.desktop}
-          sizes="100vw"
-          primeiraDobra
-          className="absolute inset-0 hidden size-full object-cover lg:block"
-        />
-      </div>
+      <FaixaCabecalhoTeatro
+        fundo={cabecalho.fundo}
+        className="top-0.25 h-66.25 md:h-60.5 lg:top-0 lg:h-81.25"
+      />
 
       <main className="relative mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-10 md:p-9 lg:gap-11.5 lg:p-13">
         <CabecalhoHistoria
