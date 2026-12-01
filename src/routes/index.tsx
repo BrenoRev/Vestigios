@@ -1,15 +1,28 @@
 import { createBrowserRouter, redirect } from "react-router";
+import { Raiz } from "../components/layout/Raiz";
 import { Inicio } from "../pages/Inicio";
 
 // O Figma não desenha página 404; até existir uma, caminho desconhecido volta ao início.
 export const router = createBrowserRouter([
-  { path: "/", Component: Inicio },
   {
-    path: "/prototipo/mapa",
-    lazy: async () => {
-      const { PrototipoMapa } = await import("../pages/PrototipoMapa");
-      return { Component: PrototipoMapa };
-    },
+    Component: Raiz,
+    children: [
+      { path: "/", Component: Inicio },
+      {
+        path: "/historias/casarao-da-varzea",
+        lazy: async () => {
+          const { CasaraoDaVarzea } = await import("../pages/CasaraoDaVarzea");
+          return { Component: CasaraoDaVarzea };
+        },
+      },
+      {
+        path: "/prototipo/mapa",
+        lazy: async () => {
+          const { PrototipoMapa } = await import("../pages/PrototipoMapa");
+          return { Component: PrototipoMapa };
+        },
+      },
+      { path: "*", loader: () => redirect("/") },
+    ],
   },
-  { path: "*", loader: () => redirect("/") },
 ]);
