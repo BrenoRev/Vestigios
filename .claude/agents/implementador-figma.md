@@ -28,13 +28,13 @@ Pegue a primeira unidade `[ ]` da fila e marque `[~]`.
 
 - **Imagem raster** (fundo, ilustração pintada, textura, logo): o `fig-no` mostra `imagens/<hash>`. Converta para WebP com sharp, largura máxima de 2× o maior uso no frame (`node -e` com `sharp(...).resize({width}).webp({quality: 82})`), salve em `src/assets/images/<nome-descritivo>.webp` (textura em `src/assets/textures/`) e use com `?responsiva` e `ImagemResponsiva`.
 - **Vetor** (ícone, ilustração em traço): `node scripts/fig-svg.mjs <id> src/assets/images/<nome>.svg` (`--cor-atual` para ícone que herda a cor do texto). Confira o resultado abrindo um PNG renderizado com sharp. Para SVG grande (> 150 KB), avise no relatório.
-- **Foto ausente** (fundo "quadriculado") e imagens do MoodBoard (`🎨 Logo`): não importe; foto vira `pendente(...)` com `EspacoReservado`.
-- Ilustração e logo vindos do Figma entram no tipo `Imagem` com `credito`/`licenca`/`acervo` marcados por `provisorio(..., "autoria e licença a confirmar com o Design")`. Nunca escreva nome de autor que não esteja registrado. Logos institucionais (UFPE, PROPESQI etc.): `provisorio` com "uso da marca a confirmar".
+- **Fundo "quadriculado"** é o padrão vazio do Figma, não uma foto: reproduza o que o frame mostra por cima dele (a camada de cor). Imagens do MoodBoard (`🎨 Logo`) não fazem parte das telas e não entram.
+- Imagens, ilustrações e logos do Figma são finais, com autoria e licença confirmadas (ADR-023). No tipo `Imagem`: `credito: "Equipe Vestígios"`, `licenca: "Própria, uso autorizado pela equipe"`, `acervo: "Vestígios"` (logo institucional: `acervo` com o nome da instituição). Sem `provisorio(...)`.
 
 ### 3. Implementar
 
 - Siga a skill `implementar-secao` (onde cada coisa vai, conteúdo por props, tokens, acessibilidade, movimento, imagens) e reaproveite componentes existentes em `src/components/`.
-- **Conteúdo:** onde já houver texto oficial do Jornalismo em `src/content/` (ex. `materias.ts`), use-o; ele vence o texto do Figma. Texto que só existe no Figma entra com `provisorio(texto, "texto do protótipo, confirmar com o Jornalismo")`. Dado sem fonte: `pendente(...)`.
+- **Conteúdo:** o texto do Figma é o final e vence o que houver em `src/content/` (ADR-023). Transcreva-o literalmente (`fig-no --texto`) para `src/content/`, sem `provisorio(...)`. O componente "Pendência de apuração", quando aparece no frame, é renderizado como o Figma mostra. Nada provisório: siga exatamente o Figma.
 - **Tokens:** valor do frame que não existe em `tokens.css` entra como token novo com o nome da variável do Figma (ou um nome semântico em português, se for valor solto) e uma linha em `DESIGN_SYSTEM.md` com o frame de origem. Nunca `[...]` em `className`. Lembre: frações abaixo de 0.25 do espaçamento do Tailwind não geram CSS.
 - **Breakpoints:** base = 360; `md:` = 768; `lg:` = 1024. Conteúdo centralizado em no máximo 1024.
 - O que o Figma não define (hover, estado aberto, comportamento entre breakpoints, animação, destino de link) e não tem resposta óbvia no próprio arquivo: escolha a opção mais conservadora (o que o frame mostra, sem efeito extra), siga, e registre a escolha em "Notas para o Design e o Jornalismo" da fila. Só pare de vez se a escolha puder violar uma proibição editorial do CLAUDE.md.

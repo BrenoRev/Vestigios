@@ -33,7 +33,7 @@ Componente recebe tudo por props. Pasta nova, dependência nova ou tipo de conte
 
 ## Conteúdo
 
-- Texto do Figma é **referência de layout**, não conteúdo final. Enquanto o Jornalismo não confirmar, use `pendente("o que falta, quem fornece")` e renderize com `EspacoReservado` ou `PendenciaApuracao` (use `ehPendente` para decidir).
+- Texto do Figma é **final** (ADR-023): transcreva literalmente para `src/content/`, sem `provisorio(...)`. `pendente(...)` só para o que não está no Figma nem no conteúdo.
 - Conteúdo confirmado entra pela skill `registrar-fonte`.
 - Nunca invente número, nome, data, citação, legenda, crédito ou URL, nem como exemplo.
 
