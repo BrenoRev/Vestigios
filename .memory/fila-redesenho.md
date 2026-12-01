@@ -46,7 +46,7 @@ A Igreja do Ribamar repete a seção "Do movimento ao sumiço" no Desktop: imple
 ## Fila
 
 - [x] 1. Tokens do redesenho: cores, tipos e espaços novos dos frames acima (variáveis do `.fig` e valores soltos) em `tokens.css` e `DESIGN_SYSTEM.md`. Sem variável nova no `.fig`; 6 cores soltas, 4 tamanhos, 2 entrelinhas e 1 sombra. Espaços fora da escala saem em múltiplos do Tailwind (sem token). Valores de uso único entram com a seção.
-- [ ] 2. Hero e navegação (índice lateral do Desktop/Tablet, menu sanduíche do Mobile).
+- [x] 2. Hero e navegação (índice lateral do Desktop/Tablet, menu sanduíche do Mobile). `HeroSection` refeito (logo, título, subtítulo, quadrado do canto como `EspacoReservado`), `IndiceMateria` (variantes lateral e gaveta) e `MenuMobile` (botão fixo, gaveta com véu de 40%). A Navbar antiga saiu da `/` (fica no `/prototipo/mapa` até a unidade 15). Altura: 1024 −1px, 768 −1px, 360 0px; títulos em Newsreader ~13% mais largos que no Figma (ver notas).
 - [ ] 3. Cap. 1 "Uma cidade em deterioração".
 - [ ] 4. Quebra poética.
 - [ ] 5. Cap. 2 Guia de Leitura (pode virar 5a, 5b… por bloco interno).
@@ -64,3 +64,8 @@ A Igreja do Ribamar repete a seção "Do movimento ao sumiço" no Desktop: imple
 ## Notas para o Design e o Jornalismo
 
 (O agente acrescenta aqui o que o Figma não define, divergências e textos sem confirmação.)
+
+- **Newsreader mais larga que no Figma (todas as unidades):** o Figma aplica o eixo de tamanho óptico da Newsreader variável (mais estreita em 36–64px); o `@fontsource/newsreader` instalado é estático, então os títulos ficam ~13% mais largos e algumas linhas quebram diferente. Corrigir exige `@fontsource-variable/newsreader` (dependência nova, decisão do responsável).
+- **Hero:** o subtítulo do Figma começa com "O Conheça as histórias…" (provável erro de digitação), transcrito literalmente. O quadrado de 60/48/36px no canto do Hero e o fundo são quadriculado (foto ausente): `pendente`.
+- **Menu Mobile:** o botão sanduíche está `FIXED` no Figma, então fica fixo na tela; a gaveta abre da esquerda (0,25 s, curva [0, 0, 0,58, 1]) com véu preto de 40% que fecha ao clicar fora, como o overlay do protótipo; Esc também fecha. Item ativo: o Figma só mostra o 01; o ativo muda com o clique (não segue a rolagem).
+- **Índice lateral (Desktop/Tablet):** no Figma ele só existe dentro do frame do Cap. 1 e não é fixo; entra estático na coluna do Cap. 1 (unidade 3).

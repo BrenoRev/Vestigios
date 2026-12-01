@@ -1,15 +1,13 @@
 import type {
   ConteudoGuia,
   ConteudoHero,
+  ConteudoIndice,
   ConteudoMateria,
   ConteudoQuebra,
   ItemNavegacao,
 } from "../types/pagina-inicial";
-import { pendente, provisorio } from "./pendente";
+import { pendente } from "./pendente";
 import { negrito, negritoSublinhado, sublinhado } from "./texto";
-
-const INTENCAO =
-  "afirma intenção como fato (regra editorial 2); Jornalismo reformula";
 
 export const rotuloNavegacao = "Capítulos da reportagem";
 
@@ -24,15 +22,48 @@ export const navegacao: readonly ItemNavegacao[] = [
 
 export const hero: ConteudoHero = {
   fundo: pendente(
-    "foto de fundo do Hero, com crédito e licença; Design e Jornalismo",
+    "foto de fundo do Hero (quadriculado no Figma), com crédito e licença; Design",
   ),
-  afirmacao: provisorio("O esvaziamento do Recife não é acidente", INTENCAO),
-  separador: ": ",
-  convite: provisorio(
-    "Explore as memórias e os interesses por trás dos prédios vazios do Recife.",
-    INTENCAO,
+  titulo: ["Recife:", "uma alma perdida", "em meio a destroços"],
+  subtitulo:
+    "O Conheça as histórias, os dados e o futuro de uma cidade que resiste",
+  selo: pendente(
+    "imagem quadrada no canto inferior do Hero (quadriculado no Figma, 60 × 60 no Desktop); Design",
   ),
-  botao: { rotulo: "Explorar o Mapa", alvo: "mapa-dos-dados" },
+};
+
+export const indice: ConteudoIndice = {
+  rotulo: "navegue pela matéria",
+  itens: [
+    {
+      numero: "01",
+      titulo: "Uma cidade em deterioração",
+      alvo: "uma-cidade-em-deterioracao",
+    },
+    { numero: "02", titulo: "Guia de leitura", alvo: "guia-de-leitura" },
+    {
+      numero: "03",
+      titulo: "O que está por trás das ruínas?",
+      alvo: "o-que-esta-por-tras-das-ruinas",
+    },
+    {
+      numero: "04",
+      titulo: "Três histórias uma mesma cidade",
+      alvo: "tres-historias-uma-mesma-cidade",
+    },
+    {
+      numero: "05",
+      titulo: "Quem pode mudar esse cenário?",
+      alvo: "quem-pode-mudar-esse-cenario",
+    },
+    {
+      numero: "06",
+      titulo: "O futuro que queremos",
+      alvo: "o-futuro-que-queremos",
+    },
+  ],
+  rotuloAbrir: "Abrir o índice da matéria",
+  rotuloFechar: "Fechar o índice da matéria",
 };
 
 export const primeiraMateria: ConteudoMateria = {

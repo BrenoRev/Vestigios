@@ -18,6 +18,10 @@
   border-width: 1.5px;
 }
 
+@utility largura-1-5 {
+  width: 1.5px;
+}
+
 @utility rolagem-oculta {
   scrollbar-width: none;
 

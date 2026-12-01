@@ -1,4 +1,4 @@
-import { Navbar } from "../components/layout/Navbar";
+import { MenuMobile } from "../components/layout/MenuMobile";
 import { GuiaDeLeitura } from "../components/sections/GuiaDeLeitura";
 import { HeroSection } from "../components/sections/HeroSection";
 import { Materia } from "../components/sections/Materia";
@@ -13,16 +13,15 @@ import {
 import {
   guia,
   hero,
-  navegacao,
+  indice,
   primeiraMateria,
   quebra,
-  rotuloNavegacao,
 } from "../content/pagina-inicial";
 
 export function Inicio() {
   return (
     <div className="relative bg-pagina">
-      <Navbar rotulo={rotuloNavegacao} itens={navegacao} />
+      <MenuMobile conteudo={indice} />
       <main>
         <HeroSection conteudo={hero} />
         <Materia conteudo={primeiraMateria} />

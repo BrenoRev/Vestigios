@@ -12,12 +12,26 @@ export interface ItemNavegacao {
   alvo: string;
 }
 
+export interface ItemIndice {
+  numero: string;
+  titulo: string;
+  /** Id da seção de destino. */
+  alvo: string;
+}
+
+export interface ConteudoIndice {
+  rotulo: string;
+  itens: readonly ItemIndice[];
+  rotuloAbrir: string;
+  rotuloFechar: string;
+}
+
 export interface ConteudoHero {
   fundo: OuPendente<Imagem>;
-  afirmacao: Texto;
-  separador: string;
-  convite: Texto;
-  botao: ItemNavegacao;
+  /** Uma entrada por linha, como as quebras do frame. */
+  titulo: readonly string[];
+  subtitulo: string;
+  selo: Pendente;
 }
 
 export interface BlocoMateria {
