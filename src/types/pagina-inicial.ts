@@ -90,6 +90,39 @@ export interface ConteudoTresHistorias {
   rachaduras: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
 }
 
+export interface Instrumento {
+  numero: string;
+  /** Quebras de linha do frame com "\n". */
+  titulo: string;
+  nota?: string;
+}
+
+export interface ConteudoQuemPodeMudar {
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  introducao: string;
+  papel: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
+  imagemAbertura: Pendente;
+  responsabilidade: { titulo: string; texto: Texto };
+  instrumentos: {
+    titulo: string;
+    texto: string;
+    itens: readonly Instrumento[];
+    imagem: Pendente;
+  };
+  numeros: {
+    titulo: string;
+    texto: string;
+    moeda: string;
+    valor: string;
+    fala: Texto;
+    imagemFala: Pendente;
+    estimativa: Texto;
+    imagemEstimativa: Pendente;
+  };
+}
+
 export interface Cabecalho {
   titulo: Texto;
   /** Parágrafos separados por linha em branco, como no frame. */

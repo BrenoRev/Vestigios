@@ -4,6 +4,7 @@ import { HeroSection } from "../components/sections/HeroSection";
 import { Materia } from "../components/sections/Materia";
 import { OQueEstaPorTrasDasRuinas } from "../components/sections/OQueEstaPorTrasDasRuinas";
 import { Quebra } from "../components/sections/Quebra";
+import { QuemPodeMudarEsseCenario } from "../components/sections/QuemPodeMudarEsseCenario";
 import { TresHistoriasUmaMesmaCidade } from "../components/sections/TresHistoriasUmaMesmaCidade";
 import { UmaCidadeEmDeterioracao } from "../components/sections/UmaCidadeEmDeterioracao";
 import {
@@ -20,6 +21,7 @@ import {
   indice,
   porTrasDasRuinas,
   quebra,
+  quemPodeMudar,
   tresHistorias,
 } from "../content/pagina-inicial";
 
@@ -34,6 +36,7 @@ export function Inicio() {
         <GuiaDeLeitura conteudo={guia} />
         <OQueEstaPorTrasDasRuinas conteudo={porTrasDasRuinas} />
         <TresHistoriasUmaMesmaCidade conteudo={tresHistorias} />
+        <QuemPodeMudarEsseCenario conteudo={quemPodeMudar} />
         <Materia conteudo={valdemar} />
         <Materia conteudo={casarao} />
         <Materia conteudo={ribamar} />

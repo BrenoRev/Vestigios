@@ -6,6 +6,7 @@ import type {
   ConteudoMateria,
   ConteudoPorTrasDasRuinas,
   ConteudoQuebra,
+  ConteudoQuemPodeMudar,
   ConteudoTresHistorias,
   ItemNavegacao,
 } from "../types/pagina-inicial";
@@ -17,6 +18,9 @@ import ilustracaoPoste from "../assets/images/ilustracao-poste.webp?responsiva";
 import rachadurasDesktop from "../assets/textures/rachaduras-desktop.webp?responsiva";
 import rachadurasMobile from "../assets/textures/rachaduras-mobile.webp?responsiva";
 import rachadurasTablet from "../assets/textures/rachaduras-tablet.webp?responsiva";
+import papelCap5Desktop from "../assets/textures/papel-cap5-desktop.webp?responsiva";
+import papelCap5Mobile from "../assets/textures/papel-cap5-mobile.webp?responsiva";
+import papelCap5Tablet from "../assets/textures/papel-cap5-tablet.webp?responsiva";
 import papelRasgadoFaixa from "../assets/textures/papel-rasgado-faixa.webp?responsiva";
 import papelRasgadoVertical from "../assets/textures/papel-rasgado-vertical.webp?responsiva";
 import papelRasgado from "../assets/textures/papel-rasgado.webp?responsiva";
@@ -527,5 +531,84 @@ export const tresHistorias: ConteudoTresHistorias = {
     mobile: { arquivo: rachadurasMobile, alt: "", ...creditoEquipe },
     tablet: { arquivo: rachadurasTablet, alt: "", ...creditoEquipe },
     desktop: { arquivo: rachadurasDesktop, alt: "", ...creditoEquipe },
+  },
+};
+
+export const quemPodeMudar: ConteudoQuemPodeMudar = {
+  alvo: "quem-pode-mudar-esse-cenario",
+  rotulo: "Capítulo 5:",
+  titulo: "Quem pode mudar esse cenário?",
+  introducao:
+    "Entre responsabilidades públicas,\ninstrumentos legais e mobilização popular.",
+  papel: {
+    mobile: { arquivo: papelCap5Mobile, alt: "", ...creditoEquipe },
+    tablet: { arquivo: papelCap5Tablet, alt: "", ...creditoEquipe },
+    desktop: { arquivo: papelCap5Desktop, alt: "", ...creditoEquipe },
+  },
+  imagemAbertura: pendente(
+    "imagem da abertura do capítulo 5 (quadriculado no Figma: 478 × 356 no Desktop), Design",
+  ),
+  responsabilidade: {
+    titulo: "A responsabilidade pela preservação do centro",
+    texto: [
+      "A responsabilidade pelo centro do Recife é dividida entre vários agentes, ",
+      negrito("o Instituto do Patrimônio Histórico e Artístico (Iphan)"),
+      ", de ordem federal, a ",
+      negrito(
+        "Fundação do Patrimônio Histórico e Artístico do Estado de Pernambuco (Fundarpe) ",
+      ),
+      "e a Prefeitura, de ordem estadual e municipal.\n\nEstas instituições, por via dos ",
+      negrito("Imóveis Especiais de Preservaçã"),
+      "o e da ",
+      negrito("Defesa Civil"),
+      ", decidem o que deve ser protegido e fiscalizam o estado dos prédios.",
+    ],
+  },
+  instrumentos: {
+    titulo: "Os instrumentos para combater o abandono",
+    texto:
+      "Para que essa proteção ocorra de maneira consolidada, a Prefeitura apresenta ferramentas previstas no Estatuto da Cidade e no Plano Diretor para cobrar os donos de imóveis vazios:",
+    itens: [
+      { numero: "1", titulo: "Parcelamento" },
+      {
+        numero: "2",
+        titulo: "Edificação\n\nOu\n\nUtilização Compulsórios (PEUC)",
+      },
+      { numero: "3", titulo: "IPTU Progressivo" },
+      {
+        numero: "4",
+        titulo: "Desapropiação",
+        nota: "Realizado em último caso",
+      },
+    ],
+    imagem: pendente(
+      "imagem dos instrumentos do capítulo 5 (quadriculado no Figma: 511 × 275 no Desktop), Design",
+    ),
+  },
+  numeros: {
+    titulo: "Os números por trás da preservação",
+    texto:
+      "No entanto, esses instrumentos ainda são pouco usados, enquanto as dívidas de IPTU no centro passam de",
+    moeda: "R$",
+    valor: "346.000.000",
+    fala: [
+      "Para o pesquisador João Paulo, funcionário da Prefeitura do Recife, a comprovação do funcionamento de uma política de reabilitação é simples:\n\n",
+      negrito(
+        "quanto maior o alcance de políticas sociais, mais gente estará morando no centro.",
+      ),
+    ],
+    imagemFala: pendente(
+      "imagem ao lado da fala de João Paulo (quadriculado no Figma: 381 × 156 no Desktop), Design",
+    ),
+    estimativa: [
+      "A estimativa da gestão é que a população da área central passe de cerca de:\n",
+      negrito("23 mil para 30 mil moradores"),
+      " nos ",
+      negrito("próximos cinco anos"),
+      ", com habitação para várias faixas de renda, incluindo moradia de interesse social.",
+    ],
+    imagemEstimativa: pendente(
+      "imagem da estimativa de moradores (quadriculado no Figma: 910 × 190 no Desktop), Design",
+    ),
   },
 };
