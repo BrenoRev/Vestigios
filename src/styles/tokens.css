@@ -68,6 +68,8 @@
   --color-titulo-historia: #3b5267;
   --color-menu-transicao: #eeebe7;
   --color-acordeao: #df9450;
+  --color-indicador: #d9d9d9;
+  --color-indicador-ativo: #999999;
 
   --spacing-espaco-1: 0.25rem;
   --spacing-espaco-2: 0.5rem;
@@ -98,6 +100,7 @@
   --text-25: 1.5625rem;
   --text-26: 1.625rem;
   --text-28: 1.75rem;
+  --text-30: 1.875rem;
   --text-32: 2rem;
   --text-34: 2.125rem;
   --text-36: 2.25rem;

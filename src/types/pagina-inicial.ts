@@ -73,6 +73,23 @@ export interface ConteudoPorTrasDasRuinas {
   ilustracao: Imagem;
 }
 
+export interface Historia {
+  /** Quebras de linha do frame com "\n". */
+  titulo: string;
+  /** Rota da página da história (ADR-023). */
+  rota: string;
+}
+
+export interface ConteudoTresHistorias {
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  botao: string;
+  historias: readonly Historia[];
+  rachaduras: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
+}
+
 export interface Cabecalho {
   titulo: Texto;
   /** Parágrafos separados por linha em branco, como no frame. */

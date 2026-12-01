@@ -6,6 +6,7 @@ import type {
   ConteudoMateria,
   ConteudoPorTrasDasRuinas,
   ConteudoQuebra,
+  ConteudoTresHistorias,
   ItemNavegacao,
 } from "../types/pagina-inicial";
 import ilustracaoPredioEmTraco from "../assets/images/ilustracao-predio-em-traco.webp?responsiva";
@@ -13,6 +14,9 @@ import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.
 import ilustracaoCaminhoDoTombamento from "../assets/images/ilustracao-caminho-do-tombamento.webp?responsiva";
 import ilustracaoFachada from "../assets/images/ilustracao-fachada-em-ruina.webp?responsiva";
 import ilustracaoPoste from "../assets/images/ilustracao-poste.webp?responsiva";
+import rachadurasDesktop from "../assets/textures/rachaduras-desktop.webp?responsiva";
+import rachadurasMobile from "../assets/textures/rachaduras-mobile.webp?responsiva";
+import rachadurasTablet from "../assets/textures/rachaduras-tablet.webp?responsiva";
 import papelRasgadoFaixa from "../assets/textures/papel-rasgado-faixa.webp?responsiva";
 import papelRasgadoVertical from "../assets/textures/papel-rasgado-vertical.webp?responsiva";
 import papelRasgado from "../assets/textures/papel-rasgado.webp?responsiva";
@@ -498,5 +502,30 @@ export const porTrasDasRuinas: ConteudoPorTrasDasRuinas = {
     arquivo: ilustracaoPredioEmTraco,
     alt: "Desenho em traço branco de um prédio histórico de esquina, com duas cúpulas e fachada de muitas janelas.",
     ...creditoEquipe,
+  },
+};
+
+export const tresHistorias: ConteudoTresHistorias = {
+  alvo: "tres-historias-uma-mesma-cidade",
+  rotulo: "Capítulo 4:",
+  titulo: "Três histórias uma mesma cidade",
+  texto:
+    "Conheça a trajetória do Teatro Valdemar de Oliveira e descubra como o abandono também marca outros patrimônios históricos do Recife. Percorra essas histórias e reconheça o que elas revelam sobre a memória e o futuro da cidade.",
+  botao: "Conheça sua História",
+  historias: [
+    {
+      titulo: "Teatro Valdemar de Oliveira",
+      rota: "/historias/teatro-valdemar-de-oliveira",
+    },
+    { titulo: "Casarão da\nVárzea", rota: "/historias/casarao-da-varzea" },
+    {
+      titulo: "Igreja São José do Ribamar",
+      rota: "/historias/igreja-sao-jose-do-ribamar",
+    },
+  ],
+  rachaduras: {
+    mobile: { arquivo: rachadurasMobile, alt: "", ...creditoEquipe },
+    tablet: { arquivo: rachadurasTablet, alt: "", ...creditoEquipe },
+    desktop: { arquivo: rachadurasDesktop, alt: "", ...creditoEquipe },
   },
 };
