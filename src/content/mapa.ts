@@ -1,27 +1,31 @@
+import type { ConteudoCabecalhoHistoria } from "../types/historias";
 import type { TextosMapa } from "../types/mapa";
 
 /*
- * Rótulos de interface do protótipo do mapa. Não são dados, mas também não
- * foram confirmados pelo Jornalismo nem estão no Figma (exceto "Mapa dos
- * Dados", da Navbar, e as situações do Marcador de prédio).
+ * Rótulos de interface do mapa. Não são dados, mas também não foram
+ * confirmados pelo Jornalismo nem estão no Figma (exceto "Mapa dos Dados", do
+ * menu do Figma, e as situações do Marcador de prédio). Os dados do mapa são
+ * fictícios e ficam em src/prototipo/ (ADR-021).
  */
+
+/** O Figma não desenha o mapa: a trilha segue a das histórias e parte do capítulo 3, onde fica o botão "Destroço em Dados". */
+export const cabecalhoMapa: ConteudoCabecalhoHistoria = {
+  rotuloRetornar: "Voltar para o capítulo 3 da página principal",
+  caminho: "Vestigios / 03 O que está por trás das ruínas ",
+  atual: "/ Mapa dos Dados",
+  titulo: "Mapa dos Dados",
+};
+
 export const textosMapa: TextosMapa = {
   aviso: "DADOS FICTÍCIOS — PROTÓTIPO",
-  titulo: "Mapa dos Dados",
   introducao:
     "Protótipo de interação. Os bairros e os prédios são reais; os indicadores, a situação, as datas, os usos e os textos são inventados para teste.",
   rotuloMapa: "Mapa do Recife com os prédios",
-  rotuloFiltros: "Filtrar por situação",
-  todos: "Todos",
-  rotuloEnquadramentos: "Enquadramento do mapa",
-  enquadramentos: { recife: "Recife", centro: "Centro" },
   situacoes: {
     abandonado: "Abandonado",
     reversao: "Reversão",
     a_confirmar: "A confirmar",
   },
-  rotuloAbas: "Prédios",
-  fichaVazia: "Escolha um prédio no mapa, nas abas ou na tabela.",
   coordenadaAproximada: "Localização aproximada",
   campos: {
     situacao: "Situação",
@@ -88,8 +92,6 @@ export const textosMapa: TextosMapa = {
   legendaClasses: "Quartis de todos os anos e bairros",
   legendaCirculos: "Área do círculo proporcional ao total",
   bairrosNaClasse: "bairros",
-  bairroVazio: "Clique num bairro ou num prédio para ver os dados.",
-  limparSelecao: "Limpar seleção",
   fechar: "Fechar",
   posicao: "Posição",
   de: "de",

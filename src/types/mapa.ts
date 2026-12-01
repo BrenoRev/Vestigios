@@ -108,16 +108,9 @@ export interface SerieIndicadores {
 /** Rótulos de interface do mapa; o conteúdo dos prédios vem em `Predio`. */
 export interface TextosMapa {
   aviso: string;
-  titulo: string;
   introducao: string;
   rotuloMapa: string;
-  rotuloFiltros: string;
-  todos: string;
-  rotuloEnquadramentos: string;
-  enquadramentos: Readonly<Record<NomeEnquadramento, string>>;
   situacoes: Readonly<Record<SituacaoPredio, string>>;
-  rotuloAbas: string;
-  fichaVazia: string;
   coordenadaAproximada: string;
   campos: {
     situacao: string;
@@ -161,8 +154,6 @@ export interface TextosMapa {
   legendaClasses: string;
   legendaCirculos: string;
   bairrosNaClasse: string;
-  bairroVazio: string;
-  limparSelecao: string;
   fechar: string;
   posicao: string;
   de: string;

@@ -22,8 +22,8 @@ export function RankingBairros({
   onRealcar,
 }: RankingBairrosProps) {
   return (
-    <div className="font-space-grotesk text-14 leading-apuracao">
-      <h3 className="text-texto-suave">{titulo}</h3>
+    <div className="font-public-sans text-14 leading-apuracao">
+      <h3 className="font-ibm-plex-mono text-12 text-texto-suave">{titulo}</h3>
       <ol className="mt-espaco-2 flex flex-col">
         {itens.map((item, i) => (
           <li key={item.nome}>

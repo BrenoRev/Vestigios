@@ -16,7 +16,6 @@ import type {
   ConteudoQuebra,
   ConteudoQuemPodeMudar,
   ConteudoTresHistorias,
-  ItemNavegacao,
 } from "../types/pagina-inicial";
 import ilustracaoPredioEmTraco from "../assets/images/ilustracao-predio-em-traco.webp?responsiva";
 import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.webp?responsiva";
@@ -37,17 +36,6 @@ import papelRasgado from "../assets/textures/papel-rasgado.webp?responsiva";
 import { creditoEquipe } from "./creditos";
 import { pendente } from "./pendente";
 import { negrito, negritoSublinhado, sublinhado } from "./texto";
-
-export const rotuloNavegacao = "Capítulos da reportagem";
-
-export const navegacao: readonly ItemNavegacao[] = [
-  { rotulo: "O Recife", alvo: "o-recife" },
-  { rotulo: "Guia de Leitura", alvo: "guia-de-leitura" },
-  { rotulo: "o Problema", alvo: "o-problema" },
-  { rotulo: "mapa dos dados", alvo: "mapa-dos-dados" },
-  { rotulo: "os responsáveis", alvo: "os-responsaveis" },
-  { rotulo: "o futuro", alvo: "o-futuro" },
-];
 
 export const hero: ConteudoHero = {
   fundo: pendente(

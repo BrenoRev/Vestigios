@@ -13,7 +13,8 @@ export interface ConteudoCabecalhoHistoria {
   /** Trilha abreviada do Mobile, quando o frame a encurta (Teatro). */
   caminhoMobile?: string;
   titulo: string;
-  subtitulo: string;
+  /** O mapa não tem subtítulo. */
+  subtitulo?: string;
 }
 
 export interface BlocoHistoria {

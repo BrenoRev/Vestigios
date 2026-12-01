@@ -8,7 +8,7 @@ interface FiltroProps {
 
 /**
  * Variantes Ativo e Inativo do Figma (`2:1068`). O ativo usa o marrom
- * `terra/900` da Navbar a pedido do responsável; o inativo segue o tema.
+ * `terra/900` a pedido do responsável (ADR-021); o inativo segue o tema.
  */
 export function Filtro({ rotulo, estado, onAlternar }: FiltroProps) {
   const ativo = estado === "ativo";

@@ -8,7 +8,7 @@ interface LegendaSituacaoProps {
 /** O Filtro do Figma não tem cor; sem esta legenda a cor do marcador não se lê. */
 export function LegendaSituacao({ itens }: LegendaSituacaoProps) {
   return (
-    <ul className="flex flex-wrap gap-x-espaco-5 gap-y-espaco-2 font-space-grotesk text-15 leading-mapa-corpo text-texto-suave">
+    <ul className="flex flex-wrap gap-x-espaco-5 gap-y-espaco-2 font-public-sans text-15 leading-texto text-texto-suave">
       {itens.map((item) => (
         <li key={item.situacao} className="flex items-center gap-espaco-2">
           <span

@@ -1,11 +1,5 @@
 import type { Imagem, OuPendente, Pendente, Texto, TextoRico } from "./content";
 
-export interface ItemNavegacao {
-  rotulo: string;
-  /** Id da seção de destino. */
-  alvo: string;
-}
-
 export interface ItemIndice {
   numero: string;
   titulo: string;
