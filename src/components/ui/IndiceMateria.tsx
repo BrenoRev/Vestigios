@@ -1,22 +1,43 @@
 import type { ConteudoIndice } from "../../types/pagina-inicial";
 
+/** Id do índice lateral, observado pelo "Menu Guia" para aparecer quando ele sai da tela. */
+export const ID_INDICE_LATERAL = "indice-lateral";
+
 interface IndiceMateriaProps {
   conteudo: ConteudoIndice;
-  ativo: string;
-  onEscolher: (alvo: string) => void;
-  /** "lateral" é a variante Desktop do componente (degradê); "gaveta", a do menu Mobile (fundo liso). */
+  /** Capítulo atual da leitura (posição em `conteudo.itens`). */
+  atual: number;
+  onEscolher?: (alvo: string) => void;
+  /** "lateral" é a variante Desktop do componente (degradê); "gaveta", a do menu (fundo liso). */
   variante: "lateral" | "gaveta";
   className?: string;
 }
 
+// Estados do componente "Sess" do Figma: seções passadas, atual e futuras.
+const PONTO = {
+  passada: "size-1 bg-laranja-400",
+  atual: "size-2.5 bg-laranja-400",
+  futura: "size-1 bg-ruina-400",
+};
+const LINHA = {
+  passada: "bg-laranja-400",
+  atual: "bg-laranja-400",
+  futura: "bg-ruina-400",
+};
+const PESO = {
+  passada: "font-light",
+  atual: "font-bold",
+  futura: "font-normal",
+};
+
 export function IndiceMateria({
   conteudo,
-  ativo,
+  atual,
   onEscolher,
   variante,
   className = "",
 }: IndiceMateriaProps) {
-  const idRotulo = `indice-${variante}`;
+  const idRotulo = `indice-${variante}-rotulo`;
   const fundo =
     variante === "lateral"
       ? "bg-linear-to-b from-ruina-100 from-64% via-menu-transicao/57 via-86% to-pagina/0"
@@ -24,6 +45,7 @@ export function IndiceMateria({
 
   return (
     <nav
+      id={variante === "lateral" ? ID_INDICE_LATERAL : undefined}
       aria-labelledby={idRotulo}
       className={`flex flex-col gap-4 p-4 ${fundo} ${className}`}
     >
@@ -34,8 +56,9 @@ export function IndiceMateria({
         {conteudo.rotulo}
       </p>
       <ol className="flex w-31.25 flex-col">
-        {conteudo.itens.map((item) => {
-          const selecionado = item.alvo === ativo;
+        {conteudo.itens.map((item, indice) => {
+          const estado =
+            indice < atual ? "passada" : indice === atual ? "atual" : "futura";
           return (
             <li key={item.alvo} className="flex gap-1.5">
               <span
@@ -43,19 +66,17 @@ export function IndiceMateria({
                 className="flex w-3.5 shrink-0 flex-col items-center"
               >
                 <span
-                  className={`shrink-0 rounded-raio-cheio ${selecionado ? "size-2.5 bg-laranja-400" : "size-1 bg-ruina-400"}`}
+                  className={`shrink-0 rounded-raio-cheio ${PONTO[estado]}`}
                 />
-                <span
-                  className={`largura-1-5 grow ${selecionado ? "bg-laranja-400" : "bg-ruina-400"}`}
-                />
+                <span className={`largura-1-5 grow ${LINHA[estado]}`} />
               </span>
               <a
                 href={`#${item.alvo}`}
-                aria-current={selecionado ? "location" : undefined}
+                aria-current={estado === "atual" ? "location" : undefined}
                 onClick={() => {
-                  onEscolher(item.alvo);
+                  onEscolher?.(item.alvo);
                 }}
-                className={`block w-26.25 pb-6.25 font-public-sans text-14 leading-legenda text-terra-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${selecionado ? "font-bold" : "font-normal"}`}
+                className={`block w-26.25 pb-6.25 font-public-sans text-14 leading-legenda text-terra-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${PESO[estado]}`}
               >
                 <span className="block">{item.numero}</span>
                 {item.titulo}

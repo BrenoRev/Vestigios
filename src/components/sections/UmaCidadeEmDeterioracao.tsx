@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useProgressoLeitura } from "../../hooks/useProgressoLeitura";
 import type {
   ConteudoCapitulo1,
   ConteudoIndice,
 } from "../../types/pagina-inicial";
 import { Botao } from "../ui/Botao";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
-import { IndiceMateria } from "../ui/IndiceMateria";
+import { ID_INDICE_LATERAL, IndiceMateria } from "../ui/IndiceMateria";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
 import { Texto } from "../ui/Texto";
 
@@ -18,7 +19,8 @@ export function UmaCidadeEmDeterioracao({
   conteudo,
   indice,
 }: UmaCidadeEmDeterioracaoProps) {
-  const [ativo, setAtivo] = useState(indice.itens[0]?.alvo ?? "");
+  const alvos = useMemo(() => indice.itens.map((item) => item.alvo), [indice]);
+  const { atual } = useProgressoLeitura(alvos, ID_INDICE_LATERAL);
   const [aberto, setAberto] = useState(false);
 
   return (
@@ -28,8 +30,7 @@ export function UmaCidadeEmDeterioracao({
     >
       <IndiceMateria
         conteudo={indice}
-        ativo={ativo}
-        onEscolher={setAtivo}
+        atual={Math.max(atual, 0)}
         variante="lateral"
         className="hidden shrink-0 md:flex md:w-40 lg:h-177 lg:w-43.75"
       />
