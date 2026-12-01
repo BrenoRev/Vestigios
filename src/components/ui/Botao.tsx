@@ -3,16 +3,22 @@ type Tema = "A" | "B" | "C" | "D" | "E" | "F";
 type BotaoProps = {
   rotulo: string;
   tema?: Tema;
-  /** "tablet" fixa a variante Tamanho=Tablet em todos os breakpoints, como o Figma faz em alguns usos. */
-  tamanho?: "responsivo" | "tablet";
+  /**
+   * "tablet" fixa a variante Tamanho=Tablet em todos os breakpoints; "tablet-desktop" usa a
+   * Tablet no Mobile e a Desktop a partir do Tablet, como o Figma faz em alguns usos.
+   */
+  tamanho?: "responsivo" | "tablet" | "tablet-desktop";
 } & (
   | { alvo: string; onClick?: never; expandido?: never }
   | { onClick: () => void; expandido?: boolean; alvo?: never }
+  /** Sem destino no Figma: só a aparência do botão, sem ação. */
+  | { alvo?: never; onClick?: never; expandido?: never }
 );
 
 const TAMANHOS = {
   responsivo: "px-3.5 py-2 text-14 md:text-16 lg:px-6 lg:py-3 lg:text-22",
   tablet: "px-3.5 py-2 text-16",
+  "tablet-desktop": "px-3.5 py-2 text-16 md:px-6 md:py-3 md:text-22",
 };
 
 const ESTILOS: Record<Tema, { base: string; hover?: string }> = {
@@ -61,9 +67,12 @@ export function Botao({
       </button>
     );
 
-  return (
-    <a href={`#${acao.alvo}`} className={classes}>
-      {conteudo}
-    </a>
-  );
+  if (acao.alvo)
+    return (
+      <a href={`#${acao.alvo}`} className={classes}>
+        {conteudo}
+      </a>
+    );
+
+  return <span className={classes}>{conteudo}</span>;
 }

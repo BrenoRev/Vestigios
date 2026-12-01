@@ -2,6 +2,7 @@ import { MenuMobile } from "../components/layout/MenuMobile";
 import { GuiaDeLeitura } from "../components/sections/GuiaDeLeitura";
 import { HeroSection } from "../components/sections/HeroSection";
 import { Materia } from "../components/sections/Materia";
+import { OQueEstaPorTrasDasRuinas } from "../components/sections/OQueEstaPorTrasDasRuinas";
 import { Quebra } from "../components/sections/Quebra";
 import { UmaCidadeEmDeterioracao } from "../components/sections/UmaCidadeEmDeterioracao";
 import {
@@ -16,6 +17,7 @@ import {
   guia,
   hero,
   indice,
+  porTrasDasRuinas,
   quebra,
 } from "../content/pagina-inicial";
 
@@ -28,6 +30,7 @@ export function Inicio() {
         <UmaCidadeEmDeterioracao conteudo={capitulo1} indice={indice} />
         <Quebra conteudo={quebra} />
         <GuiaDeLeitura conteudo={guia} />
+        <OQueEstaPorTrasDasRuinas conteudo={porTrasDasRuinas} />
         <Materia conteudo={valdemar} />
         <Materia conteudo={casarao} />
         <Materia conteudo={ribamar} />

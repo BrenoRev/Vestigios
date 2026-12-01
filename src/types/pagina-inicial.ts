@@ -63,6 +63,16 @@ export interface ConteudoQuebra {
   poste: Imagem;
 }
 
+export interface ConteudoPorTrasDasRuinas {
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  botao: string;
+  papel: Imagem;
+  ilustracao: Imagem;
+}
+
 export interface Cabecalho {
   titulo: Texto;
   /** Parágrafos separados por linha em branco, como no frame. */

@@ -4,13 +4,16 @@ import type {
   ConteudoHero,
   ConteudoIndice,
   ConteudoMateria,
+  ConteudoPorTrasDasRuinas,
   ConteudoQuebra,
   ItemNavegacao,
 } from "../types/pagina-inicial";
+import ilustracaoPredioEmTraco from "../assets/images/ilustracao-predio-em-traco.webp?responsiva";
 import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.webp?responsiva";
 import ilustracaoCaminhoDoTombamento from "../assets/images/ilustracao-caminho-do-tombamento.webp?responsiva";
 import ilustracaoFachada from "../assets/images/ilustracao-fachada-em-ruina.webp?responsiva";
 import ilustracaoPoste from "../assets/images/ilustracao-poste.webp?responsiva";
+import papelRasgadoFaixa from "../assets/textures/papel-rasgado-faixa.webp?responsiva";
 import papelRasgadoVertical from "../assets/textures/papel-rasgado-vertical.webp?responsiva";
 import papelRasgado from "../assets/textures/papel-rasgado.webp?responsiva";
 import { creditoEquipe } from "./creditos";
@@ -480,5 +483,20 @@ export const guia: ConteudoGuia = {
       apuracao:
         "[Registro da demolição do edifício localizado na Rua da Guia, no Bairro do Recife.\n\nCrédito: AC Demolidora.]",
     },
+  },
+};
+
+export const porTrasDasRuinas: ConteudoPorTrasDasRuinas = {
+  alvo: "o-que-esta-por-tras-das-ruinas",
+  rotulo: "Capítulo 3:",
+  titulo: "O que está por trás das ruínas?",
+  texto:
+    "Conheça os dados por trás da deterioração do patrimônio histórico do Recife e entenda a dimensão desse problema.",
+  botao: "Destroço em Dados",
+  papel: { arquivo: papelRasgadoFaixa, alt: "", ...creditoEquipe },
+  ilustracao: {
+    arquivo: ilustracaoPredioEmTraco,
+    alt: "Desenho em traço branco de um prédio histórico de esquina, com duas cúpulas e fachada de muitas janelas.",
+    ...creditoEquipe,
   },
 };
