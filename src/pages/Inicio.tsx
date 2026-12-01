@@ -2,20 +2,12 @@ import { MenuMobile } from "../components/layout/MenuMobile";
 import { Rodape } from "../components/layout/Rodape";
 import { GuiaDeLeitura } from "../components/sections/GuiaDeLeitura";
 import { HeroSection } from "../components/sections/HeroSection";
-import { Materia } from "../components/sections/Materia";
 import { OFuturoQueQueremos } from "../components/sections/OFuturoQueQueremos";
 import { OQueEstaPorTrasDasRuinas } from "../components/sections/OQueEstaPorTrasDasRuinas";
 import { Quebra } from "../components/sections/Quebra";
 import { QuemPodeMudarEsseCenario } from "../components/sections/QuemPodeMudarEsseCenario";
 import { TresHistoriasUmaMesmaCidade } from "../components/sections/TresHistoriasUmaMesmaCidade";
 import { UmaCidadeEmDeterioracao } from "../components/sections/UmaCidadeEmDeterioracao";
-import {
-  casarao,
-  futuro,
-  responsaveis,
-  ribamar,
-  valdemar,
-} from "../content/materias";
 import {
   capitulo1,
   futuroQueQueremos,
@@ -42,11 +34,6 @@ export function Inicio() {
         <TresHistoriasUmaMesmaCidade conteudo={tresHistorias} />
         <QuemPodeMudarEsseCenario conteudo={quemPodeMudar} />
         <OFuturoQueQueremos conteudo={futuroQueQueremos} />
-        <Materia conteudo={valdemar} />
-        <Materia conteudo={casarao} />
-        <Materia conteudo={ribamar} />
-        <Materia conteudo={responsaveis} />
-        <Materia conteudo={futuro} />
       </main>
       <Rodape conteudo={rodape} />
     </div>
