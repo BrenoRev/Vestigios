@@ -1,5 +1,6 @@
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
-import { useEffect, useMemo, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useVistaMapa } from "../../hooks/useVistaMapa";
 import type {
   BaseMapa,
@@ -11,18 +12,19 @@ import type {
 } from "../../types/mapa";
 import { Container } from "../layout/Container";
 import { AvisoDadosFicticios } from "../ui/AvisoDadosFicticios";
+import { CartaoPredio } from "../ui/CartaoPredio";
 import { FichaPredio, type CampoFicha } from "../ui/FichaPredio";
 import { Filtro } from "../ui/Filtro";
 import { GraficoSerie } from "../ui/GraficoSerie";
 import { LegendaIndicador } from "../ui/LegendaIndicador";
 import { LegendaSituacao } from "../ui/LegendaSituacao";
+import { ListaBairros } from "../ui/ListaBairros";
 import {
   MapaInterativo,
   RAIO_MAXIMO_PX,
   type CartaoMapa,
 } from "../ui/MapaInterativo";
 import { RankingBairros } from "../ui/RankingBairros";
-import { TabelaPredios } from "../ui/TabelaPredios";
 
 interface MapaDosDadosProps {
   predios: readonly Predio[];
@@ -52,6 +54,10 @@ const CLASSES = [
 const COR_CIRCULO = "bg-dado-abandonado";
 // O ranking flutua sobre o mapa: cinco linhas cabem sem cobrir o Centro.
 const TAMANHO_RANKING = 5;
+// Os 94 bairros abertos passam de dez mil pixels no Mobile.
+const BAIRROS_NA_LISTA = 10;
+const TITULO_LISTA =
+  "font-newsreader text-28 leading-none font-semibold md:text-36 lg:text-40";
 const PASSO_SERIE_MS = 900;
 const K_MAXIMO = 14;
 // Bairros pequenos do Centro encheriam a tela; até 6× ainda mostra os vizinhos.
@@ -104,6 +110,15 @@ function campos(predio: Predio, textos: TextosMapa): CampoFicha[] {
   ];
 }
 
+function notas(predio: Predio, textos: TextosMapa) {
+  return [
+    `${textos.valores.anoReferencia} ${String(predio.anoReferencia)}`,
+    ...(predio.coordenada.coordenadaAproximada
+      ? [textos.coordenadaAproximada]
+      : []),
+  ];
+}
+
 export function MapaDosDados({
   predios,
   base,
@@ -122,6 +137,8 @@ export function MapaDosDados({
   const [predioSelecionado, setPredioSelecionado] = useState<string | null>(
     null,
   );
+  const refMapa = useRef<HTMLDivElement>(null);
+  const movimentoReduzido = useReducedMotion();
 
   const controle = useVistaMapa({
     lado: base.lado,
@@ -259,6 +276,15 @@ export function MapaDosDados({
     setPredioSelecionado(id === predioSelecionado ? null : id);
   }
 
+  // As listas ficam abaixo do mapa: sem levar o leitor até ele, o cartão abriria fora da tela.
+  function mostrarNoMapa(selecionar: () => void) {
+    selecionar();
+    refMapa.current?.scrollIntoView({
+      behavior: movimentoReduzido ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+
   const rotuloPredio = (p: Predio) =>
     `${p.nome}, ${textos.situacoes[p.situacao]}`;
   const posicaoTexto = (nome: string) =>
@@ -315,12 +341,7 @@ export function MapaDosDados({
           campos={campos(predio, textos)}
           rotuloMemoria={textos.campos.memoria}
           memoria={predio.memoria}
-          notas={[
-            `${textos.valores.anoReferencia} ${String(predio.anoReferencia)}`,
-            ...(predio.coordenada.coordenadaAproximada
-              ? [textos.coordenadaAproximada]
-              : []),
-          ]}
+          notas={notas(predio, textos)}
         />
       ),
     };
@@ -364,6 +385,9 @@ export function MapaDosDados({
     };
   }
 
+  const nomeIndicadorLista = `${textoIndicador.nome}.`;
+  const ordemLista = `${textos.listaBairros.ordem} ${String(ano)}.`;
+
   const botaoIcone =
     "flex size-11 shrink-0 cursor-pointer items-center justify-center bg-terra-900 text-fundo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
@@ -382,7 +406,7 @@ export function MapaDosDados({
         </p>
       </Container>
       {/* Painéis e mapa ficam claros: a rampa do coroplético foi validada sobre o branco (ADR-021). */}
-      <div data-tema="c" className="h-dvh w-full text-texto">
+      <div ref={refMapa} data-tema="c" className="h-dvh w-full text-texto">
         <MapaInterativo
           base={base}
           controle={controle}
@@ -538,54 +562,80 @@ export function MapaDosDados({
         </MapaInterativo>
       </div>
 
-      <Container className="flex flex-col gap-espaco-6 py-espaco-8">
-        <div
-          data-tema="c"
-          className="flex flex-col gap-espaco-6 rounded-raio-2 bg-superficie p-espaco-5 text-texto"
-        >
-          <div className="max-h-128 overflow-y-auto">
-            <TabelaPredios
-              id="legenda-tabela-bairros"
-              legenda={`${textos.tabelaBairros.legenda}: ${textoIndicador.nome}`}
-              aviso={textos.aviso}
-              cabecalhos={[textos.tabelaBairros.bairro, ...anos.map(String)]}
-              linhas={ordenados.map(([nome]) => ({
-                id: nome,
-                nome,
-                valores: (indicador?.valores[nome] ?? []).map(formatar),
-              }))}
-              vazia={textos.tabela.vazia}
-              selecionadoId={bairroSelecionado}
-              onSelecionar={selecionarBairro}
+      <Container className="flex flex-col gap-espaco-9 py-espaco-8 md:py-espaco-9">
+        <div className="flex flex-col items-start gap-espaco-4">
+          <h2 id="titulo-lista-bairros" className={TITULO_LISTA}>
+            {textos.listaBairros.legenda}
+          </h2>
+          <AvisoDadosFicticios texto={textos.aviso} />
+          <p className="max-w-2xl font-public-sans text-16 leading-5.75 tracking-texto md:text-18 md:leading-6.5">
+            <strong className="font-semibold">{nomeIndicadorLista}</strong>{" "}
+            {textoIndicador.descricao} {ordemLista}
+          </p>
+          <div data-tema="c" className="mt-espaco-2 w-full">
+            <ListaBairros
+              id="lista-bairros"
+              rotuloId="titulo-lista-bairros"
+              anos={anos}
+              iAno={iAno}
+              unidade={textoIndicador.unidade}
+              itens={ordenados.map(([nome]) => {
+                const serieDoBairro = indicador?.valores[nome] ?? [];
+                return {
+                  nome,
+                  valores: serieDoBairro.map(formatar),
+                  proporcoes: serieDoBairro.map((v) =>
+                    estatisticas.maximo > 0 ? v / estatisticas.maximo : 0,
+                  ),
+                  classes: serieDoBairro.map((v) =>
+                    ehTaxa ? (CLASSES[classeDe(v)]?.bg ?? "") : COR_CIRCULO,
+                  ),
+                };
+              })}
+              quantidadeInicial={BAIRROS_NA_LISTA}
+              rotuloMostrarTodos={textos.listaBairros.mostrarTodos}
+              rotuloMostrarMenos={textos.listaBairros.mostrarMenos}
+              selecionado={bairroSelecionado}
+              onVerNoMapa={(nome) => {
+                mostrarNoMapa(() => {
+                  selecionarBairro(nome);
+                });
+              }}
             />
           </div>
-          <TabelaPredios
-            legenda={textos.tabela.legenda}
-            aviso={textos.aviso}
-            cabecalhos={[
-              textos.tabela.predio,
-              textos.campos.situacao,
-              textos.campos.bairro,
-              textos.campos.anoConstrucao,
-              textos.campos.usoOriginal,
-              textos.campos.usoAtual,
-              textos.campos.anosSemUso,
-              textos.campos.tombamento,
-              textos.campos.proprietario,
-              textos.campos.peuc,
-            ]}
-            linhas={predios.map((p) => ({
-              id: p.id,
-              nome: p.nome,
-              valores: [
-                textos.situacoes[p.situacao],
-                ...campos(p, textos).map((c) => c.valor),
-              ],
-            }))}
-            vazia={textos.tabela.vazia}
-            selecionadoId={predioSelecionado}
-            onSelecionar={selecionarPredio}
-          />
+        </div>
+
+        <div className="flex flex-col items-start gap-espaco-4">
+          <h2 id="titulo-lista-predios" className={TITULO_LISTA}>
+            {textos.listaPredios.legenda}
+          </h2>
+          <AvisoDadosFicticios texto={textos.aviso} />
+          <ul
+            data-tema="c"
+            aria-labelledby="titulo-lista-predios"
+            className="mt-espaco-2 grid w-full gap-espaco-5 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {predios.map((p) => (
+              <li key={p.id}>
+                <CartaoPredio
+                  nome={p.nome}
+                  situacao={p.situacao}
+                  rotuloSituacao={textos.situacoes[p.situacao]}
+                  rotuloCampoSituacao={textos.campos.situacao}
+                  campos={campos(p, textos)}
+                  notas={notas(p, textos)}
+                  rotuloVerNoMapa={textos.listaPredios.verNoMapa}
+                  selecionado={p.id === predioSelecionado}
+                  onVerNoMapa={() => {
+                    mostrarNoMapa(() => {
+                      setBairroSelecionado(null);
+                      setPredioSelecionado(p.id);
+                    });
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

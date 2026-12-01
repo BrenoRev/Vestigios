@@ -1,6 +1,6 @@
 import type { SituacaoPredio } from "../../types/mapa";
 import { AvisoDadosFicticios } from "./AvisoDadosFicticios";
-import { COR_SITUACAO } from "./MarcadorPredio";
+import { SeloSituacao } from "./SeloSituacao";
 
 export interface CampoFicha {
   rotulo: string;
@@ -44,12 +44,8 @@ export function FichaPredio({
       <h2 className="mt-espaco-3 pr-espaco-6 font-newsreader text-28 leading-none font-semibold">
         {nome}
       </h2>
-      <p className="mt-espaco-3 inline-flex items-center gap-espaco-2 text-15 leading-texto">
-        <span
-          aria-hidden
-          className={`size-4.5 rounded-raio-cheio border-2 border-noite-900 ${COR_SITUACAO[situacao]}`}
-        />
-        {rotuloSituacao}
+      <p className="mt-espaco-3">
+        <SeloSituacao situacao={situacao} rotulo={rotuloSituacao} />
       </p>
       <dl className="mt-espaco-5 grid grid-cols-2 gap-x-espaco-4 gap-y-espaco-3 text-15 leading-texto">
         {campos.map((campo) => (

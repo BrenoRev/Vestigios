@@ -133,11 +133,7 @@ export interface TextosMapa {
     peuc: Readonly<Record<NotificacaoPeuc["obrigacao"], string>>;
     anoReferencia: string;
   };
-  tabela: {
-    legenda: string;
-    vazia: string;
-    predio: string;
-  };
+  listaPredios: { legenda: string; verNoMapa: string };
   indicadores: Readonly<
     Record<IdIndicador, { nome: string; unidade: string; descricao: string }>
   >;
@@ -160,5 +156,10 @@ export interface TextosMapa {
   medianaRecife: string;
   serieTitulo: string;
   ranking: string;
-  tabelaBairros: { legenda: string; bairro: string };
+  listaBairros: {
+    legenda: string;
+    ordem: string;
+    mostrarTodos: string;
+    mostrarMenos: string;
+  };
 }

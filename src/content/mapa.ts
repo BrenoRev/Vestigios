@@ -51,10 +51,9 @@ export const textosMapa: TextosMapa = {
     },
     anoReferencia: "Dados de",
   },
-  tabela: {
-    legenda: "Os mesmos prédios do mapa, em tabela",
-    vazia: "Nenhum prédio com as situações escolhidas.",
-    predio: "Prédio",
+  listaPredios: {
+    legenda: "Os mesmos prédios do mapa, em fichas",
+    verNoMapa: "Ver no mapa",
   },
   indicadores: {
     taxaSemUso: {
@@ -98,8 +97,10 @@ export const textosMapa: TextosMapa = {
   medianaRecife: "Mediana dos bairros",
   serieTitulo: "Evolução no bairro",
   ranking: "Bairros com os maiores valores",
-  tabelaBairros: {
-    legenda: "Os mesmos bairros do mapa, em tabela",
-    bairro: "Bairro",
+  listaBairros: {
+    legenda: "Os mesmos bairros do mapa, em lista",
+    ordem: "Do maior para o menor valor em",
+    mostrarTodos: "Mostrar todos os bairros",
+    mostrarMenos: "Mostrar menos bairros",
   },
 };
