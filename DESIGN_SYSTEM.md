@@ -119,6 +119,19 @@ Nas telas (Desktop, Tablet, Mobile e Navbar), 0 de 140 preenchimentos sólidos e
 | Efeitos                  | `backdrop-blur-navbar` 7px, `backdrop-blur-botao` 2px, `shadow-cartao` (0 4 2,7 10%), `drop-shadow-etapa` (0 1 2 25%)                                   | Navbar, Botões, estilo "Drop Shadow - Cards", círculo das etapas.                               |
 | Curva                    | `ease-out-cubic` = `cubic-bezier(0.215, 0.61, 0.355, 1)`                                                                                                | `OUT_CUBIC` do hover do botão.                                                                  |
 
+### Tokens do redesenho (`.fig` de 2026-12-01, ADR-023)
+
+O `.fig` do redesenho não tem variável nova (as mesmas 37); os valores abaixo são soltos nos frames da página principal (`7:5`, `7:4`, `7:3`) e ganharam nome pelo papel.
+
+| Grupo             | Tokens                                                                                                                                                             | Origem no Figma                                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cores             | `fundo-hero` `#271e16`, `texto-rodape` `#b4b4b4`, `superficie-rodape` `#100903`, `cartao-claro` `#fdfffd`, `botao-historia` `#445a7c`, `titulo-historia` `#3b5267` | Véu do Hero (80%) e fundo do Rodapé; textos da equipe no Rodapé; "Superfície neutra" do card de contribuição (41%); cartões do Cap. 5 (60%); botões e título dos cartões do Cap. 4. |
+| Tamanhos de texto | `text-20`, `text-26`, `text-38`, `text-56`                                                                                                                         | Títulos de capítulo (56 no Desktop), números do Cap. 5 (26), subtítulos do Cap. 6 no Tablet (38), rótulos e títulos de cartão (20).                                                 |
+| Entrelinha        | `leading-compacto` 0,69, `leading-legenda` 1,19                                                                                                                    | Títulos de cartão de uma linha (IBM Plex Mono 16 a 22 com 69%); legendas em Public Sans 14 do Guia (119%).                                                                          |
+| Sombra            | `shadow-elevado` (0 4 4 25%)                                                                                                                                       | `DROP_SHADOW` dos cartões do Guia, do Cap. 4 e do Cap. 5 (31 camadas).                                                                                                              |
+
+Cores que ficaram de fora de propósito: `#e0e0e0` e `#cdcdcd` são o fundo de fotos ausentes no Cap. 4 (viram `EspacoReservado`); `#323c5b`, `#477047`, `#c5813c`, `#dbb941` e `#853134` são traços de ilustração, que entram como SVG; os demais valores únicos entram junto da seção que os usa.
+
 O desfoque de fundo de 4 do estilo "Drop Shadow - Cards" não foi aplicado: os cartões não ficam sobre imagem e o desfoque não aparece. Medidas fora da escala `espaco-N` saem em múltiplos de 0,25 do Tailwind (1px), por exemplo `pt-18.5` (74px) e `w-160.75` (643px); o Tailwind não gera múltiplos menores, então o traço de 2,5px das réguas do Guia virou `w-0.5` (2px).
 
 ### Contraste (WCAG 2.x)

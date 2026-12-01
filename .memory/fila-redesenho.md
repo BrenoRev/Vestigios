@@ -45,7 +45,7 @@ A Igreja do Ribamar repete a seção "Do movimento ao sumiço" no Desktop: imple
 
 ## Fila
 
-- [ ] 1. Tokens do redesenho: cores, tipos e espaços novos dos frames acima (variáveis do `.fig` e valores soltos) em `tokens.css` e `DESIGN_SYSTEM.md`.
+- [x] 1. Tokens do redesenho: cores, tipos e espaços novos dos frames acima (variáveis do `.fig` e valores soltos) em `tokens.css` e `DESIGN_SYSTEM.md`. Sem variável nova no `.fig`; 6 cores soltas, 4 tamanhos, 2 entrelinhas e 1 sombra. Espaços fora da escala saem em múltiplos do Tailwind (sem token). Valores de uso único entram com a seção.
 - [ ] 2. Hero e navegação (índice lateral do Desktop/Tablet, menu sanduíche do Mobile).
 - [ ] 3. Cap. 1 "Uma cidade em deterioração".
 - [ ] 4. Quebra poética.
