@@ -225,3 +225,28 @@ export interface ConteudoOPrimeiroIncendio {
   cinderela: { titulo: string; texto: TextoRico };
   proximo: CapituloTeatro;
 }
+
+export interface ConteudoDoApogeuARuina {
+  cabecalho: CabecalhoSubpaginaTeatro;
+  sinais: { titulo: string; texto: TextoRico; imagem: Pendente };
+  fechado: { titulo: string; texto: TextoRico; foto: FotoLegendada };
+  arrombamentos: { titulo: string; texto: TextoRico; foto: FotoLegendada };
+  entrevista: TextoRico;
+  segundoIncendio: {
+    /** Uma entrada por linha: o frame quebra depois de "incêndio:" com dois espaços. */
+    titulo: readonly string[];
+    texto: TextoRico;
+    foto: FotoLegendada;
+  };
+  abandono: {
+    titulo: string;
+    /** O Mobile quebra o título à mão, ao lado de uma foto que só ele tem. */
+    tituloMobile: string;
+    imagemTituloMobile: Pendente;
+    texto: TextoRico;
+    citacao: string;
+    depoimento: TextoRico;
+    imagem: Pendente;
+  };
+  proximo: CapituloTeatro;
+}

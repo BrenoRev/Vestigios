@@ -1,0 +1,104 @@
+import fundoCabecalhoDesktop from "../assets/images/teatro-apogeu-cabecalho-desktop.webp?responsiva";
+import fundoCabecalhoMobile from "../assets/images/teatro-apogeu-cabecalho-mobile.webp?responsiva";
+import fundoCabecalhoTablet from "../assets/images/teatro-apogeu-cabecalho-tablet.webp?responsiva";
+import type { ConteudoDoApogeuARuina } from "../types/historias";
+import { creditoEquipe } from "./creditos";
+import { pendente } from "./pendente";
+import { capituloFuturo, legendaDoFigma } from "./teatro-valdemar-de-oliveira";
+import { negrito } from "./texto";
+
+const foto = (descricao: string) =>
+  pendente(
+    `${descricao} na subpágina "Do apogeu à ruína" do Teatro (quadriculado no Figma), Design`,
+  );
+
+/** Texto do Figma de 2026-12-01 (frames `270:1613`, `270:1705` e `270:1658`), transcrito literalmente (ADR-023). */
+export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
+  cabecalho: {
+    conteudo: {
+      rotuloRetornar: "Voltar para a página do Teatro Valdemar de Oliveira",
+      caminho: "... / ... / Teatro Valdemar de Oliveira ",
+      atual: "/ Do apogéu à ruina: o desmonte do teatro",
+      titulo: "Do apogéu à ruina:",
+      subtitulo: "O desmonte do teatro",
+    },
+    fundo: {
+      mobile: { arquivo: fundoCabecalhoMobile, alt: "", ...creditoEquipe },
+      tablet: { arquivo: fundoCabecalhoTablet, alt: "", ...creditoEquipe },
+      desktop: { arquivo: fundoCabecalhoDesktop, alt: "", ...creditoEquipe },
+    },
+  },
+  sinais: {
+    titulo: "Os primeiros sinais de deterioração",
+    texto:
+      "No novo milênio, o Valdemar de Oliveira continuava a atrair mais pessoas, dedicando-se à promoção de festivais teatrais e às peças para o público infanto-juvenil. Entretanto, a esperança de um futuro estável para o teatro foi interrompida por pontuais problemas técnicos na segurança interna do espaço.\n\nO Corpo de Bombeiros, em uma de suas vistorias, apreendeu extintores de incêndio fora do prazo de validade, além de apontarem lacunas técnicas nas imediações do palco: placas para saídas de emergência desgastadas, ausência de cômodos para acessibilidade, entre outros.",
+    imagem: foto(
+      'foto de "Os primeiros sinais de deterioração" (442 × 442 no Desktop)',
+    ),
+  },
+  fechado: {
+    titulo: "Fechado para revitalização, interrompido  pela pandemia",
+    texto:
+      "Sem poder receber o público de maneira apropriada, o teatro fechou suas portas em 2015, alegando um processo de revitalização. Após cumprir com as exigências, o Valdemar de Oliveira reabre as portas, seguindo seu calendário normalmente. Cinco anos após essa pequena intervenção, a casa de espetáculos encara mais uma bronca: a pandemia de Covid-19, em março de 2020. \n\nCom alertas restringindo aglomerações em locais fechados, o teatro não vê outra saída e fecha suas portas novamente. Ao longo da tensa quarentena que o mundo atravessava, o Valdemar de Oliveira tentou se proteger de mais descuidos - o que não foi possível.",
+    foto: {
+      imagem: foto(
+        'foto de "Fechado para revitalização, interrompido pela pandemia" (446 × 326)',
+      ),
+      legenda: legendaDoFigma,
+    },
+  },
+  arrombamentos: {
+    titulo: "Arrombamentos, furtos e depredação",
+    texto:
+      "Segundo a Folha de Pernambuco, em 2023 – quando o teatro completava três anos do encerramento de suas atividades –, o espaço se tornava alvo de frequentes arrombamentos, roubos e depredações de todo o tipo. \n\nAlém de acumular mais problemas estruturais, o Valdemar de Oliveira sofreu desfalques na fiação, inteiramente furtada, lidando também com a destruição de bens como bebedouros, ventiladores e importantes troféus.",
+    foto: {
+      imagem: foto(
+        'foto de "Arrombamentos, furtos e depredação" (311 × 289 no Desktop)',
+      ),
+      legenda: legendaDoFigma,
+    },
+  },
+  entrevista: [
+    "Entrevistada pela Folha, a neta de Valdemar de Oliveira, Thiana Santos, esclareceu que “",
+    negrito(
+      "o teatro, mantido por 22 associados, não recebia recursos de nenhum órgão público e que estava cansada de repor os materiais roubados",
+    ),
+    "”. \n\nThiana também acrescentou que a pouca intervenção dos associados se dava a um “desejo de ceder o teatro a alguma entidade que quisesse reformá-lo”.",
+  ],
+  segundoIncendio: {
+    titulo: ["O segundo incêndio:", "mais uma ferida na história do Valdemar"],
+    texto: [
+      "Mesmo assim, as boas intenções não tiveram tempo de serem concretizadas. Na madrugada de ",
+      negrito("7 de fevereiro de 2024, mais um incêndio atingia o teatro. "),
+      "\n\nO portal G1, vinculado a Rede Globo, noticiou que o fogo atingiu várias cadeiras próximas ao palco, assim como alguns entulhos espalhados nas dependências do espaço. \n\nO Corpo de Bombeiros, que chegou ao local às cinco da manhã, não encontrou dificuldades para conter as chamas. A corporação afirmou desconhecer a origem do fogo. Os militares comunicaram também que o teatro, sem mais telhas por conta das chamas, servia de abrigo a moradores de rua. Não houveram feridos.",
+    ],
+    foto: {
+      imagem: foto('foto sob "O segundo incêndio" (920 × 490 no Desktop)'),
+      legenda: legendaDoFigma,
+    },
+  },
+  abandono: {
+    titulo: "O abandono e as promessas de revitalização",
+    tituloMobile: "O abandono \ne as promessas \nde revitalização",
+    imagemTituloMobile: foto(
+      'imagem ao lado do título "O abandono e as promessas de revitalização" (115 × 84, só no Mobile)',
+    ),
+    texto: [
+      "Desde então, o teatro segue abandonado às traças, sem receber amparo efetivo. Mesmo com promessas recentes de revitalização e tombamento por parte da ",
+      negrito(
+        "Fundação do Patrimônio Histórico e Artístico de Pernambuco (Fundarpe)",
+      ),
+      ", a deterioração do teatro conhecido por seu prestígio cênico avança cada vez mais.",
+    ],
+    citacao: "“Total abandono e falta de interesse”",
+    depoimento: [
+      "Acompanhando, mais uma vez, o ruir da sua escola artística mais querida, ",
+      negrito("Jorge de Souza"),
+      " não consegue conter a indignação sobre seu estado atual. \n\n“Agora, o quadro é de total abandono e falta de interesse”, reflete o dramaturgo.",
+    ],
+    imagem: foto(
+      "foto ao lado do depoimento de Jorge de Souza (275 × 253 no Desktop, 316 × 195 no Mobile)",
+    ),
+  },
+  proximo: capituloFuturo,
+};
