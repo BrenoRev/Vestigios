@@ -10,6 +10,7 @@ function Pedaco({ trecho }: { trecho: Trecho }) {
   const classes = [
     trecho.negrito ? "font-bold" : "",
     trecho.sublinhado ? "underline decoration-from-font" : "",
+    trecho.italico ? "italic" : "",
   ].join(" ");
   return <span className={classes}>{trecho.texto}</span>;
 }

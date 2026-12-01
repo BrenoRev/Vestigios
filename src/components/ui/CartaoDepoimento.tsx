@@ -1,0 +1,70 @@
+import { useState } from "react";
+import type { DepoimentoTeatro } from "../../types/historias";
+import { Botao } from "./Botao";
+import { DialogoDepoimento } from "./DialogoDepoimento";
+import { EspacoReservado } from "./EspacoReservado";
+
+interface CartaoDepoimentoProps {
+  depoimento: DepoimentoTeatro;
+  rotuloBotao: string;
+  rotuloFechar: string;
+  /** No Mobile o frame muda fundo, corpo do nome e variante do botão de um cartão para outro. */
+  classeCartao?: string;
+  classeNome?: string;
+  classePapel?: string;
+  classeBotao?: string;
+}
+
+export function CartaoDepoimento({
+  depoimento,
+  rotuloBotao,
+  rotuloFechar,
+  classeCartao = "bg-cartao-teatro",
+  classeNome = "text-24 md:text-28 lg:text-32",
+  classePapel = "text-16",
+  classeBotao = "px-3.5 py-2 text-14 md:text-16 lg:text-14",
+}: CartaoDepoimentoProps) {
+  const [aberto, setAberto] = useState(false);
+
+  return (
+    <article
+      className={`flex h-106.5 w-64 shrink-0 flex-col items-center justify-center gap-4.5 rounded-raio-2 p-5 text-center text-ruina-600 shadow-elevado ${classeCartao}`}
+    >
+      <EspacoReservado
+        pendencia={depoimento.foto}
+        className="h-48.75 w-57 shrink-0 rounded-raio-2"
+      />
+      <div className="flex w-full flex-col">
+        <h3
+          className={`h-5.5 font-newsreader leading-none font-semibold ${classeNome}`}
+        >
+          {depoimento.nome}
+        </h3>
+        <p
+          className={`font-ibm-plex-mono leading-texto tracking-texto ${classePapel}`}
+        >
+          {depoimento.papel}
+        </p>
+      </div>
+      <p className="h-12 w-full font-dm-serif-display text-16 leading-none tracking-texto whitespace-pre-line">
+        {depoimento.chamada}
+      </p>
+      <Botao
+        rotulo={rotuloBotao}
+        tema="A-icone"
+        classeTamanho={classeBotao}
+        onClick={() => {
+          setAberto(true);
+        }}
+      />
+      <DialogoDepoimento
+        depoimento={depoimento}
+        aberto={aberto}
+        aoFechar={() => {
+          setAberto(false);
+        }}
+        rotuloFechar={rotuloFechar}
+      />
+    </article>
+  );
+}

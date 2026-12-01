@@ -84,11 +84,12 @@ export interface TrechoFormatado {
   readonly texto: string;
   readonly negrito?: boolean;
   readonly sublinhado?: boolean;
+  readonly italico?: boolean;
 }
 
 export type Trecho = string | TrechoFormatado;
 
-/** Texto corrido com trechos em negrito ou sublinhados, como no protótipo. */
+/** Texto corrido com trechos em negrito, itálico ou sublinhados, como no protótipo. */
 export type TextoRico = string | readonly Trecho[];
 
 export type Texto = TextoRico | Provisorio;

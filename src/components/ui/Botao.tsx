@@ -1,5 +1,12 @@
-/** "B-claro": instância Tema=B do rodapé com as cores trocadas para areia/100 e terra/900. */
-type Tema = "A" | "B" | "B-claro" | "C" | "D" | "E" | "F";
+import { Link } from "react-router";
+import type { Pendente } from "../../types/content";
+import { EspacoReservado } from "./EspacoReservado";
+
+/**
+ * "B-claro": instância Tema=B do rodapé com as cores trocadas para areia/100 e terra/900.
+ * "A-icone": variante "Tema=A + icon", cujo hover no Figma engrossa a borda e sublinha o rótulo em SemiBold.
+ */
+type Tema = "A" | "A-icone" | "B" | "B-claro" | "C" | "D" | "E" | "F";
 
 type BotaoProps = {
   rotulo: string;
@@ -9,11 +16,16 @@ type BotaoProps = {
    * Tablet no Mobile e a Desktop a partir do Tablet, como o Figma faz em alguns usos.
    */
   tamanho?: "responsivo" | "tablet" | "tablet-desktop";
+  /** Combinação de variantes por breakpoint que foge das três acima, lida do frame. */
+  classeTamanho?: string;
+  /** Quadrado de 30px das variantes "+ icon", quadriculado no Figma. */
+  icone?: Pendente;
 } & (
-  | { alvo: string; onClick?: never; expandido?: never }
-  | { onClick: () => void; expandido?: boolean; alvo?: never }
+  | { alvo: string; rota?: never; onClick?: never; expandido?: never }
+  | { rota: string; alvo?: never; onClick?: never; expandido?: never }
+  | { onClick: () => void; expandido?: boolean; alvo?: never; rota?: never }
   /** Sem destino no Figma: só a aparência do botão, sem ação. */
-  | { alvo?: never; onClick?: never; expandido?: never }
+  | { alvo?: never; rota?: never; onClick?: never; expandido?: never }
 );
 
 const TAMANHOS = {
@@ -25,6 +37,9 @@ const TAMANHOS = {
 const ESTILOS: Record<Tema, { base: string; hover?: string }> = {
   A: {
     base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
+  },
+  "A-icone": {
+    base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao hover:border-2 hover:font-semibold hover:underline",
   },
   B: { base: "bg-ferrugem-600 text-areia-100", hover: "bg-botao-b-hover" },
   "B-claro": { base: "bg-areia-100 text-terra-900" },
@@ -41,10 +56,12 @@ export function Botao({
   rotulo,
   tema = "B",
   tamanho = "responsivo",
+  classeTamanho,
+  icone,
   ...acao
 }: BotaoProps) {
   const { base, hover } = ESTILOS[tema];
-  const classes = `group relative inline-flex min-h-11 items-center justify-center rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${TAMANHOS[tamanho]} ${base}`;
+  const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${classeTamanho ?? TAMANHOS[tamanho]} ${base}`;
   const conteudo = (
     <>
       {hover ? (
@@ -54,6 +71,9 @@ export function Botao({
         />
       ) : null}
       <span className="relative">{rotulo}</span>
+      {icone ? (
+        <EspacoReservado pendencia={icone} className="size-7.5 shrink-0" />
+      ) : null}
     </>
   );
 
@@ -67,6 +87,13 @@ export function Botao({
       >
         {conteudo}
       </button>
+    );
+
+  if (acao.rota)
+    return (
+      <Link to={acao.rota} className={classes}>
+        {conteudo}
+      </Link>
     );
 
   if (acao.alvo)

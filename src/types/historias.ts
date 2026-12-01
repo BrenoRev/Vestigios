@@ -1,4 +1,4 @@
-import type { Pendente, TextoRico } from "./content";
+import type { Imagem, Pendente, TextoRico } from "./content";
 
 export interface ConteudoCabecalhoHistoria {
   /** Nome acessível da seta de retorno, que no frame só tem o ícone. */
@@ -9,6 +9,8 @@ export interface ConteudoCabecalhoHistoria {
   atual: string;
   /** No Tablet e no Mobile do Ribamar a trilha inteira é ExtraLight. */
   atualRegularSoNoDesktop?: boolean;
+  /** Trilha abreviada do Mobile, quando o frame a encurta (Teatro). */
+  caminhoMobile?: string;
   titulo: string;
   subtitulo: string;
 }
@@ -91,4 +93,65 @@ export interface ConteudoRibamar {
     degraus: BlocoHistoria;
   };
   futuro: { titulo: string; texto: TextoRico; imagem: Pendente };
+}
+
+export interface DepoimentoTeatro {
+  nome: string;
+  papel: string;
+  /** Trecho do cartão, que abre o depoimento completo. */
+  chamada: string;
+  foto: Pendente;
+  /** Texto do componente "Pendência de apuração" sob a foto do depoimento. */
+  legendaFoto: string;
+  /** Na ordem do frame: parágrafos em Public Sans e citações em itálico. */
+  blocos: readonly { citacao?: boolean; texto: TextoRico }[];
+}
+
+export interface CapituloTeatro {
+  titulo: string;
+  /** O Tablet e o Mobile trocam o título ou o rótulo do botão em alguns cartões. */
+  tituloTabletMobile?: string;
+  texto: string;
+  botao: string;
+  botaoTabletMobile?: string;
+  rota: string;
+  fundo: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
+}
+
+export interface ConteudoTeatro {
+  cabecalho: ConteudoCabecalhoHistoria;
+  /** Citação do Tablet e do Mobile sob o título (o Desktop a recorta). */
+  destaque: string;
+  destaqueImagem: Pendente;
+  abertura: {
+    texto: TextoRico;
+    imagem: Pendente;
+    faixa: Pendente;
+  };
+  inauguracao: { texto: TextoRico; imagem: Pendente; legenda: string };
+  vozes: {
+    titulo: string;
+    texto: string;
+    papel: Imagem;
+    rotuloBotao: string;
+    rotuloFechar: string;
+    depoimentos: readonly DepoimentoTeatro[];
+  };
+  trajetoria: {
+    titulo: string;
+    marcos: readonly { ano: string; rotulo: string }[];
+  };
+  coxia: {
+    titulo: string;
+    /** O frame quebra as linhas à mão, em pontos diferentes no Desktop e no Tablet/Mobile. */
+    texto: TextoRico;
+    textoTabletMobile: TextoRico;
+    ilustracao: Imagem;
+  };
+  capitulos: {
+    titulo: string;
+    /** Quadrado de 30px do botão "Tema=F + icon", quadriculado no Figma. */
+    iconeBotao: Pendente;
+    lista: readonly CapituloTeatro[];
+  };
 }

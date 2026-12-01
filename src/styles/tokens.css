@@ -71,6 +71,17 @@
   --color-indicador: #d9d9d9;
   --color-indicador-ativo: #999999;
   --color-fundo-historia: #393734;
+  --color-fundo-teatro: #3d3a37;
+  --color-cartao-teatro: #cac8c6;
+  --color-cartao-teatro-claro: #ebd9ca;
+  --color-marco-1980: #602f0f;
+  --color-marco-1982: #4b260d;
+  --color-marco-2015: #311a0b;
+  --color-marco-2024: #0e0906;
+  --color-linha-tempo-meio: #42220c;
+  --color-linha-tempo-fim: #070606;
+  --color-fechar-fundo: #e6e6e5;
+  --color-fechar-traco: #622f0e;
 
   --spacing-espaco-1: 0.25rem;
   --spacing-espaco-2: 0.5rem;
@@ -90,6 +101,7 @@
   --font-work-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   --font-space-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 
+  --text-11-5: 0.71875rem;
   --text-12: 0.75rem;
   --text-14: 0.875rem;
   --text-15: 0.9375rem;
@@ -109,6 +121,7 @@
   --text-40: 2.5rem;
   --text-44: 2.75rem;
   --text-48: 3rem;
+  --text-54: 3.375rem;
   --text-56: 3.5rem;
   --text-64: 4rem;
 
@@ -140,6 +153,7 @@
   --radius-raio-3: 1.875rem;
   --radius-raio-cheio: 9999px;
   --radius-raio-12: 0.75rem;
+  --radius-raio-14: 0.875rem;
   --radius-raio-16: 1rem;
   --radius-raio-20: 1.25rem;
 
