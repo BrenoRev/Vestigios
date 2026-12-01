@@ -1,4 +1,3 @@
-import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useVistaMapa } from "../../hooks/useVistaMapa";
@@ -18,6 +17,7 @@ import { Filtro } from "../ui/Filtro";
 import { GraficoSerie } from "../ui/GraficoSerie";
 import { LegendaIndicador } from "../ui/LegendaIndicador";
 import { LegendaSituacao } from "../ui/LegendaSituacao";
+import { LinhaDoTempo } from "../ui/LinhaDoTempo";
 import { ListaBairros } from "../ui/ListaBairros";
 import {
   MapaInterativo,
@@ -58,7 +58,6 @@ const TAMANHO_RANKING = 5;
 const BAIRROS_NA_LISTA = 10;
 const TITULO_LISTA =
   "font-newsreader text-28 leading-none font-semibold md:text-36 lg:text-40";
-const PASSO_SERIE_MS = 900;
 const K_MAXIMO = 14;
 // Bairros pequenos do Centro encheriam a tela; até 6× ainda mostra os vizinhos.
 const K_ENQUADRAMENTO = 6;
@@ -128,7 +127,6 @@ export function MapaDosDados({
   const { anos, indicadores } = serie;
   const [indicadorId, setIndicadorId] = useState<IdIndicador>("taxaSemUso");
   const [iAno, setIAno] = useState(anos.length - 1);
-  const [tocando, setTocando] = useState(false);
   const [bairroSelecionado, setBairroSelecionado] = useState<string | null>(
     null,
   );
@@ -222,22 +220,6 @@ export function MapaDosDados({
   }, [ehTaxa, valoresAno, estatisticas]);
 
   useEffect(() => {
-    if (!tocando) return;
-    const id = window.setInterval(() => {
-      setIAno((atual) => {
-        if (atual >= anos.length - 1) {
-          setTocando(false);
-          return atual;
-        }
-        return atual + 1;
-      });
-    }, PASSO_SERIE_MS);
-    return () => {
-      window.clearInterval(id);
-    };
-  }, [tocando, anos.length]);
-
-  useEffect(() => {
     function aoTeclar(evento: KeyboardEvent) {
       if (evento.key !== "Escape") return;
       setBairroSelecionado(null);
@@ -248,11 +230,6 @@ export function MapaDosDados({
       window.removeEventListener("keydown", aoTeclar);
     };
   }, []);
-
-  function alternarReproducao() {
-    if (!tocando && iAno >= anos.length - 1) setIAno(0);
-    setTocando(!tocando);
-  }
 
   function fecharCartao() {
     setBairroSelecionado(null);
@@ -388,9 +365,6 @@ export function MapaDosDados({
   const nomeIndicadorLista = `${textoIndicador.nome}.`;
   const ordemLista = `${textos.listaBairros.ordem} ${String(ano)}.`;
 
-  const botaoIcone =
-    "flex size-11 shrink-0 cursor-pointer items-center justify-center bg-terra-900 text-fundo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque";
-
   return (
     <section id="mapa-dos-dados">
       <Container className="flex flex-col items-start gap-espaco-4 pt-espaco-6 pb-espaco-7 md:pt-espaco-7 md:pb-espaco-8">
@@ -470,40 +444,14 @@ export function MapaDosDados({
               </div>
             </fieldset>
             <div className="mt-espaco-2 flex items-end gap-espaco-3">
-              <button
-                type="button"
-                aria-label={tocando ? textos.pausar : textos.tocar}
-                title={tocando ? textos.pausar : textos.tocar}
-                onClick={alternarReproducao}
-                className={botaoIcone}
-              >
-                {tocando ? (
-                  <PauseIcon aria-hidden size={20} weight="fill" />
-                ) : (
-                  <PlayIcon aria-hidden size={20} weight="fill" />
-                )}
-              </button>
-              <label className="flex grow flex-col font-ibm-plex-mono text-12 leading-apuracao text-texto-suave">
-                <span className="flex items-end justify-between">
-                  {textos.rotuloAno}
-                  <span className="text-16 font-semibold text-texto tabular-nums">
-                    {String(ano)}
-                  </span>
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={anos.length - 1}
-                  step={1}
-                  value={iAno}
-                  aria-valuetext={String(ano)}
-                  onChange={(evento) => {
-                    setTocando(false);
-                    setIAno(Number(evento.target.value));
-                  }}
-                  className="h-11 w-full cursor-pointer accent-terra-900"
-                />
-              </label>
+              <LinhaDoTempo
+                anos={anos}
+                indice={iAno}
+                onMudar={setIAno}
+                rotuloAno={textos.rotuloAno}
+                rotuloTocar={textos.tocar}
+                rotuloPausar={textos.pausar}
+              />
               <Filtro
                 rotulo={textos.mostrarPredios}
                 estado={mostrarPredios ? "ativo" : "inativo"}
