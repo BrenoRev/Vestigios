@@ -12,7 +12,8 @@ interface MarcadorPredioProps {
    * ano do abandono do prédio. Quem chama não incrementa com movimento reduzido.
    */
   pulso?: number;
-  onSelecionar: () => void;
+  /** Recebe se o clique veio do mouse ou do toque; Enter e Espaço chegam como clique com `detail` 0. */
+  onSelecionar: (porPonteiro: boolean) => void;
 }
 
 export const COR_SITUACAO: Record<SituacaoPredio, string> = {
@@ -49,7 +50,9 @@ export function MarcadorPredio({
       type="button"
       aria-label={rotulo}
       aria-pressed={estado === "selecionado"}
-      onClick={onSelecionar}
+      onClick={(evento) => {
+        onSelecionar(evento.detail > 0);
+      }}
       className="relative flex size-11 cursor-pointer items-center justify-center rounded-raio-cheio transition-transform duration-300 ease-out-cubic hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
     >
       {pulso > 0 ? (

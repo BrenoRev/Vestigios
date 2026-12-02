@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { SituacaoPredio } from "../../types/mapa";
 import { Botao } from "./Botao";
 import type { CampoFicha } from "./FichaPredio";
@@ -29,11 +30,16 @@ export function CartaoPredio({
   selecionado,
   onVerNoMapa,
 }: CartaoPredioProps) {
+  const idTitulo = useId();
+
   return (
     <article
       className={`flex h-full flex-col gap-espaco-4 rounded-raio-2 bg-superficie p-5 font-public-sans text-texto shadow-elevado ${selecionado ? "outline-3 outline-laranja-400" : ""}`}
     >
-      <h3 className="font-newsreader text-24 leading-none font-semibold">
+      <h3
+        id={idTitulo}
+        className="font-newsreader text-24 leading-none font-semibold"
+      >
         {nome}
       </h3>
       <dl className="grid grid-cols-2 gap-x-espaco-4 gap-y-espaco-3 text-15 leading-texto">
@@ -61,10 +67,12 @@ export function CartaoPredio({
             {nota}
           </p>
         ))}
+        {/* Todos os cartões repetem o rótulo: o nome do prédio, como descrição, diz qual é qual. */}
         <Botao
           rotulo={rotuloVerNoMapa}
           tema="B"
           tamanho="tablet"
+          idDescricao={idTitulo}
           onClick={onVerNoMapa}
         />
       </div>

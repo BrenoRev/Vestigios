@@ -143,14 +143,20 @@ export interface TextosMapa {
   tocar: string;
   pausar: string;
   zoom: { aproximar: string; afastar: string; inicio: string };
-  dicaRolagem: string;
+  /** Avisos sobre o mapa quando o gesto rola a página em vez de mexer no mapa. */
+  dicas: { rolagem: string; rolagemMac: string; doisDedos: string };
   dicaGestos: string;
+  /** PEUC e IEP por extenso, antes da primeira ficha. */
+  siglas: string;
   mostrarPredios: string;
+  /** Nome do botão para leitores de tela: o visível é curto, e o estado vem do aria-pressed. */
+  rotuloMostrarPredios: string;
   legendaPredios: string;
   legendaClasses: string;
   legendaCirculos: string;
   bairrosNaClasse: string;
-  fechar: string;
+  /** Rótulo do botão que fecha o cartão do prédio ou do bairro. */
+  fechar: (nome: string) => string;
   posicao: string;
   de: string;
   medianaRecife: string;

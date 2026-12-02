@@ -61,8 +61,11 @@ const TITULO_LISTA =
 const K_MAXIMO = 14;
 // Bairros pequenos do Centro encheriam a tela; até 6× ainda mostra os vizinhos.
 const K_ENQUADRAMENTO = 6;
-const PAINEL =
-  "absolute z-10 rounded-raio-2 bg-superficie p-espaco-4 font-public-sans shadow-elevado";
+const CAIXA_PAINEL =
+  "rounded-raio-2 bg-superficie p-espaco-4 font-public-sans shadow-elevado";
+const PAINEL = `absolute z-10 ${CAIXA_PAINEL}`;
+// O Mac aproxima com ⌘ + rolagem (a pinça do trackpad chega assim); o iPad com teclado também.
+const MAC = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
 
 function quantil(ordenados: readonly number[], p: number) {
   if (ordenados.length === 0) return 0;
@@ -142,6 +145,7 @@ export function MapaDosDados({
   const [predioSelecionado, setPredioSelecionado] = useState<string | null>(
     null,
   );
+  const [pedidoFoco, setPedidoFoco] = useState(0);
   const refMapa = useRef<HTMLDivElement>(null);
   const movimentoReduzido = useReducedMotion();
   // Quantas vezes a linha do tempo passou pelo ano do abandono de cada prédio: cada valor novo é um pulso.
@@ -286,9 +290,11 @@ export function MapaDosDados({
     setPredioSelecionado(id === predioSelecionado ? null : id);
   }
 
-  // As listas ficam abaixo do mapa: sem levar o leitor até ele, o cartão abriria fora da tela.
+  // As listas ficam abaixo do mapa: sem levar o leitor até ele, o cartão abriria fora da tela. O foco vai
+  // junto, para o teclado não ficar no botão lá embaixo.
   function mostrarNoMapa(selecionar: () => void) {
     selecionar();
+    setPedidoFoco((n) => n + 1);
     refMapa.current?.scrollIntoView({
       behavior: movimentoReduzido ? "auto" : "smooth",
       block: "start",
@@ -411,6 +417,9 @@ export function MapaDosDados({
         <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
           {textos.regraCodificacao}
         </p>
+        <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
+          {textos.siglas}
+        </p>
       </Container>
       {/* Painéis e mapa ficam claros: a rampa do coroplético foi validada sobre o branco (ADR-021). */}
       <div ref={refMapa} data-tema="c" className="h-dvh w-full text-texto">
@@ -449,10 +458,12 @@ export function MapaDosDados({
           onSelecionarPredio={selecionarPredio}
           cartao={cartao}
           onFecharCartao={fecharCartao}
+          pedidoFoco={pedidoFoco}
           rotulo={textos.rotuloMapa}
           textos={{
             ...textos.zoom,
-            dicaRolagem: textos.dicaRolagem,
+            dicaRolagem: MAC ? textos.dicas.rolagemMac : textos.dicas.rolagem,
+            dicaDoisDedos: textos.dicas.doisDedos,
             fechar: textos.fechar,
           }}
         >
@@ -461,7 +472,8 @@ export function MapaDosDados({
             className={`${PAINEL} top-espaco-3 right-espaco-3 left-espaco-3 md:right-auto md:w-md`}
           >
             <AvisoDadosFicticios texto={textos.aviso} />
-            <fieldset className="mt-espaco-3">
+            {/* Sem min-w-0, o fieldset cresce até caber os três filtros e vaza do painel a 320px. */}
+            <fieldset className="mt-espaco-3 min-w-0">
               <legend className="sr-only">{textos.rotuloIndicadores}</legend>
               <div className="-mx-espaco-1 flex gap-espaco-2 overflow-x-auto px-espaco-1 pb-espaco-1 md:flex-wrap">
                 {indicadores.map((i) => (
@@ -488,6 +500,7 @@ export function MapaDosDados({
               />
               <Filtro
                 rotulo={textos.mostrarPredios}
+                rotuloAcessivel={textos.rotuloMostrarPredios}
                 estado={mostrarPredios ? "ativo" : "inativo"}
                 onAlternar={() => {
                   setMostrarPredios(!mostrarPredios);
@@ -496,36 +509,48 @@ export function MapaDosDados({
             </div>
           </div>
 
+          {/* No Mobile, a moldura termina antes da coluna dos botões de zoom (44px e duas margens de 12px): a 320px a
+              legenda encolhe em vez de passar por baixo deles. Só o painel recebe o ponteiro. */}
           <div
             data-sobreposicao
-            className={`${PAINEL} bottom-espaco-3 left-espaco-3 max-w-xs`}
+            className="pointer-events-none absolute right-17 bottom-espaco-3 left-espaco-3 z-10 max-w-xs md:right-auto"
           >
-            <p className="font-newsreader text-20 leading-none font-semibold">
-              {textoIndicador.nome}
-            </p>
-            <div className="mt-espaco-2">
-              <LegendaIndicador
-                titulo={ehTaxa ? textos.legendaClasses : textos.legendaCirculos}
-                sufixoQuantidade={textos.bairrosNaClasse}
-                total={ordenados.length}
-                classes={classesLegenda}
-                circulos={circulosLegenda}
-                raioMaximoPx={RAIO_MAXIMO_PX}
-              />
-            </div>
-            {mostrarPredios && (
-              <div className="mt-espaco-3 hidden text-14 leading-apuracao md:block">
-                <p className="text-texto-suave">{textos.legendaPredios}</p>
-                <div className="mt-espaco-1">
-                  <LegendaSituacao
-                    itens={SITUACOES.map((situacao) => ({
-                      situacao,
-                      rotulo: textos.situacoes[situacao],
-                    }))}
-                  />
-                </div>
+            <div
+              className={`${CAIXA_PAINEL} pointer-events-auto w-fit max-w-full`}
+            >
+              <p className="font-newsreader text-20 leading-none font-semibold">
+                {textoIndicador.nome}
+              </p>
+              <div className="mt-espaco-2">
+                <LegendaIndicador
+                  titulo={
+                    ehTaxa ? textos.legendaClasses : textos.legendaCirculos
+                  }
+                  sufixoQuantidade={textos.bairrosNaClasse}
+                  total={ordenados.length}
+                  classes={classesLegenda}
+                  circulos={circulosLegenda}
+                  raioMaximoPx={RAIO_MAXIMO_PX}
+                />
               </div>
-            )}
+              {/* A cor é o único sinal da situação no marcador (WCAG 1.4.1): a legenda fica também no Mobile. */}
+              {mostrarPredios && (
+                <div className="mt-espaco-2 text-14 leading-apuracao md:mt-espaco-3">
+                  <p className="sr-only text-texto-suave md:not-sr-only">
+                    {textos.legendaPredios}
+                  </p>
+                  {/* No Mobile a lista quebra na largura que a legenda já tem, em vez de alargar o painel. */}
+                  <div className="contain-inline-size md:mt-espaco-1 md:contain-none">
+                    <LegendaSituacao
+                      itens={SITUACOES.map((situacao) => ({
+                        situacao,
+                        rotulo: textos.situacoes[situacao],
+                      }))}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           <div

@@ -14,6 +14,8 @@ interface GraficoSerieProps {
 const LARGURA = 300;
 const ALTURA = 120;
 const MARGEM = { topo: 12, direita: 12, base: 20, esquerda: 36 };
+// O mesmo tracejado na linha da referência e na amostra da legenda.
+const TRACEJADO = "4 4";
 
 /**
  * O eixo começa em zero e vai até o máximo do indicador em toda a cidade,
@@ -84,7 +86,7 @@ export function GraficoSerie({
         />
         <path
           d={linha(referencia)}
-          strokeDasharray="4 4"
+          strokeDasharray={TRACEJADO}
           className="fill-none stroke-tinta-600 stroke-2"
         />
         <path
@@ -122,11 +124,28 @@ export function GraficoSerie({
       </svg>
       <ul className="mt-espaco-1 flex flex-wrap gap-x-espaco-4 text-12 leading-apuracao text-texto-suave">
         <li className="flex items-center gap-espaco-2">
-          <span aria-hidden className="h-0.5 w-4 bg-ferrugem-700" />
+          <svg aria-hidden width={16} height={2} className="shrink-0">
+            <line
+              x1={0}
+              x2={16}
+              y1={1}
+              y2={1}
+              className="stroke-ferrugem-700 stroke-2"
+            />
+          </svg>
           {rotuloSerie}
         </li>
         <li className="flex items-center gap-espaco-2">
-          <span aria-hidden className="h-0.5 w-4 bg-tinta-600" />
+          <svg aria-hidden width={16} height={2} className="shrink-0">
+            <line
+              x1={0}
+              x2={16}
+              y1={1}
+              y2={1}
+              strokeDasharray={TRACEJADO}
+              className="stroke-tinta-600 stroke-2"
+            />
+          </svg>
           {rotuloReferencia}
         </li>
       </ul>
