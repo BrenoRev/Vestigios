@@ -1,6 +1,7 @@
 import type { ConteudoFuturo } from "../../types/pagina-inicial";
 import { EspacoReservado } from "../ui/EspacoReservado";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
+import { Paralaxe } from "../ui/Paralaxe";
 import { Revelar } from "../ui/Revelar";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
 import { Texto } from "../ui/Texto";
@@ -55,13 +56,15 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
               <Texto valor={preservar.texto} />
             </p>
             <div className="relative h-71.5 w-18.75 shrink-0 md:w-27.25">
-              <Revelar className="pointer-events-none absolute inset-0">
-                <ImagemResponsiva
-                  imagem={preservar.vaso}
-                  sizes="(min-width: 64rem) 228px, (min-width: 48rem) 141px, 179px"
-                  className="pointer-events-none absolute -top-18.5 -left-px h-110 w-44.75 max-w-none md:-top-7.5 md:h-86.5 md:w-35.25 lg:-top-80 lg:-left-13 lg:h-149 lg:w-57"
-                />
-              </Revelar>
+              <Paralaxe className="pointer-events-none absolute inset-0">
+                <Revelar className="absolute inset-0">
+                  <ImagemResponsiva
+                    imagem={preservar.vaso}
+                    sizes="(min-width: 64rem) 228px, (min-width: 48rem) 141px, 179px"
+                    className="pointer-events-none absolute -top-18.5 -left-px h-110 w-44.75 max-w-none md:-top-7.5 md:h-86.5 md:w-35.25 lg:-top-80 lg:-left-13 lg:h-149 lg:w-57"
+                  />
+                </Revelar>
+              </Paralaxe>
             </div>
           </div>
         </div>
@@ -121,22 +124,30 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
         </h3>
         <div className="flex flex-col gap-4.5 md:flex-row">
           <div className="relative hidden h-102.5 shrink-0 md:block md:w-18.5 lg:w-28.75">
-            <ImagemResponsiva
-              imagem={recife.poste}
-              sizes="141px"
-              className="pointer-events-none absolute -top-4.25 h-115.25 w-35.25 max-w-none md:-left-14.25 lg:-left-6.5"
-            />
+            {/* O poste termina a 20px da base da seção, que o recorta. */}
+            <Paralaxe
+              faixa={[-40, 16]}
+              className="pointer-events-none absolute inset-0"
+            >
+              <ImagemResponsiva
+                imagem={recife.poste}
+                sizes="141px"
+                className="pointer-events-none absolute -top-4.25 h-115.25 w-35.25 max-w-none md:-left-14.25 lg:-left-6.5"
+              />
+            </Paralaxe>
           </div>
           <div className="flex flex-col gap-4.5 md:flex-row md:gap-5.5">
             <div className="relative w-51 md:w-auto">
               <p className={`w-50.25 md:w-72.75 ${TEXTO}`}>
                 <Texto valor={recife.texto} />
               </p>
-              <ImagemResponsiva
-                imagem={recife.poste}
-                sizes="136px"
-                className="pointer-events-none absolute -top-8 left-57.5 h-110 w-34 max-w-none md:hidden"
-              />
+              <Paralaxe className="pointer-events-none absolute inset-0 md:hidden">
+                <ImagemResponsiva
+                  imagem={recife.poste}
+                  sizes="136px"
+                  className="pointer-events-none absolute -top-8 left-57.5 h-110 w-34 max-w-none"
+                />
+              </Paralaxe>
             </div>
             <EspacoReservado
               pendencia={recife.imagem}
