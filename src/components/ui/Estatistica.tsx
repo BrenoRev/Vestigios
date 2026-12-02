@@ -1,4 +1,5 @@
 import type { Estatistica as EstatisticaConteudo } from "../../types/pagina-inicial";
+import { NumeroContado } from "./NumeroContado";
 import { Texto } from "./Texto";
 
 interface EstatisticaProps {
@@ -21,7 +22,7 @@ export function Estatistica({
     <div className={`flex flex-col ${className}`}>
       <p className="flex items-end gap-1.5 font-ibm-plex-mono leading-none font-semibold tracking-texto text-ferrugem-600">
         <span className={`underline decoration-from-font ${classeNumero}`}>
-          {dado.numero}
+          <NumeroContado texto={dado.numero} />
         </span>
         {dado.unidade ? (
           <span className={classeUnidade}>{dado.unidade}</span>

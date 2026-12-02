@@ -1,6 +1,7 @@
 import type { ConteudoQuemPodeMudar } from "../../types/pagina-inicial";
 import { EspacoReservado } from "../ui/EspacoReservado";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
+import { NumeroContado } from "../ui/NumeroContado";
 import { Revelar } from "../ui/Revelar";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
 import { Texto } from "../ui/Texto";
@@ -144,7 +145,7 @@ export function QuemPodeMudarEsseCenario({
           <p className="flex h-11 items-center gap-1.25 font-ibm-plex-mono leading-none font-semibold tracking-texto text-ferrugem-600">
             <span className="text-26">{numeros.moeda}</span>
             <span className="text-28 underline decoration-from-font md:text-32">
-              {numeros.valor}
+              <NumeroContado texto={numeros.valor} />
             </span>
           </p>
         </div>
