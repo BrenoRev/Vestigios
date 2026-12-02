@@ -2,6 +2,7 @@ import { useTransicaoDaRota } from "../../hooks/useTransicaoDaRota";
 import type { ConteudoPorTrasDasRuinas } from "../../types/pagina-inicial";
 import { Botao } from "../ui/Botao";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
+import { Revelar } from "../ui/Revelar";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
 
 interface OQueEstaPorTrasDasRuinasProps {
@@ -30,14 +31,18 @@ export function OQueEstaPorTrasDasRuinas({
       </div>
       <header className="relative flex flex-col gap-4 md:gap-6.5 lg:gap-12.5">
         <div className="flex flex-col gap-4">
-          <RotuloCapitulo
-            texto={conteudo.rotulo}
-            classeTravessao=""
-            className="text-20 md:text-24 lg:text-28"
-          />
-          <h2 className="font-newsreader text-36 leading-none font-semibold md:text-48 lg:text-56">
-            {conteudo.titulo}
-          </h2>
+          <Revelar>
+            <RotuloCapitulo
+              texto={conteudo.rotulo}
+              classeTravessao=""
+              className="text-20 md:text-24 lg:text-28"
+            />
+          </Revelar>
+          <Revelar ordem={1}>
+            <h2 className="font-newsreader text-36 leading-none font-semibold md:text-48 lg:text-56">
+              {conteudo.titulo}
+            </h2>
+          </Revelar>
         </div>
         <p className="font-public-sans text-20 leading-texto font-normal tracking-texto md:text-22 lg:text-24">
           {conteudo.texto}

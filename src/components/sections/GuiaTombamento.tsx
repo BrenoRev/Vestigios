@@ -1,22 +1,13 @@
 import type { ConteudoGuia } from "../../types/pagina-inicial";
+import { CaminhoTombamento } from "../ui/CaminhoTombamento";
 import { CapituloGuia, type IdentificacaoCapitulo } from "../ui/CapituloGuia";
-import { EtapaTombamento } from "../ui/EtapaTombamento";
 import { Icone } from "../ui/Icone";
-import { ImagemResponsiva } from "../ui/ImagemResponsiva";
 import { Texto } from "../ui/Texto";
 
 interface GuiaTombamentoProps {
   conteudo: ConteudoGuia["tombamento"];
   capitulo: IdentificacaoCapitulo;
 }
-
-// No Desktop as etapas alternam de coluna, e as células vazias do frame têm 158px de altura.
-const POSICAO_DAS_ETAPAS = [
-  "lg:col-start-1 lg:row-start-1",
-  "lg:col-start-2 lg:row-start-2",
-  "lg:col-start-1 lg:row-start-3",
-  "lg:col-start-2 lg:row-start-4",
-];
 
 // Peso, recuo e largura do texto de cada mudança no frame (no Desktop o texto passa da coluna de 380px).
 // As três últimas têm a linha do título com 44px mesmo quando ele cabe numa linha; na quinta, o texto encosta nela.
@@ -47,7 +38,7 @@ export function GuiaTombamento({ conteudo, capitulo }: GuiaTombamentoProps) {
       classeCorpo="gap-6 md:gap-10"
       botaoNoMobile
     >
-      {(botao) => (
+      {(botao, aberto) => (
         <>
           <h4 className={SUBTITULO}>
             <Texto valor={mudancas.titulo} />
@@ -88,26 +79,13 @@ export function GuiaTombamento({ conteudo, capitulo }: GuiaTombamentoProps) {
               </p>
             </div>
             <div aria-hidden className="hidden h-3.25 lg:block" />
-            <div className="relative">
-              <ImagemResponsiva
-                imagem={funcionamento.ilustracao}
-                sizes="503px"
-                className="pointer-events-none absolute -top-16.25 left-33 hidden w-125.75 max-w-none lg:block"
-              />
-              <ol className="relative flex flex-col gap-5 md:gap-2.5 md:p-2.5 lg:grid lg:grid-cols-2">
-                {funcionamento.etapas.map((etapa, indice) => (
-                  <EtapaTombamento
-                    key={indice}
-                    numero={indice + 1}
-                    etapa={etapa}
-                    classeEntrelinha={
-                      indice === 0 ? "leading-none" : "leading-normal"
-                    }
-                    className={`lg:min-h-39.5 ${POSICAO_DAS_ETAPAS[indice] ?? ""}`}
-                  />
-                ))}
-              </ol>
-            </div>
+            {/* O useScroll mede a posição do caminho ao montar e, com o capítulo fechado, o caminho
+                não tem layout: remontar ao abrir evita medir a página a cada quadro. */}
+            <CaminhoTombamento
+              key={aberto ? "aberto" : "fechado"}
+              etapas={funcionamento.etapas}
+              ilustracao={funcionamento.ilustracao}
+            />
           </div>
 
           {botao}
