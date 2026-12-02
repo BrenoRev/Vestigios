@@ -14,7 +14,7 @@ export const OPACIDADE_APAGADA = 0.3;
 interface EtapaTombamentoProps {
   numero: number;
   etapa: Etapa;
-  /** Entrelinha do texto no Mobile: o frame usa 100% na primeira etapa e 150% nas demais. */
+  /** Entrelinha do texto no Mobile: 100% na primeira etapa e 150% nas demais. */
   classeEntrelinha: string;
   className?: string;
 }

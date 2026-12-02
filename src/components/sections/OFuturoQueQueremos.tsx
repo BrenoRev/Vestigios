@@ -86,7 +86,7 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
       </div>
 
       <div className="flex flex-col gap-3.25">
-        {/* No Tablet o frame quebra o título antes de "exemplos possíveis", que no navegador caberia na mesma linha. */}
+        {/* No Tablet o título quebra antes de "exemplos possíveis" de propósito; sem o max-w, caberia na mesma linha. */}
         <h3 className={`md:max-w-160 lg:max-w-none ${SUBTITULO}`}>
           <Texto valor={moradia.titulo} />
         </h3>

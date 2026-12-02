@@ -3,7 +3,7 @@ import { ImagemResponsiva } from "./ImagemResponsiva";
 
 interface FaixaCabecalhoTeatroProps {
   fundo: CabecalhoSubpaginaTeatro["fundo"];
-  /** Posição e altura da faixa em cada breakpoint, lidas do frame. */
+  /** Posição e altura da faixa em cada breakpoint. */
   className: string;
 }
 

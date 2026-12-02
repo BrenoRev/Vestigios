@@ -1,7 +1,7 @@
 // Captura o site no Chrome headless numa largura exata e monta, ao lado da
-// exportação do Figma, um painel Figma | site | diferença (ADR-023).
+// exportação do Figma, um painel Figma | site | diferença.
 // node scripts/comparar-tela.mjs --url http://localhost:5173/ --largura 360 \
-//   [--seletor "#hero"] [--ref "figma/prototipo/Hero Section.png"] \
+//   [--seletor "#hero"] [--ref figma/prototipo/<exportação>.png] \
 //   [--saida figma/comparacoes/hero-360] [--reduzido]
 // Sem --ref, só salva a captura. Saída fatiada em blocos de 1400 px de altura.
 import { Buffer } from "node:buffer";

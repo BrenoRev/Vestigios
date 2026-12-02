@@ -137,7 +137,7 @@ const CamadaAgua = memo(function CamadaAgua({
 /**
  * Mapa de tela cheia. Bairros, água e círculos ficam num grupo SVG que
  * escala com a vista; marcadores e o cartão ficam numa camada HTML que só se
- * desloca, para não crescerem com o zoom. Tudo muda por transform (ADR-012).
+ * desloca, para não crescerem com o zoom. Tudo muda por transform.
  *
  * Gesto cooperativo no toque: um dedo sempre rola a página (o mapa ocupa a
  * tela inteira e não pode prender a leitura); dois dedos são do mapa.

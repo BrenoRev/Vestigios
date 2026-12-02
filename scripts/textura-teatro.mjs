@@ -1,9 +1,9 @@
 // Texturas compostas do Teatro Valdemar de Oliveira: fundos dos cartões
 // "Conheça sua história" e papel rasgado de "Vozes que guardam a memória" na
-// abertura (187:73, 247:12531, 247:14364); faixas do cabeçalho, cartões finais
-// e papel de "Conheça outras histórias" nas subpáginas. Cada imagem é a foto do
-// .fig recortada pelo transform da pintura (modo STRETCH), esticada ao tamanho
-// do nó e pintada com a opacidade do frame sobre a cor de fundo.
+// abertura; faixas do cabeçalho, cartões finais e papel de "Conheça outras
+// histórias" nas subpáginas. Cada imagem é a foto do .fig recortada pelo
+// transform da pintura (modo STRETCH), esticada ao tamanho do nó e pintada com
+// a opacidade do frame sobre a cor de fundo.
 // node scripts/textura-teatro.mjs <no> <saida.webp>
 import fs from "node:fs";
 import sharp from "sharp";

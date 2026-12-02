@@ -3,10 +3,10 @@ import type { Pendente } from "../../types/content";
 import { EspacoReservado } from "./EspacoReservado";
 
 /**
- * "B-claro": instância Tema=B do rodapé com as cores trocadas para areia/100 e terra/900.
- * "A-icone": variante "Tema=A + icon".
- * Hover do Figma (Estado=Hover), igual em todos os temas: rótulo em SemiBold e sublinhado; nos temas
- * com contorno (A, F) a borda engrossa para 2px (sombra interna, ver `borda-hover-2`); nos cheios (B a E) o fundo escurece. Sem ação, não há hover.
+ * "B-claro": o tema B do rodapé, com as cores trocadas para areia/100 e terra/900.
+ * Hover igual em todos os temas: rótulo em SemiBold e sublinhado; nos temas com contorno (A, F) a borda
+ * engrossa para 2px (sombra interna, ver `borda-hover-2`); nos cheios (B a E) o fundo escurece.
+ * Sem ação, não há hover, para o botão não parecer clicável.
  */
 type Tema = "A" | "A-icone" | "B" | "B-claro" | "C" | "D" | "E" | "F";
 
@@ -14,15 +14,14 @@ type BotaoProps = {
   rotulo: string;
   tema?: Tema;
   /**
-   * "tablet" fixa a variante Tamanho=Tablet em todos os breakpoints; "tablet-desktop" usa a
-   * Tablet no Mobile e a Desktop a partir do Tablet, como o Figma faz em alguns usos.
+   * "tablet" fixa o tamanho de Tablet em todos os breakpoints; "tablet-desktop" usa o de
+   * Tablet no Mobile e o de Desktop a partir do Tablet.
    */
   tamanho?: "responsivo" | "tablet" | "tablet-desktop";
-  /** Combinação de variantes por breakpoint que foge das três acima, lida do frame. */
+  /** Combinação de tamanhos por breakpoint que foge das três acima. */
   classeTamanho?: string;
-  /** Quadrado de 30px das variantes "+ icon", quadriculado no Figma. */
   icone?: Pendente;
-  /** Com `rota`: troca de página pela View Transitions API (ADR-023, adendo das transições de página). */
+  /** Com `rota`: troca de página pela View Transitions API. */
   transicaoDePagina?: boolean;
   /** Id do texto que diferencia botões de mesmo rótulo na página (o título do cartão, por exemplo), lido como descrição. */
   idDescricao?: string;
@@ -30,7 +29,7 @@ type BotaoProps = {
   | { alvo: string; rota?: never; onClick?: never; expandido?: never }
   | { rota: string; alvo?: never; onClick?: never; expandido?: never }
   | { onClick: () => void; expandido?: boolean; alvo?: never; rota?: never }
-  /** Sem destino no Figma: só a aparência do botão, sem ação. */
+  /** Sem destino: só a aparência do botão, sem ação. */
   | { alvo?: never; rota?: never; onClick?: never; expandido?: never }
 );
 

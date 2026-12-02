@@ -2,11 +2,7 @@ import type { ConteudoRibamar } from "../types/historias";
 import { pendente } from "./pendente";
 import { negrito } from "./texto";
 
-/**
- * Texto do Figma de 2026-12-01 (frames `275:3183`, `275:3285` e `275:3371`), transcrito literalmente (ADR-023).
- * Os frames trazem restos da página do Casarão e textos trocados de lugar; cada bloco usa o texto que o Tablet e o
- * Desktop põem sob o título (notas em `.memory/fila-redesenho.md`).
- */
+/** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
   cabecalho: {
     rotuloRetornar: "Voltar para a página principal",

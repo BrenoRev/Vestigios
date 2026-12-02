@@ -4,9 +4,9 @@ interface AvisoDadosFicticiosProps {
 }
 
 /**
- * Sem frame no Figma. Laranja e tinta do botão "Destroço em Dados" (tema E),
- * que passam em contraste tanto sobre o azul da página quanto sobre os painéis
- * claros do mapa: o aviso precisa ser lido sem interação onde houver dado.
+ * Laranja e `noite/900` do tema E do `Botao`, que passam em contraste tanto
+ * sobre o azul da página quanto sobre os painéis claros do mapa: o aviso
+ * precisa ser lido sem interação onde houver dado.
  */
 export function AvisoDadosFicticios({
   texto,

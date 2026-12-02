@@ -8,7 +8,7 @@ interface CartaoDepoimentoProps {
   depoimento: DepoimentoTeatro;
   rotuloBotao: string;
   rotuloFechar: string;
-  /** No Mobile o frame muda fundo, corpo do nome e variante do botão de um cartão para outro. */
+  /** No Mobile, fundo, corpo do nome e tamanho do botão mudam de um cartão para outro. */
   classeCartao?: string;
   classeNome?: string;
   classePapel?: string;

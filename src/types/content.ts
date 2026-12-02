@@ -9,7 +9,7 @@ import type { Picture } from "vite-imagetools";
 export type DataISO =
   `${number}-${number}-${number}` | `${number}-${number}` | `${number}`;
 
-/** Estatuto da fonte. União fechada: não adicione valores sem ADR. */
+/** União fechada, a mesma lista de docs/fontes.md. */
 export type EstatutoFonte =
   | "tecnica-academica"
   | "institucional"
@@ -51,7 +51,7 @@ export interface Dado {
 }
 
 export interface Imagem {
-  /** Import com `?responsiva`: variantes, largura e altura reais saem da build (ADR-016). */
+  /** Import com `?responsiva`: variantes, largura e altura reais saem da build. */
   arquivo: Picture;
   alt: string;
   credito: string;
@@ -59,7 +59,7 @@ export interface Imagem {
   acervo: string;
 }
 
-/** Marcador de conteúdo que ainda não chegou. Entra no aviso do check-conteudo. */
+/** Marcador de conteúdo que falta. Entra no aviso do check-conteudo. */
 export interface Pendente {
   readonly tipo: "pendente";
   /** O que falta e quem deve fornecer. */
@@ -69,9 +69,8 @@ export interface Pendente {
 export type OuPendente<T> = T | Pendente;
 
 /**
- * Conteúdo copiado do protótipo do Figma que ainda não foi confirmado pelo
- * Jornalismo. Aparece marcado na tela e, como `Pendente`, entra no aviso do
- * check-conteudo (ADR-019).
+ * Texto sem confirmação do Jornalismo. Na tela é texto comum; como `Pendente`,
+ * entra no aviso do check-conteudo.
  */
 export interface Provisorio<T = TextoRico> {
   readonly tipo: "provisorio";
@@ -89,7 +88,7 @@ export interface TrechoFormatado {
 
 export type Trecho = string | TrechoFormatado;
 
-/** Texto corrido com trechos em negrito, itálico ou sublinhados, como no protótipo. */
+/** Texto corrido com trechos em negrito, itálico ou sublinhados. */
 export type TextoRico = string | readonly Trecho[];
 
 export type Texto = TextoRico | Provisorio;

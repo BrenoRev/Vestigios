@@ -28,13 +28,12 @@ const ANEL_SITUACAO: Record<SituacaoPredio, string> = {
   a_confirmar: "border-dado-a-confirmar",
 };
 
-// Sem Figma (ADR-023, adendo das transições): anel que cresce e some, só scale e opacity.
+// Anel que cresce e some, animando só scale e opacity.
 const PULSO = { duration: 0.8, ease: [0.215, 0.61, 0.355, 1] } as const;
 
 /**
- * Variantes Padrão e Selecionado do Figma (`2:1084`). A troca é instantânea,
- * como a do Menu: o Figma não anima o marcador. A área de toque tem os 44 px
- * do Fundamentos.
+ * A troca entre padrão e selecionado é instantânea de propósito. A área de
+ * toque tem 44 px, maior que o ponto desenhado.
  */
 export function MarcadorPredio({
   situacao,

@@ -1,7 +1,7 @@
 /*
  * Gera src/prototipo/mapa-base.json: os bairros e a água do Recife como
  * `path` SVG já projetados, com centro e caixa de cada bairro, a posição de cada prédio do mock e os
- * enquadramentos (ADR-021).
+ * enquadramentos.
  *
  * Bases da Prefeitura do Recife (dados.recife.pe.gov.br, ODbL), fora do Git:
  * - "Limites dos Bairros 2023" (2 MB)

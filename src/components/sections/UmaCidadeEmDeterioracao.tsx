@@ -37,7 +37,7 @@ export function UmaCidadeEmDeterioracao({
         className="hidden shrink-0 md:flex md:w-40 lg:h-177 lg:w-43.75"
       />
       <div className="relative min-w-0 grow p-5.5 md:pt-12 md:pr-12 md:pb-24 md:pl-7.5 lg:pb-12 lg:pl-4.5">
-        {/* No Figma a ilustração é espelhada e transborda a coluna, sem máscara. */}
+        {/* Espelhada e transbordando a coluna de propósito, sem máscara. */}
         {/* A seção recorta a ilustração: sobram 32px acima dela e 17px abaixo no menor caso. */}
         <Paralaxe
           faixa={[-32, 16]}

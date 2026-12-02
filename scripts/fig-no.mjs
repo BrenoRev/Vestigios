@@ -1,4 +1,4 @@
-// Consulta o canvas extraído por fig-extrair.mjs (ADR-023).
+// Consulta o canvas extraído por fig-extrair.mjs.
 // node scripts/fig-no.mjs --paginas                lista páginas e frames de topo
 // node scripts/fig-no.mjs <id> [profundidade]      árvore do nó com medidas
 // node scripts/fig-no.mjs <id> --texto             só os textos completos do nó

@@ -1,6 +1,6 @@
 import type { ConteudoIndice } from "../../types/pagina-inicial";
 
-/** Id do índice lateral, observado pelo "Menu Guia" para aparecer quando ele sai da tela. */
+/** Id do índice lateral, observado pelo menu flutuante do `MenuMobile`, que aparece quando o índice sai da tela. */
 export const ID_INDICE_LATERAL = "indice-lateral";
 
 interface IndiceMateriaProps {
@@ -8,12 +8,11 @@ interface IndiceMateriaProps {
   /** Capítulo atual da leitura (posição em `conteudo.itens`); -1 antes do primeiro. */
   atual: number;
   onEscolher?: (alvo: string) => void;
-  /** "lateral" é a variante Desktop do componente (degradê); "gaveta", a do menu (fundo liso). */
+  /** "lateral" é o índice do Desktop (degradê); "gaveta", o do menu (fundo liso). */
   variante: "lateral" | "gaveta";
   className?: string;
 }
 
-// Estados do componente "Sess" do Figma: seções passadas, atual e futuras.
 const PONTO = {
   passada: "size-1 bg-laranja-400",
   atual: "size-2.5 bg-laranja-400",
@@ -38,7 +37,7 @@ export function IndiceMateria({
   className = "",
 }: IndiceMateriaProps) {
   const idRotulo = `indice-${variante}-rotulo`;
-  // Antes do primeiro capítulo o Figma já destaca o 01, mas o aria-current só marca o capítulo que está sendo lido.
+  // Antes do primeiro capítulo o 01 já aparece destacado, mas o aria-current só marca o capítulo que está sendo lido.
   const destacado = Math.max(atual, 0);
   const fundo =
     variante === "lateral"

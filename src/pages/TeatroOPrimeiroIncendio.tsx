@@ -73,7 +73,7 @@ export function TeatroOPrimeiroIncendio() {
             <p className={`md:w-93.75 ${TEXTO}`}>
               <Texto valor={noite.nota} />
             </p>
-            {/* No Mobile o frame passa a foto 3px da coluna; a margem negativa faz isso sem a largura fixa, que vazaria da tela abaixo de 360px. */}
+            {/* No Mobile a foto passa 3px da coluna de propósito; a margem negativa evita a largura fixa, que vazaria da tela abaixo de 360px. */}
             <EspacoReservado
               pendencia={noite.imagem}
               className="-mr-0.75 h-32.25 md:absolute md:top-0 md:left-93.75 md:mr-0 md:h-26 md:w-80.25"

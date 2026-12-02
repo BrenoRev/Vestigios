@@ -5,7 +5,7 @@ import type { ConteudoRodape } from "../types/pagina-inicial";
 import { creditoEquipe } from "./creditos";
 import { pendente } from "./pendente";
 
-/** Nomes da equipe: créditos do README (fonte confirmada); o Figma traz "Nome nome" como modelo. */
+/** Os nomes vêm dos créditos do README: o protótipo só traz nomes de modelo. */
 export const rodape: ConteudoRodape = {
   alvo: "rodape",
   logoUfpe: {

@@ -12,14 +12,14 @@ export function Quebra({ conteudo }: QuebraProps) {
   const { estrofes, papel, papelVertical, poste } = conteudo;
 
   return (
-    // No Desktop o frame não recorta: o papel sobe 20px sobre o capítulo anterior.
+    // No Desktop a seção não recorta, de propósito: o papel sobe 20px sobre o capítulo anterior.
     <section
       id="quebra-poetica"
       className="overflow-hidden bg-pagina lg:overflow-visible"
     >
       <div className="relative mx-auto max-w-5xl pt-12.5 pb-12.5 md:pt-25.5 md:pb-12 lg:pt-13.5 lg:pb-7.5">
         {/* Faixas da paralaxe medidas contra o recorte da seção: no Tablet o papel fica a 6px
-            da base e o poste encosta no topo, então os dois não sobem além de onde o Figma os põe. */}
+            da base e o poste encosta no topo, então o papel desce no máximo 6px e o poste não sobe. */}
         <Paralaxe faixa={[-24, 24]} className="absolute inset-0 md:hidden">
           <ImagemResponsiva
             imagem={papelVertical}
@@ -44,7 +44,7 @@ export function Quebra({ conteudo }: QuebraProps) {
             />
           </Revelar>
         </Paralaxe>
-        {/* No Mobile o recuo é padding e entra na largura do frame (71 + 226px): com max-w-full, a fonte do
+        {/* No Mobile o recuo é padding e entra na largura da caixa (71 + 226px): com max-w-full, a fonte do
             navegador maior estreita o poema até a borda da tela, em vez de a tela cortar o fim dos versos. */}
         <div className="relative flex h-141.75 w-74.25 max-w-full items-center pl-17.75 md:ml-48.75 md:h-123.25 md:w-auto md:items-start md:pl-0 lg:ml-48">
           <p className="text-center font-newsreader text-16 leading-citacao font-medium tracking-titulo whitespace-pre-line text-tinta-600 md:text-left md:text-20">

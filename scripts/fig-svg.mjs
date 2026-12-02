@@ -1,5 +1,4 @@
-// Converte um nó vetorial do canvas extraído (ícone, ilustração em traço) em
-// SVG, sem gastar chamadas do MCP do Figma (ADR-023).
+// Converte um nó vetorial do canvas extraído (ícone, ilustração em traço) em SVG.
 // node scripts/fig-svg.mjs <id> <saida.svg> [--cor-atual]
 // --cor-atual troca cores sólidas por currentColor (ícone que herda a cor do texto).
 import { Buffer } from "node:buffer";

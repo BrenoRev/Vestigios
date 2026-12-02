@@ -87,7 +87,7 @@ export function TeatroPorTrasDasCortinas() {
         </p>
 
         <div className="flex flex-col gap-5.5 md:flex-row lg:gap-13.75">
-          {/* No Mobile o frame passa a foto 12px da coluna; a margem negativa faz isso sem a largura fixa, que vazaria da tela abaixo de 360px. */}
+          {/* No Mobile a foto passa 12px da coluna de propósito; a margem negativa evita a largura fixa, que vazaria da tela abaixo de 360px. */}
           <FotoComLegenda
             foto={tradicao.foto}
             className="-mr-3 gap-3.5 md:mr-0 md:w-82"
@@ -119,7 +119,7 @@ export function TeatroPorTrasDasCortinas() {
           />
         </section>
 
-        {/* Quadro vazio de 14px que o Tablet e o Mobile põem antes da citação. */}
+        {/* Respiro extra de propósito antes da citação, no Mobile e no Tablet. */}
         <div aria-hidden className="h-3.5 lg:hidden" />
 
         <figure className={CARTAO_CITACAO}>
@@ -175,7 +175,7 @@ export function TeatroPorTrasDasCortinas() {
           </div>
         </section>
 
-        {/* Quadro vazio de 15px do frame antes do bloco seguinte. */}
+        {/* Respiro extra de propósito antes do bloco seguinte. */}
         <div aria-hidden className="h-3.75" />
 
         <section

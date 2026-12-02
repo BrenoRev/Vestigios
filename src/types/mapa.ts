@@ -1,9 +1,8 @@
 import type { DataISO } from "./content";
 
 /**
- * Contrato do "Mapa dos Dados". Os mesmos nomes do componente Marcador de
- * prédio no Figma (`2:1084`), para a troca do mock pelos dados reais não
- * mexer na interface.
+ * Contrato dos dados do mapa, o mesmo para o mock e para os dados reais: a
+ * troca não mexe na interface.
  */
 export type SituacaoPredio = "abandonado" | "reversao" | "a_confirmar";
 
@@ -25,7 +24,7 @@ export type OrgaoPreservacao = "IPHAN" | "Fundarpe" | "Prefeitura (IEP)";
 export type Tombamento =
   { tombado: false } | { tombado: true; orgao: OrgaoPreservacao };
 
-/** Nunca o nome do proprietário: regra editorial 3. */
+/** Nunca o nome do proprietário: nomeá-lo exige fonte do vínculo, data e tentativa de direito de resposta registradas. */
 export type TipoProprietario = "publico" | "privado";
 
 /** Planilha de notificações do PEUC (ICPS, Prefeitura do Recife). */
@@ -51,7 +50,7 @@ export interface Predio {
   notificacaoPeuc: NotificacaoPeuc | null;
   /** O que o prédio era: parágrafo curto. */
   memoria: string;
-  /** Ano a que os atributos se referem (regra editorial 5). */
+  /** Ano a que os atributos se referem, para dado antigo não passar por atual. */
   anoReferencia: number;
   /** Ids registrados em docs/fontes.md que sustentam os atributos. */
   fonteIds: readonly string[];

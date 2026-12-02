@@ -4,7 +4,7 @@ import type { CapituloTeatro } from "../../types/historias";
 import { Botao } from "./Botao";
 import { ImagemResponsiva } from "./ImagemResponsiva";
 
-/** Medidas de cada uso do cartão, lidas do frame (variam por cartão e por página). */
+/** Medidas de cada uso do cartão, que variam por cartão e por página. */
 export interface MedidasCartaoCapitulo {
   cartao: string;
   blocoTitulo?: string;
@@ -21,7 +21,7 @@ interface CartaoCapituloTeatroProps {
   como?: "li" | "div";
 }
 
-// Os fundos são a foto do .fig esticada ao tamanho de cada frame (modo STRETCH), por isso object-fill.
+// As fotos de fundo são esticadas ao tamanho do cartão de propósito, por isso object-fill.
 export function CartaoCapituloTeatro({
   capitulo,
   iconeBotao,
@@ -50,7 +50,7 @@ export function CartaoCapituloTeatro({
           sizes="920px"
           className="absolute inset-0 hidden size-full object-fill lg:block"
         />
-        {/* O protótipo não tem este degradê; sem ele, o texto branco fica abaixo do contraste mínimo nas partes claras
+        {/* Sem este degradê, o texto branco fica abaixo do contraste mínimo nas partes claras
             das fotos (WCAG 1.4.3). Escurece onde fica o texto: o centro no Mobile e no Tablet, a faixa de baixo no Desktop. */}
         <span
           aria-hidden

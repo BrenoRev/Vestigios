@@ -1,7 +1,7 @@
 interface IconeProps {
   /** URL do SVG exportado do Figma (`scripts/fig-svg.mjs`). */
   src: string;
-  /** Tamanho e cor (`text-*`) de cada uso, lidos do frame. */
+  /** Tamanho e cor (`text-*`) de cada uso. */
   className?: string;
 }
 

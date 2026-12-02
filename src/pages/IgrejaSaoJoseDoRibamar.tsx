@@ -16,7 +16,7 @@ const TEXTO_BASE =
 const TEXTO = `${TEXTO_BASE} text-pagina`;
 const TAMANHO_TEXTO = "text-16 leading-5.75 md:text-18 md:leading-6.5";
 
-// Ordem e textos dos blocos seguem o Tablet e o Desktop; a seção "Do movimento ao sumiço", repetida no Desktop e no Tablet, entra uma vez (ver .memory/fila-redesenho.md).
+// Ordem e textos dos blocos seguem o Tablet e o Desktop em todos os tamanhos; a seção `movimento`, que o desenho repete nesses tamanhos, entra uma vez.
 export function IgrejaSaoJoseDoRibamar() {
   const {
     cabecalho,
@@ -76,7 +76,7 @@ export function IgrejaSaoJoseDoRibamar() {
         </section>
 
         <section className="flex flex-col gap-10 md:flex-row lg:items-start lg:justify-between lg:gap-0">
-          {/* O frame passa a foto 2px da coluna no Mobile; a margem negativa faz isso sem a largura fixa, que vazaria da tela abaixo de 360px. */}
+          {/* No Mobile a foto passa 2px da coluna de propósito; a margem negativa evita a largura fixa, que vazaria da tela abaixo de 360px. */}
           <EspacoReservado
             pendencia={irmandade.imagem}
             className="order-2 -mr-0.5 h-50 md:order-none md:mr-0 md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-155.75 lg:w-86.5 lg:self-auto"

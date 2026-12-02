@@ -59,7 +59,7 @@ export function CasaraoDaVarzea() {
           <p className={`font-normal md:flex-1 ${TEXTO} ${TAMANHO_TEXTO}`}>
             <Texto valor={magitot.texto} />
           </p>
-          {/* No Mobile o frame passa as fotos 5px da coluna; a margem negativa faz isso sem a largura fixa, que vazaria da tela abaixo de 360px. */}
+          {/* No Mobile as fotos passam 5px da coluna de propósito; a margem negativa evita a largura fixa, que vazaria da tela abaixo de 360px. */}
           <div className="-mr-1.25 flex shrink-0 flex-col gap-4 md:mr-0 md:w-80.25 lg:w-86.5 lg:gap-4.25">
             {magitot.imagens.map((imagem) => (
               <EspacoReservado
@@ -85,7 +85,7 @@ export function CasaraoDaVarzea() {
         </section>
 
         <section className="flex flex-col gap-10 md:flex-row lg:items-start lg:justify-between lg:gap-0">
-          {/* 2px além da coluna no Mobile, como no frame, pelo mesmo motivo das fotos de 1944. */}
+          {/* No Mobile a imagem passa 2px da coluna de propósito, com margem negativa pelo mesmo motivo das fotos acima. */}
           <EspacoReservado
             pendencia={ilusao.imagem}
             className="order-2 -mr-0.5 h-50 md:order-none md:mr-0 md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-155.75 lg:w-86.5 lg:self-auto"
@@ -146,7 +146,7 @@ export function CasaraoDaVarzea() {
           />
         </section>
 
-        {/* No Mobile o frame põe a proposta do movimento (em 18px) antes do texto de 2020 e da imagem. */}
+        {/* No Mobile a proposta do movimento (em 18px) vem antes do texto de 2020 e da imagem. */}
         <section className="flex flex-col gap-espaco-2 md:gap-5.5">
           {/* No Tablet o título de 72px fica numa caixa de 80px. */}
           <h2

@@ -1,7 +1,7 @@
 import { site } from "../../content/site";
 
 interface LogoProps {
-  /** Largura e cor (`bg-*`) de cada uso, lidas do frame. */
+  /** Largura e cor (`bg-*`) de cada uso. */
   className?: string;
 }
 

@@ -40,10 +40,8 @@ const SITUACOES: readonly SituacaoPredio[] = [
 ];
 
 /**
- * Rampa sequencial de um só matiz com os tokens do projeto (cobre → terra),
- * conferida com o validador da skill dataviz: claridade monótona, degraus
- * distintos e o claro visível sobre o branco. Quatro classes por quartil
- * (ADR-021, adendo do mapa interativo).
+ * Rampa sequencial de um só matiz (cobre → terra): claridade monótona, degraus
+ * distintos e o tom mais claro visível sobre o branco. Quatro classes por quartil.
  */
 const CLASSES = [
   { fill: "fill-cobre-300", bg: "bg-cobre-300" },
@@ -421,7 +419,7 @@ export function MapaDosDados({
           {textos.siglas}
         </p>
       </Container>
-      {/* Painéis e mapa ficam claros: a rampa do coroplético foi validada sobre o branco (ADR-021). */}
+      {/* Painéis e mapa ficam claros: a rampa do coroplético foi validada sobre o branco. */}
       <div ref={refMapa} data-tema="c" className="h-dvh w-full text-texto">
         <MapaInterativo
           base={base}

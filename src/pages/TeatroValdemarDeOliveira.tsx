@@ -20,7 +20,7 @@ const TITULO = "font-newsreader leading-none font-semibold text-pagina";
 // Passo do carrossel de depoimentos no Mobile e no Tablet: 256px de cartão + 28px de espaço.
 const PASSO_DO_CARROSSEL = 284;
 
-// No Mobile o frame varia de um cartão de depoimento para outro: papel em 14px no primeiro; fundo, nome e botão do Tablet no terceiro.
+// No Mobile os cartões de depoimento variam de propósito: papel em 14px no primeiro; fundo, nome e botão do Tablet no terceiro.
 const CARTOES_DEPOIMENTO = [
   { classePapel: "text-14 md:text-16" },
   {},
@@ -46,7 +46,7 @@ const ANOS_MARCOS = [
   "text-marco-2024",
 ];
 
-// Uma entrada por cartão, na ordem das subpáginas em todos os tamanhos: o frame do Tablet e do Mobile troca o segundo e o terceiro de lugar, mas assim a tela segue a mesma ordem do teclado e do leitor de tela. Cada cartão leva as medidas e a variante de botão que tem no frame.
+// Na ordem das subpáginas em todos os tamanhos, embora o desenho do Mobile e do Tablet troque o segundo e o terceiro cartão: assim a tela segue a ordem do teclado e do leitor de tela.
 const CARTOES_CAPITULO: MedidasCartaoCapitulo[] = [
   {
     cartao: "gap-5 px-4 md:px-11",
@@ -112,7 +112,7 @@ export function TeatroValdemarDeOliveira() {
             classeSubtitulo="-mt-0.25 text-32 md:text-44 md:whitespace-pre-wrap lg:-mt-0.5 lg:text-54"
           />
 
-          {/* No Desktop a citação fica fora do frame do título e é recortada; o Tablet e o Mobile a mostram. */}
+          {/* A citação só aparece no Mobile e no Tablet; no Desktop o desenho a recorta. */}
           <div className="mt-2.25 flex items-center gap-3 md:mt-4.5 lg:hidden">
             <p className="flex-1 font-dm-serif-display text-20 leading-texto tracking-texto text-pagina italic md:w-86.25 md:flex-none md:text-24">
               {destaque}
@@ -185,7 +185,7 @@ export function TeatroValdemarDeOliveira() {
           </header>
 
           <div className="relative flex flex-col items-center gap-1.75">
-            {/* O frame não tem barra nem setas: o snap para em cada cartão, e o scroll-padding deixa o primeiro onde o frame o põe.
+            {/* Sem barra nem setas: o snap para em cada cartão, e o scroll-padding alinha o primeiro com a margem do conteúdo.
                 Pelo teclado, o Tab passa pelo botão de cada cartão e o traz inteiro para a tela (useFocoNaNavegacao). */}
             <ul
               onScroll={(evento) => {
@@ -269,7 +269,7 @@ export function TeatroValdemarDeOliveira() {
                 <Texto valor={coxia.textoTabletMobile} />
               </p>
             </div>
-            {/* No Mobile o desenho fica no fluxo, sob o texto, e passa 12px da coluna de cada lado (margem negativa em vez de largura fixa, que vazaria da tela abaixo de 360px); no Tablet e no Desktop ele flutua à direita e passa da borda, como no frame. */}
+            {/* No Mobile a ilustração fica no fluxo, sob o texto, e passa 12px da coluna de cada lado de propósito (margem negativa em vez de largura fixa, que vazaria da tela abaixo de 360px); no Tablet e no Desktop ela flutua à direita e passa da borda. */}
             <div className="pointer-events-none -mx-3 -mt-6 md:absolute md:top-4.25 md:left-80.5 md:mx-0 md:mt-0 md:w-161.5 lg:-top-21.5 lg:left-109.5 lg:w-219.75">
               <ImagemResponsiva
                 imagem={coxia.ilustracao}
@@ -284,7 +284,7 @@ export function TeatroValdemarDeOliveira() {
           aria-labelledby="capitulos-teatro"
           className="flex flex-col gap-10.5"
         >
-          {/* O frame só mostra o título no Desktop; abaixo dele ele fica para o leitor de tela, que precisa do h2 antes dos cartões (h3). */}
+          {/* O título só aparece no Desktop; no Mobile e no Tablet fica para o leitor de tela, que precisa do h2 antes dos cartões (h3). */}
           <h2
             id="capitulos-teatro"
             className={`sr-only text-center lg:not-sr-only lg:text-54 ${TITULO}`}

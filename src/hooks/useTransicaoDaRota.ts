@@ -6,7 +6,7 @@ import { useViewTransitionState } from "react-router";
  * Cap. 4, bloco do Cap. 3) ao topo da página dessa rota (`CabecalhoHistoria`).
  * O nome sai da rota, igual dos dois lados, e só existe enquanto uma
  * transição de página envolve essa rota: dois elementos com o mesmo nome na
- * tela cancelariam a transição (ADR-023, adendo das transições de página).
+ * tela cancelariam a transição.
  */
 export function useTransicaoDaRota(
   rota: string,

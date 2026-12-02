@@ -2,13 +2,13 @@ import type { Imagem } from "../../types/content";
 
 interface ImagemResponsivaProps {
   imagem: Imagem;
-  /** Largura ocupada em cada breakpoint do protótipo, no formato do atributo `sizes`. */
+  /** Largura ocupada em cada breakpoint, no formato do atributo `sizes`. */
   sizes: string;
   primeiraDobra?: boolean;
   className?: string;
 }
 
-// Crédito e legenda ficam com a seção, porque a forma de exibi-los vem do protótipo.
+// Crédito e legenda ficam com a seção, porque cada uma os exibe de um jeito.
 export function ImagemResponsiva({
   imagem,
   sizes,

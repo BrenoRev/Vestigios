@@ -4,7 +4,7 @@ import { Texto } from "./Texto";
 
 interface EstatisticaProps {
   dado: EstatisticaConteudo;
-  /** Tamanho do número, da unidade e da legenda e espaço até a legenda, que variam por capítulo no frame. */
+  /** Tamanho do número, da unidade e da legenda e espaço até a legenda, que variam por capítulo. */
   classeNumero: string;
   classeUnidade?: string;
   classeLegenda: string;

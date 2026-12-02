@@ -4,7 +4,7 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
-// Declarados à mão para não depender do pacote globals (ADR-002).
+// Declarados à mão para não depender do pacote globals.
 const globaisNode = {
   console: "readonly",
   process: "readonly",

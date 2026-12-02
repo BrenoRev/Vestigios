@@ -52,7 +52,7 @@ interface NumeroContadoProps {
   texto: string;
 }
 
-/** Conta de 0 até o valor do conteúdo quando entra na tela (ADR-023, adendo dos efeitos de rolagem). */
+/** Conta de 0 até o valor do conteúdo quando entra na tela. */
 export function NumeroContado({ texto }: NumeroContadoProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const emVista = useInView(ref, { once: true, amount: 0.6 });

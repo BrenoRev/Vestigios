@@ -12,7 +12,7 @@ interface DialogoDepoimentoProps {
   rotuloFechar: string;
 }
 
-// Overlay do protótipo (247:2578 e vizinhos): abre sem transição, sem véu e fecha com clique fora; o <dialog> nativo dá o foco preso e o Esc.
+// Abre sem transição e sem véu, de propósito, e fecha com clique fora; o <dialog> nativo dá o foco preso e o Esc.
 export function DialogoDepoimento({
   depoimento,
   aberto,

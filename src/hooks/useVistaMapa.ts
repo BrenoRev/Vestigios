@@ -27,9 +27,9 @@ const LIMIAR_ARRASTO_PX = 5;
 const OCUPACAO_INICIAL = 0.94;
 
 /**
- * Zoom e arrasto do mapa em tela cheia, sem biblioteca (ADR-021). Tudo em
- * pixels da tela: a escala-base encaixa o quadro do mapa no menor lado do
- * contêiner, e `k` multiplica sobre ela.
+ * Zoom e arrasto do mapa em tela cheia, sem biblioteca. Tudo em pixels da
+ * tela: a escala-base encaixa o quadro do mapa no menor lado do contêiner,
+ * e `k` multiplica sobre ela.
  *
  * A roda sozinha rola a página: só aproxima com Ctrl ou ⌘ (a pinça do
  * trackpad chega assim), para o mapa de tela cheia não prender o scroll.

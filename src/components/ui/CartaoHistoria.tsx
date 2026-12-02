@@ -8,7 +8,7 @@ import {
 import { useTransicaoDaRota } from "../../hooks/useTransicaoDaRota";
 import type { Historia } from "../../types/pagina-inicial";
 
-/** Tamanhos do cartão, do título e do botão em cada breakpoint, lidos do frame. */
+/** Tamanhos do cartão, do título e do botão em cada breakpoint. */
 export interface MedidasCartaoHistoria {
   cartao: string;
   titulo: string;
@@ -26,16 +26,16 @@ const MEDIDAS_CAPITULO: MedidasCartaoHistoria = {
 interface CartaoHistoriaProps {
   historia: Historia;
   botao: string;
-  /** Cor do título e estilo do botão no Mobile, que no frame mudam no terceiro cartão. */
+  /** Cor do título e estilo do botão no Mobile, que mudam no terceiro cartão. */
   classeTitulo?: string;
   classeBotao?: string;
   /** O padrão é o Cap. 4; "Conheça outras histórias" (subpágina do Teatro) usa outros tamanhos. */
   medidas?: MedidasCartaoHistoria;
 }
 
-// O Figma troca a variante inteira no hover: fundo azul, título branco e maior (28 → 30 px), botão com
-// borda branca. O aumento do título vira `scale` (30/28 ≈ 107%): mudar o corpo da fonte quebrava o título
-// em mais linhas e o jogava por baixo do botão.
+// No hover: fundo azul, título branco e maior (28 → 30 px), botão com borda branca. O aumento do
+// título vira `scale` (30/28 ≈ 107%): mudar o corpo da fonte quebrava o título em mais linhas e o
+// jogava por baixo do botão.
 export function CartaoHistoria({
   historia,
   botao,

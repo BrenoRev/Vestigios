@@ -14,7 +14,7 @@ interface AbaPredioProps {
   onTeclado: (evento: KeyboardEvent<HTMLButtonElement>) => void;
 }
 
-/** Variantes do Figma (`2:1075`); a ativa usa o marrom `terra/900` a pedido do responsável (ADR-021). */
+/** A ativa usa o marrom `terra/900` da página inicial de propósito. */
 export function AbaPredio({
   id,
   painelId,

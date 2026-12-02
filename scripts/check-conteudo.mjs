@@ -2,7 +2,7 @@
 /**
  * Com BLOQUEIA_PRODUCAO, falha na build local e na produção da Vercel; no
  * preview (VERCEL_ENV=preview) só avisa, para a equipe revisar trabalho em
- * andamento (ADR-004). Desligada, só avisa em qualquer ambiente (ADR-019).
+ * andamento. Desligada, só avisa em qualquer ambiente.
  */
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join, relative } from "node:path";

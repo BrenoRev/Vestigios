@@ -11,8 +11,9 @@
     cursor: pointer;
   }
 
-  /* O "Menu Guia" fica fixo nos primeiros 73 px da tela (círculo e barra de progresso): sem esta
-     margem, o rótulo e o título do capítulo escolhido no índice ficam debaixo dele. */
+  /* O botão fixo do `MenuMobile` (círculo com o número do capítulo e barra de progresso) ocupa os
+     primeiros 73 px da tela: sem esta margem, o rótulo e o título do capítulo escolhido no índice
+     ficam debaixo dele. */
   main section[id] {
     scroll-margin-top: var(--spacing-espaco-8);
   }
@@ -38,9 +39,9 @@
 }
 
 /*
- * Transições de página (View Transitions API, via `viewTransition` do React Router; ADR-023, adendo
- * das transições de página). O Figma não define movimento. O cartão ou bloco que abre a página
- * cresce até o topo dela enquanto as duas páginas se cruzam; sem a API, a navegação é instantânea.
+ * Transições de página (View Transitions API, via `viewTransition` do React Router): o cartão ou
+ * bloco que abre a página cresce até o topo dela enquanto as duas páginas se cruzam; sem a API, a
+ * navegação é instantânea.
  */
 ::view-transition-group(*),
 ::view-transition-old(*),
@@ -61,8 +62,8 @@
 }
 
 /*
- * "Zoom saindo do capítulo": o capítulo 3, muito mais alto que o topo do mapa, encolhe inteiro dentro
- * dele em vez de vazar, e fica visível por mais tempo que o cartão das histórias para o encolhimento ser lido.
+ * O capítulo 3, muito mais alto que o topo do mapa, encolhe inteiro dentro dele em vez de vazar, e
+ * fica visível por mais tempo que o cartão das histórias para o encolhimento ser lido.
  */
 ::view-transition-group(rota-mapa),
 ::view-transition-new(rota-mapa) {
@@ -91,8 +92,8 @@
   border-width: 1.5px;
 }
 
-/* Hover dos botões com contorno: o Figma passa a borda de 1,5 para 2 px. A sombra interna de 0,5 px
-   dá a mesma espessura visual sem mudar o tamanho da caixa (mudar a borda empurrava o layout). */
+/* No hover, a borda dos botões com contorno vai de 1,5 para 2 px. A sombra interna de 0,5 px dá essa
+   espessura sem mudar o tamanho da caixa; mudar a borda empurraria o layout. */
 @utility borda-hover-2 {
   box-shadow: inset 0 0 0 0.5px currentColor;
 }
@@ -126,7 +127,7 @@
   }
 }
 
-/* O logo é só alfa: a máscara deixa a cor vir de bg-*, como no Figma. */
+/* O logo é só alfa: a máscara deixa a cor vir de bg-*. */
 @layer components {
   .icone {
     mask-size: contain;

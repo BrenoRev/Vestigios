@@ -9,11 +9,11 @@ interface GuiaTombamentoProps {
   capitulo: IdentificacaoCapitulo;
 }
 
-// Peso, recuo e largura do texto de cada mudança no frame (no Desktop o texto passa da coluna de 380px).
-// As três últimas têm a linha do título com 44px mesmo quando ele cabe numa linha; na quinta, o texto encosta nela.
+// As três últimas mudanças têm a linha do título com 44px mesmo quando ele cabe numa linha; na quinta, o texto encosta nela.
 const LINHA_DOS_EFEITOS = ["gap-2", "gap-2", "gap-2", "gap-2", "gap-0"];
 const TITULO_DOS_EFEITOS = ["", "", "min-h-11", "min-h-11", "min-h-11"];
 
+// Peso, recuo e largura variam entre os itens de propósito; no Desktop o texto passa da coluna de 380px.
 const TEXTO_DOS_EFEITOS = [
   "font-medium lg:w-105 lg:pl-13",
   "font-medium lg:w-96.75 lg:pl-11.5",
