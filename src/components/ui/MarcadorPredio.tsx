@@ -1,48 +1,54 @@
-import { m } from "motion/react";
-import type { SituacaoPredio } from "../../types/mapa";
+import type { SituacaoPonto } from "../../types/mapa";
 
 export type EstadoMarcador = "padrao" | "selecionado";
 
 interface MarcadorPredioProps {
-  situacao: SituacaoPredio;
+  situacao: SituacaoPonto;
   estado: EstadoMarcador;
   rotulo: string;
-  /**
-   * Cada valor novo (acima de 0) dispara um pulso: a linha do tempo chegou ao
-   * ano do abandono do prédio. Quem chama não incrementa com movimento reduzido.
-   */
-  pulso?: number;
+  /** Diâmetro em px do círculo das vistorias, proporcional à raiz da contagem. */
+  diametro?: number;
   /** Recebe se o clique veio do mouse ou do toque; Enter e Espaço chegam como clique com `detail` 0. */
   onSelecionar: (porPonteiro: boolean) => void;
 }
 
-export const COR_SITUACAO: Record<SituacaoPredio, string> = {
-  abandonado: "bg-dado-abandonado",
-  reversao: "bg-dado-reversao",
-  a_confirmar: "bg-dado-a-confirmar",
+/**
+ * Cor e forma de cada situação. A cor sozinha não basta com pontos
+ * sobrepostos: vistoria é círculo, licença é quadrado (branco no alvará,
+ * azul no habite-se) e prédio das histórias é o ponto escuro de anel branco.
+ */
+export const COR_SITUACAO: Record<SituacaoPonto, string> = {
+  vistoria:
+    "rounded-raio-cheio border-2 border-noite-900 bg-dado-abandonado/85",
+  emObra: "border-2 border-noite-900 bg-branco",
+  reformado: "border-2 border-noite-900 bg-dado-reversao",
+  historia:
+    "rounded-raio-cheio border-3 border-branco bg-noite-900 ring-1 ring-noite-900",
 };
 
-const ANEL_SITUACAO: Record<SituacaoPredio, string> = {
-  abandonado: "border-dado-abandonado",
-  reversao: "border-dado-reversao",
-  a_confirmar: "border-dado-a-confirmar",
+const TAMANHO: Record<SituacaoPonto, string> = {
+  vistoria: "",
+  emObra: "size-3.5",
+  reformado: "size-3.5",
+  historia: "size-4.5",
 };
 
-// Anel que cresce e some, animando só scale e opacity.
-const PULSO = { duration: 0.8, ease: [0.215, 0.61, 0.355, 1] } as const;
+const AREA_TOQUE_PX = 44;
 
 /**
  * A troca entre padrão e selecionado é instantânea de propósito. A área de
- * toque tem 44 px, maior que o ponto desenhado.
+ * toque tem 44 px, ou o tamanho do círculo, se ele for maior. O anel de foco
+ * tem duas cores (escuro por dentro, branco por fora) porque cai sobre bairros
+ * claros e escuros.
  */
 export function MarcadorPredio({
   situacao,
   estado,
   rotulo,
-  pulso = 0,
+  diametro,
   onSelecionar,
 }: MarcadorPredioProps) {
-  const cor = COR_SITUACAO[situacao];
+  const lado = Math.max(AREA_TOQUE_PX, diametro ?? 0);
 
   return (
     <button
@@ -52,31 +58,14 @@ export function MarcadorPredio({
       onClick={(evento) => {
         onSelecionar(evento.detail > 0);
       }}
-      className="relative flex size-11 cursor-pointer items-center justify-center rounded-raio-cheio transition-transform duration-300 ease-out-cubic hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
+      style={{ width: lado, height: lado }}
+      className="relative flex cursor-pointer items-center justify-center rounded-raio-cheio transition-transform duration-300 ease-out-cubic hover:scale-110 focus-visible:ring-2 focus-visible:ring-noite-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-branco"
     >
-      {pulso > 0 ? (
-        <m.span
-          key={pulso}
-          aria-hidden
-          className={`pointer-events-none absolute inset-0 m-auto size-4.5 rounded-raio-cheio border-3 ${ANEL_SITUACAO[situacao]}`}
-          initial={{ scale: 1, opacity: 1 }}
-          animate={{ scale: 3, opacity: 0 }}
-          transition={PULSO}
-        />
-      ) : null}
-      {estado === "selecionado" ? (
-        <span
-          aria-hidden
-          className={`relative size-10 rounded-raio-cheio ${cor}`}
-        >
-          <span className="absolute inset-1.75 rounded-raio-cheio border-3 border-branco" />
-        </span>
-      ) : (
-        <span
-          aria-hidden
-          className={`size-4.5 rounded-raio-cheio border-2 border-noite-900 ${cor}`}
-        />
-      )}
+      <span
+        aria-hidden
+        style={diametro ? { width: diametro, height: diametro } : undefined}
+        className={`${COR_SITUACAO[situacao]} ${TAMANHO[situacao]} ${estado === "selecionado" ? "outline-3 outline-offset-2 outline-noite-900" : ""}`}
+      />
     </button>
   );
 }

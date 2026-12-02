@@ -1,16 +1,48 @@
 import { domAnimation, LazyMotion } from "motion/react";
 import { BarraProgresso } from "../components/layout/BarraProgresso";
-import { MapaDosDados } from "../components/sections/MapaDosDados";
+import {
+  MapaDosDados,
+  type HistoriaProjetada,
+} from "../components/sections/MapaDosDados";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
-import { cabecalhoMapa, textosMapa } from "../content/mapa";
+import {
+  bairrosCentro,
+  cabecalhoMapa,
+  historiasNoMapa,
+  textosMapa,
+} from "../content/mapa";
 import { porTrasDasRuinas } from "../content/pagina-inicial";
-import baseMapa from "../prototipo/mapa-base.json";
-import { gerarIndicadoresMock } from "../prototipo/mapa-indicadores-mock";
-import { prediosMock } from "../prototipo/mapa-mock";
-import type { BaseMapa } from "../types/mapa";
+import { ehPendente } from "../content/pendente";
+import baseMapa from "../dados/mapa-base.json";
+import dadosMapa from "../dados/mapa-dados.json";
+import type { BaseMapa, DadosMapa } from "../types/mapa";
 
 const base: BaseMapa = baseMapa;
-const serie = gerarIndicadoresMock(base);
+const dados: DadosMapa = dadosMapa;
+
+// A mesma projeção de scripts/gerar-mapa-base.mjs, para os poucos pontos que vêm do conteúdo.
+function projetar(latitude: number, longitude: number) {
+  const { k, tx, ty } = base.projecao;
+  const radianos = Math.PI / 180;
+  return {
+    x: tx + k * longitude * radianos,
+    y: ty - k * Math.log(Math.tan(Math.PI / 4 + (latitude * radianos) / 2)),
+  };
+}
+
+const historias: HistoriaProjetada[] = historiasNoMapa.flatMap((h) =>
+  ehPendente(h.localizacao)
+    ? []
+    : [
+        {
+          id: h.id,
+          nome: h.nome,
+          rota: h.rota,
+          logradouro: h.localizacao.logradouro,
+          ...projetar(h.localizacao.latitude, h.localizacao.longitude),
+        },
+      ],
+);
 
 // O azul do capítulo 3, de onde o leitor chega pelo botão "Destroço em Dados".
 export function Mapa() {
@@ -28,10 +60,11 @@ export function Mapa() {
         {/* `m.*` com domAnimation: o componente motion completo pesa ~30 KB gzip a mais. */}
         <LazyMotion features={domAnimation} strict>
           <MapaDosDados
-            predios={prediosMock}
             base={base}
-            serie={serie}
-            textos={textosMapa}
+            dados={dados}
+            historias={historias}
+            bairrosCentro={bairrosCentro}
+            textos={textosMapa.conteudo}
           />
         </LazyMotion>
       </main>

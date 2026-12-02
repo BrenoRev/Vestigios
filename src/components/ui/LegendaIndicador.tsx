@@ -33,9 +33,9 @@ export function LegendaIndicador({
       {classes && (
         <ul className="mt-espaco-2 flex flex-col gap-espaco-1">
           {classes.map((item) => (
-            <li key={item.rotulo} className="flex items-center gap-espaco-2">
+            <li key={item.classe} className="flex items-center gap-espaco-2">
               <span aria-hidden className={`h-4 w-6 shrink-0 ${item.classe}`} />
-              <span className="w-28 whitespace-nowrap tabular-nums">
+              <span className="w-32 whitespace-nowrap tabular-nums">
                 {item.rotulo}
               </span>
               <span aria-hidden className="h-2 grow bg-papel-200">

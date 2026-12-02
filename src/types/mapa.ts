@@ -1,60 +1,7 @@
-import type { DataISO } from "./content";
+import type { OuPendente } from "./content";
 
-/**
- * Contrato dos dados do mapa, o mesmo para o mock e para os dados reais: a
- * troca não mexe na interface.
- */
-export type SituacaoPredio = "abandonado" | "reversao" | "a_confirmar";
-
-export interface Coordenada {
-  latitude: number;
-  longitude: number;
-  /** true enquanto o ponto for o centro da rua ou da praça, não o lote. */
-  coordenadaAproximada: boolean;
-  /** De onde veio o ponto (geocodificação, levantamento, cadastro). */
-  origem: string;
-}
-
-/**
- * IEP: Imóvel Especial de Preservação, a proteção municipal (Lei 16.284/1997
- * e decretos), listada no dataset de IEPs da Prefeitura.
- */
-export type OrgaoPreservacao = "IPHAN" | "Fundarpe" | "Prefeitura (IEP)";
-
-export type Tombamento =
-  { tombado: false } | { tombado: true; orgao: OrgaoPreservacao };
-
-/** Nunca o nome do proprietário: nomeá-lo exige fonte do vínculo, data e tentativa de direito de resposta registradas. */
-export type TipoProprietario = "publico" | "privado";
-
-/** Planilha de notificações do PEUC (ICPS, Prefeitura do Recife). */
-export interface NotificacaoPeuc {
-  obrigacao: "utilizar" | "edificar";
-  dataNotificacao: DataISO;
-}
-
-export interface Predio {
-  id: string;
-  nome: string;
-  coordenada: Coordenada;
-  situacao: SituacaoPredio;
-  bairro: string;
-  anoConstrucao: number;
-  usoOriginal: string;
-  usoAtual: string;
-  /** null quando o prédio está em uso. */
-  anosSemUso: number | null;
-  tombamento: Tombamento;
-  tipoProprietario: TipoProprietario;
-  /** null quando o imóvel não consta da planilha do PEUC. */
-  notificacaoPeuc: NotificacaoPeuc | null;
-  /** O que o prédio era: parágrafo curto. */
-  memoria: string;
-  /** Ano a que os atributos se referem, para dado antigo não passar por atual. */
-  anoReferencia: number;
-  /** Ids registrados em docs/fontes.md que sustentam os atributos. */
-  fonteIds: readonly string[];
-}
+/** O que cada marcador do mapa representa; a cor e a forma vêm só de `COR_SITUACAO`. */
+export type SituacaoPonto = "vistoria" | "emObra" | "reformado" | "historia";
 
 export type NomeEnquadramento = "recife" | "centro";
 
@@ -74,97 +21,167 @@ export interface BairroBase {
   caixa: readonly number[];
 }
 
-/** Saída de scripts/gerar-mapa-prototipo.mjs, em unidades do viewBox. */
+export interface PontoProjetado {
+  x: number;
+  y: number;
+}
+
+/** Saída de scripts/gerar-mapa-base.mjs, em unidades do viewBox. */
 export interface BaseMapa {
   lado: number;
   bairros: readonly BairroBase[];
   /** Corpos d'água de 2 ha ou mais, inclusive o mar. */
   agua: readonly string[];
-  pontos: Readonly<Record<string, { x: number; y: number }>>;
   enquadramentos: Readonly<Record<NomeEnquadramento, Enquadramento>>;
+  /** Mercator usado na projeção: x = tx + k·λ, y = ty − k·ln(tan(π/4 + φ/2)). */
+  projecao: { k: number; tx: number; ty: number };
 }
+
+/** Censo 2022 e 2010 do bairro; null quando o IBGE não publica o valor (nunca imputado). */
+export interface IndicadoresBairro {
+  domParticulares: number | null;
+  domVagos: number | null;
+  /** Domicílios vagos sobre domicílios particulares, em %. */
+  vagos: number | null;
+  pop2010: number | null;
+  pop2022: number | null;
+  /** Variação da população de 2010 a 2022, em %. */
+  variacao: number | null;
+}
+
+export type IdIndicador = "vagos" | "variacao";
 
 /**
- * Contagem vira símbolo proporcional e taxa vira coroplético: pintar uma
- * contagem por área faria bairros grandes parecerem piores (Monmonier).
+ * Vistorias de risco da Defesa Civil agregadas por rua dentro do bairro: a
+ * fonte anonimiza o número do imóvel, então o ponto é o meio da rua.
  */
-export type TipoIndicador = "contagem" | "taxa";
-
-export type IdIndicador = "semUso" | "taxaSemUso" | "protegidos";
-
-export interface IndicadorBairros {
-  id: IdIndicador;
-  tipo: TipoIndicador;
-  /** Um valor por ano de `anos`, na mesma ordem. */
-  valores: Readonly<Record<string, readonly number[]>>;
+export interface RuaVistoriada extends PontoProjetado {
+  id: string;
+  rua: string;
+  bairro: string;
+  total: number;
+  r3: number;
+  r4: number;
+  desabamentos: number;
+  /** AAAA-MM-DD, como sai do script (o JSON não carrega o tipo DataISO). */
+  primeira: string;
+  ultima: string;
 }
 
-export interface SerieIndicadores {
-  anos: readonly number[];
-  indicadores: readonly IndicadorBairros[];
+/** Processos de licenciamento de um lote, sem o número do endereço. */
+export interface LoteLicenciado extends PontoProjetado {
+  id: string;
+  rua: string;
+  bairro: string;
+  /** Situação do processo mais recente: alvará (em obra) ou habite-se e aceite-se (reformado). */
+  situacao: string;
+  /** Do mais antigo ao mais recente; `tipo` é a chave de `TextosMapa.processos`. */
+  processos: readonly { tipo: string; data: string }[];
 }
 
-/** Rótulos de interface do mapa; o conteúdo dos prédios vem em `Predio`. */
+/** Saída de scripts/gerar-dados-mapa.mjs. */
+export interface DadosMapa {
+  bairros: Readonly<Record<string, IndicadoresBairro>>;
+  /** Limites superiores das classes de cada indicador, em ordem crescente. */
+  quebras: Readonly<Record<IdIndicador, readonly number[]>>;
+  vistorias: readonly RuaVistoriada[];
+  licencas: readonly LoteLicenciado[];
+  periodos: Readonly<
+    Record<"vistorias" | "licencas", { de: string; ate: string }>
+  >;
+}
+
+/** Prédio de uma das histórias: o marcador leva à página dela. */
+export interface HistoriaNoMapa {
+  id: string;
+  nome: string;
+  rota: string;
+  /** Ponto no meio do logradouro, pela base de trechos de logradouro da Prefeitura. */
+  localizacao: OuPendente<{
+    logradouro: string;
+    latitude: number;
+    longitude: number;
+  }>;
+  fonteIds: readonly string[];
+}
+
+interface TextoIndicador {
+  nome: string;
+  unidade: string;
+  descricao: string;
+  referencia: string;
+  /** Como as classes do coroplético foram feitas. */
+  classificacao: string;
+  ranking: string;
+}
+
+/** Rótulos de interface do mapa. */
 export interface TextosMapa {
-  aviso: string;
+  /** Título da seção para leitor de tela. */
+  titulo: string;
   introducao: string;
   rotuloMapa: string;
-  situacoes: Readonly<Record<SituacaoPredio, string>>;
-  coordenadaAproximada: string;
-  campos: {
-    situacao: string;
-    bairro: string;
-    anoConstrucao: string;
-    usoOriginal: string;
-    usoAtual: string;
-    anosSemUso: string;
-    tombamento: string;
-    proprietario: string;
-    peuc: string;
-    memoria: string;
-  };
-  valores: {
-    emUso: string;
-    naoTombado: string;
-    tombadoPor: string;
-    proprietario: Readonly<Record<TipoProprietario, string>>;
-    semPeuc: string;
-    peuc: Readonly<Record<NotificacaoPeuc["obrigacao"], string>>;
-    anoReferencia: string;
-  };
-  listaPredios: { legenda: string; verNoMapa: string };
-  indicadores: Readonly<
-    Record<IdIndicador, { nome: string; unidade: string; descricao: string }>
-  >;
-  rotuloIndicadores: string;
+  dicaGestos: string;
   regraCodificacao: string;
-  rotuloAno: string;
-  tocar: string;
-  pausar: string;
+  recorte: string;
+  periodo: (de: string, ate: string) => string;
+  /** Faixa de valores de uma classe da legenda. */
+  faixa: (de: string, ate: string) => string;
+  /** Recebe os períodos das vistorias e das licenças, já formatados. */
+  metodologia: (vistorias: string, licencas: string) => string;
+  fontes: string;
+  situacoes: Readonly<Record<SituacaoPonto, string>>;
+  indicadores: Readonly<Record<IdIndicador, TextoIndicador>>;
+  rotuloIndicadores: string;
+  camadas: {
+    rotulo: string;
+    vistorias: string;
+    rotuloVistorias: string;
+    licencas: string;
+    rotuloLicencas: string;
+  };
+  verCentro: string;
   zoom: { aproximar: string; afastar: string; inicio: string };
   /** Avisos sobre o mapa quando o gesto rola a página em vez de mexer no mapa. */
   dicas: { rolagem: string; rolagemMac: string; doisDedos: string };
-  dicaGestos: string;
-  /** PEUC e IEP por extenso, antes da primeira ficha. */
-  siglas: string;
-  mostrarPredios: string;
-  /** Nome do botão para leitores de tela: o visível é curto, e o estado vem do aria-pressed. */
-  rotuloMostrarPredios: string;
-  legendaPredios: string;
-  legendaClasses: string;
+  legendaPontos: string;
   legendaCirculos: string;
   bairrosNaClasse: string;
-  /** Rótulo do botão que fecha o cartão do prédio ou do bairro. */
+  semDado: string;
+  /** Rótulo do botão que fecha o cartão. */
   fechar: (nome: string) => string;
-  posicao: string;
-  de: string;
-  medianaRecife: string;
-  serieTitulo: string;
-  ranking: string;
-  listaBairros: {
-    legenda: string;
-    ordem: string;
-    mostrarTodos: string;
-    mostrarMenos: string;
+  /** Nome do indicador seguido da posição do bairro. */
+  comPosicao: (indicador: string, posicao: string) => string;
+  valorComUnidade: (valor: string, unidade: string) => string;
+  posicao: (posicao: number, total: number) => string;
+  bairro: {
+    domicilios: (vagos: string, total: string) => string;
+    populacao: (de: string, ate: string, diferenca: string) => string;
+  };
+  vistoria: {
+    titulo: (total: number) => string;
+    graus: string;
+    r3: string;
+    r4: string;
+    desabamento: string;
+    escala: string;
+    datas: (de: string, ate: string) => string;
+    aviso: string;
+    localizacao: string;
+  };
+  licenca: {
+    titulo: string;
+    processo: (tipo: string, data: string) => string;
+    aviso: string;
+  };
+  processos: Readonly<Record<string, string>>;
+  historia: {
+    lerHistoria: string;
+    localizacao: (logradouro: string) => string;
+  };
+  rotuloPonto: {
+    vistoria: (rua: string, total: number) => string;
+    licenca: (rua: string, situacao: string, data: string) => string;
+    historia: (nome: string) => string;
   };
 }

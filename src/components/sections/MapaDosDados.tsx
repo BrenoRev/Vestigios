@@ -1,177 +1,144 @@
-import { useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { useVistaMapa } from "../../hooks/useVistaMapa";
 import type {
   BaseMapa,
+  DadosMapa,
   IdIndicador,
-  Predio,
-  SerieIndicadores,
-  SituacaoPredio,
+  IndicadoresBairro,
+  LoteLicenciado,
+  PontoProjetado,
+  RuaVistoriada,
+  SituacaoPonto,
   TextosMapa,
 } from "../../types/mapa";
 import { Container } from "../layout/Container";
-import { AvisoDadosFicticios } from "../ui/AvisoDadosFicticios";
-import { CartaoPredio } from "../ui/CartaoPredio";
-import { FichaPredio, type CampoFicha } from "../ui/FichaPredio";
+import { Botao } from "../ui/Botao";
 import { Filtro } from "../ui/Filtro";
-import { GraficoSerie } from "../ui/GraficoSerie";
 import { LegendaIndicador } from "../ui/LegendaIndicador";
 import { LegendaSituacao } from "../ui/LegendaSituacao";
-import { LinhaDoTempo } from "../ui/LinhaDoTempo";
-import { ListaBairros } from "../ui/ListaBairros";
 import {
   MapaInterativo,
-  RAIO_MAXIMO_PX,
   type CartaoMapa,
+  type PontoMapa,
 } from "../ui/MapaInterativo";
+import { COR_SITUACAO } from "../ui/MarcadorPredio";
 import { RankingBairros } from "../ui/RankingBairros";
 
+export interface HistoriaProjetada extends PontoProjetado {
+  id: string;
+  nome: string;
+  rota: string;
+  logradouro: string;
+}
+
 interface MapaDosDadosProps {
-  predios: readonly Predio[];
   base: BaseMapa;
-  serie: SerieIndicadores;
+  dados: DadosMapa;
+  historias: readonly HistoriaProjetada[];
+  /** Bairros que as camadas de pontos cobrem; "Ver o Centro" enquadra a soma das caixas deles. */
+  bairrosCentro: readonly string[];
   textos: TextosMapa;
 }
 
-const SITUACOES: readonly SituacaoPredio[] = [
-  "abandonado",
-  "reversao",
-  "a_confirmar",
-];
+const INDICADORES: readonly IdIndicador[] = ["vagos", "variacao"];
 
 /**
- * Rampa sequencial de um só matiz (cobre → terra): claridade monótona, degraus
- * distintos e o tom mais claro visível sobre o branco. Quatro classes por quartil.
+ * vagos: rampa sequencial de um só matiz (cobre → terra), claro com 2:1 sobre o branco.
+ * variacao: divergente com o zero como quebra; perda no matiz da ferrugem, ganho no azul,
+ * a claridade crescendo do zero para fora nos dois braços e degraus equivalentes.
  */
-const CLASSES = [
-  { fill: "fill-cobre-300", bg: "bg-cobre-300" },
-  { fill: "fill-ferrugem-700", bg: "bg-ferrugem-700" },
-  { fill: "fill-ferrugem-600", bg: "bg-ferrugem-600" },
-  { fill: "fill-terra-900", bg: "bg-terra-900" },
-] as const;
-const COR_CIRCULO = "bg-dado-abandonado";
+const CLASSES: Record<IdIndicador, readonly { fill: string; bg: string }[]> = {
+  vagos: [
+    { fill: "fill-cobre-300", bg: "bg-cobre-300" },
+    { fill: "fill-ferrugem-700", bg: "bg-ferrugem-700" },
+    { fill: "fill-ferrugem-600", bg: "bg-ferrugem-600" },
+    { fill: "fill-terra-900", bg: "bg-terra-900" },
+  ],
+  variacao: [
+    { fill: "fill-ferrugem-700", bg: "bg-ferrugem-700" },
+    { fill: "fill-salmao-300", bg: "bg-salmao-300" },
+    { fill: "fill-azul-400", bg: "bg-azul-400" },
+    { fill: "fill-azul-700", bg: "bg-azul-700" },
+  ],
+};
 // O ranking flutua sobre o mapa: cinco linhas cabem sem cobrir o Centro.
 const TAMANHO_RANKING = 5;
-// Os 94 bairros abertos passam de dez mil pixels no Mobile.
-const BAIRROS_NA_LISTA = 10;
-const TITULO_LISTA =
-  "font-newsreader text-28 leading-none font-semibold md:text-36 lg:text-40";
 const K_MAXIMO = 14;
 // Bairros pequenos do Centro encheriam a tela; até 6× ainda mostra os vizinhos.
 const K_ENQUADRAMENTO = 6;
+// Abaixo disso o Centro é um borrão de marcadores: ligar uma camada leva até ele.
+const K_CAMADAS = 2;
+// O círculo da rua com mais vistorias tem a área de toque; a área dos outros é proporcional.
+const DIAMETRO_MAXIMO_PX = 44;
 const CAIXA_PAINEL =
   "rounded-raio-2 bg-superficie p-espaco-4 font-public-sans shadow-elevado";
 const PAINEL = `absolute z-10 ${CAIXA_PAINEL}`;
+const TEXTO_CARTAO = "text-15 leading-texto";
+// A folga de 4px em volta deixa o anel de foco aparecer dentro da área que rola.
+const LINHA_CONTROLES =
+  "-mx-espaco-1 flex gap-espaco-2 overflow-x-auto px-espaco-1 py-espaco-1 md:flex-wrap";
+const NOTA = "font-ibm-plex-mono text-12 leading-apuracao text-texto-suave";
 // O Mac aproxima com ⌘ + rolagem (a pinça do trackpad chega assim); o iPad com teclado também.
 const MAC = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
 
-function quantil(ordenados: readonly number[], p: number) {
-  if (ordenados.length === 0) return 0;
-  const posicao = (ordenados.length - 1) * p;
-  const abaixo = Math.floor(posicao);
-  const a = ordenados[abaixo] ?? 0;
-  const b = ordenados[Math.min(abaixo + 1, ordenados.length - 1)] ?? a;
-  return a + (b - a) * (posicao - abaixo);
-}
+const inteiro = new Intl.NumberFormat("pt-BR");
+const decimal = new Intl.NumberFormat("pt-BR", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+const comSinal = new Intl.NumberFormat("pt-BR", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+  signDisplay: "exceptZero",
+});
+const inteiroComSinal = new Intl.NumberFormat("pt-BR", {
+  signDisplay: "exceptZero",
+});
 
-function formatarData(data: string) {
+const formatar = (id: IdIndicador, v: number) =>
+  id === "variacao" ? comSinal.format(v) : decimal.format(v);
+
+function mesAno(data: string) {
   const [ano, mes] = data.split("-");
   return mes ? `${mes}/${ano ?? ""}` : data;
 }
 
-function campos(predio: Predio, textos: TextosMapa): CampoFicha[] {
-  const { campos: rotulos, valores } = textos;
-  return [
-    { rotulo: rotulos.bairro, valor: predio.bairro },
-    { rotulo: rotulos.anoConstrucao, valor: String(predio.anoConstrucao) },
-    { rotulo: rotulos.usoOriginal, valor: predio.usoOriginal },
-    { rotulo: rotulos.usoAtual, valor: predio.usoAtual },
-    {
-      rotulo: rotulos.anosSemUso,
-      valor:
-        predio.anosSemUso === null ? valores.emUso : String(predio.anosSemUso),
-    },
-    {
-      rotulo: rotulos.tombamento,
-      valor: predio.tombamento.tombado
-        ? `${valores.tombadoPor} ${predio.tombamento.orgao}`
-        : valores.naoTombado,
-    },
-    {
-      rotulo: rotulos.proprietario,
-      valor: valores.proprietario[predio.tipoProprietario],
-    },
-    {
-      rotulo: rotulos.peuc,
-      valor: predio.notificacaoPeuc
-        ? `${valores.peuc[predio.notificacaoPeuc.obrigacao]} ${formatarData(predio.notificacaoPeuc.dataNotificacao)}`
-        : valores.semPeuc,
-    },
-  ];
+function diaMesAno(data: string) {
+  const [ano, mes, dia] = data.split("-");
+  return dia && mes ? `${dia}/${mes}/${ano ?? ""}` : mesAno(data);
 }
 
-/** Sem campo próprio nos dados: sai de `anoReferencia − anosSemUso`; prédio em uso (null) não tem. */
-function anoDoAbandono(predio: Predio) {
-  return predio.anosSemUso === null
-    ? null
-    : predio.anoReferencia - predio.anosSemUso;
-}
+const situacaoLote = (lote: LoteLicenciado): SituacaoPonto =>
+  lote.situacao === "reformado" ? "reformado" : "emObra";
 
-function notas(predio: Predio, textos: TextosMapa) {
+const valorDe = (b: IndicadoresBairro | undefined, id: IdIndicador) =>
+  b?.[id] ?? null;
+
+function caixaDe(caixas: readonly (readonly number[])[]) {
   return [
-    `${textos.valores.anoReferencia} ${String(predio.anoReferencia)}`,
-    ...(predio.coordenada.coordenadaAproximada
-      ? [textos.coordenadaAproximada]
-      : []),
+    Math.min(...caixas.map((c) => c[0] ?? Infinity)),
+    Math.min(...caixas.map((c) => c[1] ?? Infinity)),
+    Math.max(...caixas.map((c) => c[2] ?? -Infinity)),
+    Math.max(...caixas.map((c) => c[3] ?? -Infinity)),
   ];
 }
 
 export function MapaDosDados({
-  predios,
   base,
-  serie,
+  dados,
+  historias,
+  bairrosCentro,
   textos,
 }: MapaDosDadosProps) {
-  const { anos, indicadores } = serie;
-  const [indicadorId, setIndicadorId] = useState<IdIndicador>("taxaSemUso");
-  const [iAno, setIAno] = useState(anos.length - 1);
+  const [indicadorId, setIndicadorId] = useState<IdIndicador>("vagos");
   const [bairroSelecionado, setBairroSelecionado] = useState<string | null>(
     null,
   );
   const [bairroRealcado, setBairroRealcado] = useState<string | null>(null);
-  const [mostrarPredios, setMostrarPredios] = useState(true);
-  const [predioSelecionado, setPredioSelecionado] = useState<string | null>(
-    null,
-  );
-  const [pedidoFoco, setPedidoFoco] = useState(0);
-  const refMapa = useRef<HTMLDivElement>(null);
-  const movimentoReduzido = useReducedMotion();
-  // Quantas vezes a linha do tempo passou pelo ano do abandono de cada prédio: cada valor novo é um pulso.
-  const [pulsos, setPulsos] = useState<Readonly<Record<string, number>>>({});
-  const refIAno = useRef(iAno);
-
-  // A linha do tempo anda de dois em dois anos: o prédio pulsa no primeiro ano mostrado que alcança o
-  // do abandono, só avançando (anterior < abandono ≤ novo). Antes de 2012, nunca pulsa.
-  const mudarAno = useCallback(
-    (novo: number) => {
-      const de = anos[refIAno.current];
-      const ate = anos[novo];
-      refIAno.current = novo;
-      setIAno(novo);
-      if (movimentoReduzido || de === undefined || ate === undefined) return;
-      const alcancados = predios.filter((p) => {
-        const ano = anoDoAbandono(p);
-        return ano !== null && de < ano && ano <= ate;
-      });
-      if (alcancados.length === 0) return;
-      setPulsos((anteriores) => {
-        const novos = { ...anteriores };
-        for (const p of alcancados) novos[p.id] = (novos[p.id] ?? 0) + 1;
-        return novos;
-      });
-    },
-    [anos, predios, movimentoReduzido],
-  );
+  const [mostrarVistorias, setMostrarVistorias] = useState(false);
+  const [mostrarLicencas, setMostrarLicencas] = useState(false);
+  const [pontoSelecionado, setPontoSelecionado] = useState<string | null>(null);
+  const idTitulo = useId();
 
   const controle = useVistaMapa({
     lado: base.lado,
@@ -184,81 +151,46 @@ export function MapaDosDados({
     },
   });
 
-  const indicador =
-    indicadores.find((i) => i.id === indicadorId) ?? indicadores[0];
-  const ano = anos[iAno] ?? anos.at(-1) ?? 0;
-  const ehTaxa = indicador?.tipo === "taxa";
   const textoIndicador = textos.indicadores[indicadorId];
+  const quebras = dados.quebras[indicadorId];
+  const classes = CLASSES[indicadorId];
+  const classeDe = (v: number) => quebras.filter((q) => v > q).length;
 
-  const formatador = useMemo(
+  const caixaCentro = useMemo(
     () =>
-      new Intl.NumberFormat("pt-BR", {
-        maximumFractionDigits: ehTaxa ? 1 : 0,
-        minimumFractionDigits: ehTaxa ? 1 : 0,
-      }),
-    [ehTaxa],
-  );
-  const formatar = (v: number) => formatador.format(v);
-
-  const estatisticas = useMemo(() => {
-    const valores = indicador?.valores ?? {};
-    const todos = Object.values(valores)
-      .flat()
-      .sort((a, b) => a - b);
-    const quebras = [0.25, 0.5, 0.75].map((p) => quantil(todos, p));
-    const maximo = todos.at(-1) ?? 0;
-    const minimo = todos[0] ?? 0;
-    const mediana = anos.map((_, i) =>
-      quantil(
-        Object.values(valores)
-          .map((s) => s[i] ?? 0)
-          .sort((a, b) => a - b),
-        0.5,
+      caixaDe(
+        base.bairros
+          .filter((b) => bairrosCentro.includes(b.nome))
+          .map((b) => b.caixa),
       ),
-    );
-    return { quebras, maximo, minimo, mediana };
-  }, [indicador, anos]);
-
-  const classeDe = (v: number) =>
-    estatisticas.quebras.filter((q) => v > q).length;
-
-  const valoresAno = useMemo(() => {
-    const resultado: Record<string, number> = {};
-    for (const [nome, s] of Object.entries(indicador?.valores ?? {}))
-      resultado[nome] = s[iAno] ?? 0;
-    return resultado;
-  }, [indicador, iAno]);
+    [base, bairrosCentro],
+  );
 
   const ordenados = useMemo(
-    () => Object.entries(valoresAno).sort(([, a], [, b]) => b - a),
-    [valoresAno],
+    () =>
+      base.bairros
+        .map((b) => [b.nome, valorDe(dados.bairros[b.nome], indicadorId)])
+        .filter((par): par is [string, number] => par[1] !== null)
+        .sort(([, a], [, b]) => b - a),
+    [base, dados, indicadorId],
   );
+  const semDado = base.bairros.length - ordenados.length;
   const posicaoDe = (nome: string) =>
     ordenados.findIndex(([n]) => n === nome) + 1;
 
   const preenchimentos = useMemo(() => {
     const resultado: Record<string, string> = {};
-    if (!ehTaxa) return resultado;
-    for (const [nome, v] of Object.entries(valoresAno))
+    for (const [nome, v] of ordenados)
       resultado[nome] =
-        CLASSES[estatisticas.quebras.filter((q) => v > q).length]?.fill ?? "";
+        CLASSES[indicadorId][quebras.filter((q) => v > q).length]?.fill ?? "";
     return resultado;
-  }, [ehTaxa, valoresAno, estatisticas]);
-
-  const circulos = useMemo(() => {
-    if (ehTaxa) return null;
-    const resultado: Record<string, number> = {};
-    for (const [nome, v] of Object.entries(valoresAno))
-      resultado[nome] =
-        estatisticas.maximo > 0 ? Math.sqrt(v / estatisticas.maximo) : 0;
-    return resultado;
-  }, [ehTaxa, valoresAno, estatisticas]);
+  }, [ordenados, indicadorId, quebras]);
 
   useEffect(() => {
     function aoTeclar(evento: KeyboardEvent) {
       if (evento.key !== "Escape") return;
       setBairroSelecionado(null);
-      setPredioSelecionado(null);
+      setPontoSelecionado(null);
     }
     window.addEventListener("keydown", aoTeclar);
     return () => {
@@ -268,11 +200,11 @@ export function MapaDosDados({
 
   function fecharCartao() {
     setBairroSelecionado(null);
-    setPredioSelecionado(null);
+    setPontoSelecionado(null);
   }
 
   function selecionarBairro(nome: string, enquadrar = true) {
-    setPredioSelecionado(null);
+    setPontoSelecionado(null);
     if (nome === bairroSelecionado && !enquadrar) {
       setBairroSelecionado(null);
       return;
@@ -283,129 +215,204 @@ export function MapaDosDados({
       controle.enquadrar(bairro.caixa, 0.45, K_ENQUADRAMENTO);
   }
 
-  function selecionarPredio(id: string) {
+  function selecionarPonto(id: string) {
     setBairroSelecionado(null);
-    setPredioSelecionado(id === predioSelecionado ? null : id);
+    setPontoSelecionado(id === pontoSelecionado ? null : id);
   }
 
-  // As listas ficam abaixo do mapa: sem levar o leitor até ele, o cartão abriria fora da tela. O foco vai
-  // junto, para o teclado não ficar no botão lá embaixo.
-  function mostrarNoMapa(selecionar: () => void) {
-    selecionar();
-    setPedidoFoco((n) => n + 1);
-    refMapa.current?.scrollIntoView({
-      behavior: movimentoReduzido ? "auto" : "smooth",
-      block: "start",
-    });
+  function verCentro() {
+    controle.enquadrar(caixaCentro, 0.85, K_ENQUADRAMENTO);
   }
 
-  const rotuloPredio = (p: Predio) =>
-    `${p.nome}, ${textos.situacoes[p.situacao]}`;
-  const posicaoTexto = (nome: string) =>
-    `${textos.posicao} ${String(posicaoDe(nome))} ${textos.de} ${String(ordenados.length)}`;
+  function alternarCamada(
+    ligada: boolean,
+    mudar: (nova: boolean) => void,
+    prefixo: string,
+  ) {
+    mudar(!ligada);
+    if (ligada && pontoSelecionado?.startsWith(prefixo))
+      setPontoSelecionado(null);
+    if (!ligada && controle.vista.k < K_CAMADAS) verCentro();
+  }
 
-  const classesLegenda = ehTaxa
-    ? CLASSES.map((c, i) => {
-        const de = i === 0 ? estatisticas.minimo : estatisticas.quebras[i - 1];
-        const ate =
-          i === CLASSES.length - 1
-            ? estatisticas.maximo
-            : estatisticas.quebras[i];
-        return {
-          rotulo: `${formatar(de ?? 0)} – ${formatar(ate ?? 0)}`,
-          classe: c.bg,
-          quantidade: ordenados.filter(([, v]) => classeDe(v) === i).length,
-        };
-      })
-    : undefined;
+  const maiorTotal = Math.max(1, ...dados.vistorias.map((v) => v.total));
+  const diametroDe = (total: number) =>
+    DIAMETRO_MAXIMO_PX * Math.sqrt(total / maiorTotal);
 
-  const circulosLegenda = ehTaxa
-    ? undefined
-    : [1, 0.25, 0.04].map((fracao) => ({
-        rotulo: formatar(Math.round(estatisticas.maximo * fracao)),
-        raio: Math.sqrt(fracao),
-      }));
+  const pontos: PontoMapa[] = [
+    ...(mostrarVistorias
+      ? dados.vistorias.map((v) => ({
+          id: v.id,
+          situacao: "vistoria" as const,
+          rotulo: textos.rotuloPonto.vistoria(v.rua, v.total),
+          x: v.x,
+          y: v.y,
+          diametro: diametroDe(v.total),
+        }))
+      : []),
+    ...(mostrarLicencas
+      ? dados.licencas.map((l) => ({
+          id: l.id,
+          situacao: situacaoLote(l),
+          rotulo: textos.rotuloPonto.licenca(
+            l.rua,
+            textos.situacoes[situacaoLote(l)],
+            mesAno(l.processos.at(-1)?.data ?? ""),
+          ),
+          x: l.x,
+          y: l.y,
+        }))
+      : []),
+    ...historias.map((h) => ({
+      id: h.id,
+      situacao: "historia" as const,
+      rotulo: textos.rotuloPonto.historia(h.nome),
+      x: h.x,
+      y: h.y,
+    })),
+  ];
 
-  const maiorDoAno = ordenados[0]?.[1] ?? 0;
+  const classesLegenda = classes.map((c, i) => {
+    const naClasse = ordenados
+      .map(([, v]) => v)
+      .filter((v) => classeDe(v) === i);
+    const de = Math.min(...naClasse);
+    const ate = Math.max(...naClasse);
+    return {
+      rotulo: naClasse.length
+        ? textos.faixa(formatar(indicadorId, de), formatar(indicadorId, ate))
+        : "",
+      classe: c.bg,
+      quantidade: naClasse.length,
+    };
+  });
+
+  const circulosLegenda = [maiorTotal, Math.round(maiorTotal / 4), 1].map(
+    (total) => ({
+      rotulo: inteiro.format(total),
+      raio: Math.sqrt(total / maiorTotal),
+    }),
+  );
+
+  const maiorDoRanking = Math.max(0, ordenados[0]?.[1] ?? 0);
   const ranking = ordenados.slice(0, TAMANHO_RANKING).map(([nome, v]) => ({
     nome,
-    valor: formatar(v),
-    proporcao: maiorDoAno > 0 ? v / maiorDoAno : 0,
-    classe: ehTaxa ? (CLASSES[classeDe(v)]?.bg ?? "") : COR_CIRCULO,
+    valor: formatar(indicadorId, v),
+    proporcao: maiorDoRanking > 0 ? Math.max(0, v) / maiorDoRanking : 0,
+    classe: classes[classeDe(v)]?.bg ?? "",
   }));
 
-  const predio = predios.find((p) => p.id === predioSelecionado);
+  const itensLegenda: { situacao: SituacaoPonto; rotulo: string }[] = [
+    { situacao: "historia", rotulo: textos.situacoes.historia },
+    ...(mostrarVistorias
+      ? [{ situacao: "vistoria" as const, rotulo: textos.situacoes.vistoria }]
+      : []),
+    ...(mostrarLicencas
+      ? (["emObra", "reformado"] as const).map((situacao) => ({
+          situacao,
+          rotulo: textos.situacoes[situacao],
+        }))
+      : []),
+  ];
+
   const bairro = base.bairros.find((b) => b.nome === bairroSelecionado);
-  const serieBairro = bairro ? indicador?.valores[bairro.nome] : undefined;
+  const vistoria = dados.vistorias.find((v) => v.id === pontoSelecionado);
+  const lote = dados.licencas.find((l) => l.id === pontoSelecionado);
+  const historia = historias.find((h) => h.id === pontoSelecionado);
 
   let cartao: CartaoMapa | null = null;
-  const pontoPredio = predio ? base.pontos[predio.id] : undefined;
-  if (predio && pontoPredio) {
-    cartao = {
-      chave: `predio-${predio.id}`,
-      ancora: pontoPredio,
-      rotulo: predio.nome,
-      conteudo: (
-        <FichaPredio
-          id="ficha-predio"
-          aviso={textos.aviso}
-          nome={predio.nome}
-          situacao={predio.situacao}
-          rotuloSituacao={textos.situacoes[predio.situacao]}
-          campos={campos(predio, textos)}
-          rotuloMemoria={textos.campos.memoria}
-          memoria={predio.memoria}
-          notas={notas(predio, textos)}
-        />
-      ),
-    };
-  } else if (bairro && serieBairro) {
-    const subtituloCartao = `${textoIndicador.nome} · ${posicaoTexto(bairro.nome)}`;
-    const unidadeEAno = `${textoIndicador.unidade} · ${String(ano)}`;
+  if (bairro) {
+    const indicadores = dados.bairros[bairro.nome];
+    const valor = valorDe(indicadores, indicadorId);
     cartao = {
       chave: `bairro-${bairro.nome}`,
       ancora: bairro.centro,
       rotulo: bairro.nome,
       conteudo: (
         <div className="p-espaco-5 font-public-sans">
-          <AvisoDadosFicticios texto={textos.aviso} />
-          <h3 className="mt-espaco-3 pr-espaco-6 font-newsreader text-28 leading-none font-semibold">
+          <h2 className="pr-espaco-6 font-newsreader text-28 leading-none font-semibold">
             {bairro.nome}
-          </h3>
+          </h2>
           <p className="mt-espaco-2 text-14 leading-apuracao text-texto-suave">
-            {subtituloCartao}
+            {valor === null
+              ? textoIndicador.nome
+              : textos.comPosicao(
+                  textoIndicador.nome,
+                  textos.posicao(posicaoDe(bairro.nome), ordenados.length),
+                )}
           </p>
-          <p className="mt-espaco-3 text-15 leading-texto">
+          <p className={`mt-espaco-3 ${TEXTO_CARTAO}`}>
             <span className="font-ibm-plex-mono text-40 leading-none font-semibold text-ferrugem-600 tabular-nums">
-              {formatar(serieBairro[iAno] ?? 0)}
+              {valor === null ? textos.semDado : formatar(indicadorId, valor)}
             </span>{" "}
-            {unidadeEAno}
+            {valor === null ? null : textoIndicador.unidade}
           </p>
-          <div className="mt-espaco-4">
-            <GraficoSerie
-              titulo={textos.serieTitulo}
-              rotuloSerie={bairro.nome}
-              rotuloReferencia={textos.medianaRecife}
-              anos={anos}
-              valores={serieBairro}
-              referencia={estatisticas.mediana}
-              maximo={estatisticas.maximo}
-              anoAtual={ano}
-              formatar={formatar}
-            />
-          </div>
+          <IndicadoresCartao
+            indicadorId={indicadorId}
+            indicadores={indicadores}
+            textos={textos}
+          />
+          <p className={`mt-espaco-3 ${TEXTO_CARTAO}`}>
+            {textoIndicador.descricao}
+          </p>
+          <p className={`mt-espaco-2 ${NOTA}`}>{textoIndicador.referencia}</p>
+        </div>
+      ),
+    };
+  } else if (vistoria) {
+    cartao = {
+      chave: vistoria.id,
+      ancora: vistoria,
+      rotulo: vistoria.rua,
+      conteudo: <CartaoVistoria vistoria={vistoria} textos={textos} />,
+    };
+  } else if (lote) {
+    cartao = {
+      chave: lote.id,
+      ancora: lote,
+      rotulo: lote.rua,
+      conteudo: <CartaoLote lote={lote} textos={textos} />,
+    };
+  } else if (historia) {
+    cartao = {
+      chave: historia.id,
+      ancora: historia,
+      rotulo: historia.nome,
+      conteudo: (
+        <div className="flex flex-col items-start gap-espaco-3 p-espaco-5 font-public-sans">
+          <h2 className="pr-espaco-6 font-newsreader text-28 leading-none font-semibold">
+            {historia.nome}
+          </h2>
+          <p className={NOTA}>
+            {textos.historia.localizacao(historia.logradouro)}
+          </p>
+          <Botao
+            rotulo={textos.historia.lerHistoria}
+            tema="B"
+            tamanho="tablet"
+            rota={historia.rota}
+            transicaoDePagina
+          />
         </div>
       ),
     };
   }
 
-  const nomeIndicadorLista = `${textoIndicador.nome}.`;
-  const ordemLista = `${textos.listaBairros.ordem} ${String(ano)}.`;
+  const periodoVistorias = textos.periodo(
+    mesAno(dados.periodos.vistorias.de),
+    mesAno(dados.periodos.vistorias.ate),
+  );
+  const periodoLicencas = textos.periodo(
+    mesAno(dados.periodos.licencas.de),
+    mesAno(dados.periodos.licencas.ate),
+  );
 
   return (
-    <section id="mapa-dos-dados">
+    <section id="mapa-dos-dados" aria-labelledby={idTitulo}>
+      <h2 id={idTitulo} className="sr-only">
+        {textos.titulo}
+      </h2>
       <Container className="flex flex-col items-start gap-espaco-4 pt-espaco-6 pb-espaco-7 md:pt-espaco-7 md:pb-espaco-8">
-        <AvisoDadosFicticios texto={textos.aviso} className="md:text-14" />
         <p className="max-w-2xl font-public-sans text-16 leading-5.75 font-medium tracking-texto md:text-18 md:leading-6.5">
           {textos.introducao}
         </p>
@@ -416,47 +423,49 @@ export function MapaDosDados({
           {textos.regraCodificacao}
         </p>
         <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
-          {textos.siglas}
+          {textos.metodologia(periodoVistorias, periodoLicencas)}
+        </p>
+        <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
+          {textos.fontes}
         </p>
       </Container>
-      {/* Painéis e mapa ficam claros: a rampa do coroplético foi validada sobre o branco. */}
-      <div ref={refMapa} data-tema="c" className="h-dvh w-full text-texto">
+      {/* Painéis e mapa ficam claros: as rampas do coroplético foram validadas sobre o branco. */}
+      <div data-tema="c" className="h-dvh w-full text-texto">
         <MapaInterativo
           base={base}
           controle={controle}
           preenchimentos={preenchimentos}
-          circulos={circulos}
           bairroSelecionado={bairroSelecionado}
           bairroRealcado={bairroRealcado}
           onRealcar={setBairroRealcado}
-          dica={(nome) => (
-            <>
-              <strong className="block font-newsreader text-18 leading-none font-semibold">
-                {nome}
-              </strong>
-              <span className="block">
-                {formatar(valoresAno[nome] ?? 0)} {textoIndicador.unidade}
-              </span>
-              <span className="block text-texto-suave">
-                {posicaoTexto(nome)}
-              </span>
-            </>
-          )}
-          pontos={
-            mostrarPredios
-              ? predios.map((p) => ({
-                  id: p.id,
-                  situacao: p.situacao,
-                  rotulo: rotuloPredio(p),
-                  pulso: pulsos[p.id] ?? 0,
-                }))
-              : []
-          }
-          predioSelecionado={predioSelecionado}
-          onSelecionarPredio={selecionarPredio}
+          dica={(nome) => {
+            const v = valorDe(dados.bairros[nome], indicadorId);
+            return (
+              <>
+                <strong className="block font-newsreader text-18 leading-none font-semibold">
+                  {nome}
+                </strong>
+                <span className="block">
+                  {v === null
+                    ? textos.semDado
+                    : textos.valorComUnidade(
+                        formatar(indicadorId, v),
+                        textoIndicador.unidade,
+                      )}
+                </span>
+                {v === null ? null : (
+                  <span className="block text-texto-suave">
+                    {textos.posicao(posicaoDe(nome), ordenados.length)}
+                  </span>
+                )}
+              </>
+            );
+          }}
+          pontos={pontos}
+          pontoSelecionado={pontoSelecionado}
+          onSelecionarPonto={selecionarPonto}
           cartao={cartao}
           onFecharCartao={fecharCartao}
-          pedidoFoco={pedidoFoco}
           rotulo={textos.rotuloMapa}
           textos={{
             ...textos.zoom,
@@ -469,42 +478,66 @@ export function MapaDosDados({
             data-sobreposicao
             className={`${PAINEL} top-espaco-3 right-espaco-3 left-espaco-3 md:right-auto md:w-md`}
           >
-            <AvisoDadosFicticios texto={textos.aviso} />
-            {/* Sem min-w-0, o fieldset cresce até caber os três filtros e vaza do painel a 320px. */}
-            <fieldset className="mt-espaco-3 min-w-0">
+            {/* Sem min-w-0, o fieldset cresce até caber os filtros e vaza do painel a 320px. No Mobile cada linha rola
+                na horizontal, para os controles não cobrirem o mapa. */}
+            <fieldset className="min-w-0">
               <legend className="sr-only">{textos.rotuloIndicadores}</legend>
-              <div className="-mx-espaco-1 flex gap-espaco-2 overflow-x-auto px-espaco-1 pb-espaco-1 md:flex-wrap">
-                {indicadores.map((i) => (
-                  <div key={i.id} className="shrink-0">
+              <div className={LINHA_CONTROLES}>
+                {INDICADORES.map((id) => (
+                  <div key={id} className="shrink-0">
                     <Filtro
-                      rotulo={textos.indicadores[i.id].nome}
-                      estado={i.id === indicadorId ? "ativo" : "inativo"}
+                      rotulo={textos.indicadores[id].nome}
+                      estado={id === indicadorId ? "ativo" : "inativo"}
                       onAlternar={() => {
-                        setIndicadorId(i.id);
+                        setIndicadorId(id);
                       }}
                     />
                   </div>
                 ))}
               </div>
             </fieldset>
-            <div className="mt-espaco-2 flex items-end gap-espaco-3">
-              <LinhaDoTempo
-                anos={anos}
-                indice={iAno}
-                onMudar={mudarAno}
-                rotuloAno={textos.rotuloAno}
-                rotuloTocar={textos.tocar}
-                rotuloPausar={textos.pausar}
-              />
-              <Filtro
-                rotulo={textos.mostrarPredios}
-                rotuloAcessivel={textos.rotuloMostrarPredios}
-                estado={mostrarPredios ? "ativo" : "inativo"}
-                onAlternar={() => {
-                  setMostrarPredios(!mostrarPredios);
-                }}
-              />
-            </div>
+            <fieldset className="mt-espaco-1 min-w-0">
+              <legend className="sr-only">{textos.camadas.rotulo}</legend>
+              <div className={`${LINHA_CONTROLES} items-center`}>
+                <div className="shrink-0">
+                  <Filtro
+                    rotulo={textos.camadas.vistorias}
+                    rotuloAcessivel={textos.camadas.rotuloVistorias}
+                    estado={mostrarVistorias ? "ativo" : "inativo"}
+                    onAlternar={() => {
+                      alternarCamada(
+                        mostrarVistorias,
+                        setMostrarVistorias,
+                        "vistoria-",
+                      );
+                    }}
+                  />
+                </div>
+                <div className="shrink-0">
+                  <Filtro
+                    rotulo={textos.camadas.licencas}
+                    rotuloAcessivel={textos.camadas.rotuloLicencas}
+                    estado={mostrarLicencas ? "ativo" : "inativo"}
+                    onAlternar={() => {
+                      alternarCamada(
+                        mostrarLicencas,
+                        setMostrarLicencas,
+                        "licenca-",
+                      );
+                    }}
+                  />
+                </div>
+                <div className="shrink-0">
+                  <Botao
+                    rotulo={textos.verCentro}
+                    tema="A"
+                    tamanho="tablet"
+                    onClick={verCentro}
+                  />
+                </div>
+              </div>
+            </fieldset>
+            <p className={`mt-espaco-2 ${NOTA}`}>{textos.recorte}</p>
           </div>
 
           {/* No Mobile, a moldura termina antes da coluna dos botões de zoom (44px e duas margens de 12px): a 320px a
@@ -519,35 +552,54 @@ export function MapaDosDados({
               <p className="font-newsreader text-20 leading-none font-semibold">
                 {textoIndicador.nome}
               </p>
+              <p className={`mt-espaco-1 ${NOTA}`}>
+                {textoIndicador.referencia}
+              </p>
               <div className="mt-espaco-2">
                 <LegendaIndicador
-                  titulo={
-                    ehTaxa ? textos.legendaClasses : textos.legendaCirculos
-                  }
+                  titulo={textoIndicador.classificacao}
                   sufixoQuantidade={textos.bairrosNaClasse}
-                  total={ordenados.length}
-                  classes={classesLegenda}
-                  circulos={circulosLegenda}
-                  raioMaximoPx={RAIO_MAXIMO_PX}
+                  total={base.bairros.length}
+                  classes={[
+                    ...classesLegenda,
+                    ...(semDado > 0
+                      ? [
+                          {
+                            rotulo: textos.semDado,
+                            classe: "bg-superficie border border-borda",
+                            quantidade: semDado,
+                          },
+                        ]
+                      : []),
+                  ]}
                 />
               </div>
-              {/* A cor é o único sinal da situação no marcador (WCAG 1.4.1): a legenda fica também no Mobile. */}
-              {mostrarPredios && (
-                <div className="mt-espaco-2 text-14 leading-apuracao md:mt-espaco-3">
-                  <p className="sr-only text-texto-suave md:not-sr-only">
-                    {textos.legendaPredios}
+              {/* Forma e cor dos marcadores (WCAG 1.4.1): a legenda fica também no Mobile. */}
+              <div className="mt-espaco-2 text-14 leading-apuracao md:mt-espaco-3">
+                <p className="sr-only text-texto-suave md:not-sr-only">
+                  {textos.legendaPontos}
+                </p>
+                {/* No Mobile a lista quebra na largura que a legenda já tem, em vez de alargar o painel. */}
+                <div className="contain-inline-size md:mt-espaco-1 md:contain-none">
+                  <LegendaSituacao itens={itensLegenda} />
+                </div>
+                {mostrarVistorias && (
+                  <p className="mt-espaco-1 font-public-sans text-12 leading-texto text-texto-suave md:hidden">
+                    {textos.legendaCirculos}
                   </p>
-                  {/* No Mobile a lista quebra na largura que a legenda já tem, em vez de alargar o painel. */}
-                  <div className="contain-inline-size md:mt-espaco-1 md:contain-none">
-                    <LegendaSituacao
-                      itens={SITUACOES.map((situacao) => ({
-                        situacao,
-                        rotulo: textos.situacoes[situacao],
-                      }))}
+                )}
+                {mostrarVistorias && (
+                  <div className="mt-espaco-2 hidden md:block">
+                    <LegendaIndicador
+                      titulo={textos.legendaCirculos}
+                      sufixoQuantidade={textos.bairrosNaClasse}
+                      total={0}
+                      circulos={circulosLegenda}
+                      raioMaximoPx={DIAMETRO_MAXIMO_PX / 2}
                     />
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
 
@@ -557,7 +609,7 @@ export function MapaDosDados({
             className={`${PAINEL} top-espaco-3 right-espaco-3 hidden w-72 lg:block`}
           >
             <RankingBairros
-              titulo={textos.ranking}
+              titulo={textoIndicador.ranking}
               itens={ranking}
               selecionado={bairroSelecionado}
               onSelecionar={selecionarBairro}
@@ -566,83 +618,119 @@ export function MapaDosDados({
           </div>
         </MapaInterativo>
       </div>
-
-      <Container className="flex flex-col gap-espaco-9 py-espaco-8 md:py-espaco-9">
-        <div className="flex flex-col items-start gap-espaco-4">
-          <h2 id="titulo-lista-bairros" className={TITULO_LISTA}>
-            {textos.listaBairros.legenda}
-          </h2>
-          <AvisoDadosFicticios texto={textos.aviso} />
-          <p className="max-w-2xl font-public-sans text-16 leading-5.75 tracking-texto md:text-18 md:leading-6.5">
-            <strong className="font-semibold">{nomeIndicadorLista}</strong>{" "}
-            {textoIndicador.descricao} {ordemLista}
-          </p>
-          <div data-tema="c" className="mt-espaco-2 w-full">
-            <ListaBairros
-              id="lista-bairros"
-              rotuloId="titulo-lista-bairros"
-              anos={anos}
-              iAno={iAno}
-              unidade={textoIndicador.unidade}
-              itens={ordenados.map(([nome]) => {
-                const serieDoBairro = indicador?.valores[nome] ?? [];
-                return {
-                  nome,
-                  valores: serieDoBairro.map(formatar),
-                  proporcoes: serieDoBairro.map((v) =>
-                    estatisticas.maximo > 0 ? v / estatisticas.maximo : 0,
-                  ),
-                  classes: serieDoBairro.map((v) =>
-                    ehTaxa ? (CLASSES[classeDe(v)]?.bg ?? "") : COR_CIRCULO,
-                  ),
-                };
-              })}
-              quantidadeInicial={BAIRROS_NA_LISTA}
-              rotuloMostrarTodos={textos.listaBairros.mostrarTodos}
-              rotuloMostrarMenos={textos.listaBairros.mostrarMenos}
-              selecionado={bairroSelecionado}
-              onVerNoMapa={(nome) => {
-                mostrarNoMapa(() => {
-                  selecionarBairro(nome);
-                });
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col items-start gap-espaco-4">
-          <h2 id="titulo-lista-predios" className={TITULO_LISTA}>
-            {textos.listaPredios.legenda}
-          </h2>
-          <AvisoDadosFicticios texto={textos.aviso} />
-          <ul
-            data-tema="c"
-            aria-labelledby="titulo-lista-predios"
-            className="mt-espaco-2 grid w-full gap-espaco-5 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {predios.map((p) => (
-              <li key={p.id}>
-                <CartaoPredio
-                  nome={p.nome}
-                  situacao={p.situacao}
-                  rotuloSituacao={textos.situacoes[p.situacao]}
-                  rotuloCampoSituacao={textos.campos.situacao}
-                  campos={campos(p, textos)}
-                  notas={notas(p, textos)}
-                  rotuloVerNoMapa={textos.listaPredios.verNoMapa}
-                  selecionado={p.id === predioSelecionado}
-                  onVerNoMapa={() => {
-                    mostrarNoMapa(() => {
-                      setBairroSelecionado(null);
-                      setPredioSelecionado(p.id);
-                    });
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
     </section>
+  );
+}
+
+function IndicadoresCartao({
+  indicadorId,
+  indicadores,
+  textos,
+}: {
+  indicadorId: IdIndicador;
+  indicadores: IndicadoresBairro | undefined;
+  textos: TextosMapa;
+}) {
+  if (!indicadores) return null;
+  const { domParticulares, domVagos, pop2010, pop2022 } = indicadores;
+  if (indicadorId === "vagos")
+    return domVagos === null || domParticulares === null ? null : (
+      <p className={`mt-espaco-3 ${TEXTO_CARTAO}`}>
+        {textos.bairro.domicilios(
+          inteiro.format(domVagos),
+          inteiro.format(domParticulares),
+        )}
+      </p>
+    );
+  // Em bairros pequenos a taxa engana sozinha: os números absolutos ficam ao lado.
+  return pop2010 === null || pop2022 === null ? null : (
+    <p className={`mt-espaco-3 ${TEXTO_CARTAO}`}>
+      {textos.bairro.populacao(
+        inteiro.format(pop2010),
+        inteiro.format(pop2022),
+        inteiroComSinal.format(pop2022 - pop2010),
+      )}
+    </p>
+  );
+}
+
+function CartaoVistoria({
+  vistoria,
+  textos,
+}: {
+  vistoria: RuaVistoriada;
+  textos: TextosMapa;
+}) {
+  const graus = [
+    { rotulo: textos.vistoria.r3, total: vistoria.r3 },
+    { rotulo: textos.vistoria.r4, total: vistoria.r4 },
+    { rotulo: textos.vistoria.desabamento, total: vistoria.desabamentos },
+  ].filter((g) => g.total > 0);
+  return (
+    <div className="p-espaco-5 font-public-sans">
+      <h2 className="pr-espaco-6 font-newsreader text-28 leading-none font-semibold">
+        {vistoria.rua}
+      </h2>
+      <p className="mt-espaco-2 text-14 leading-apuracao text-texto-suave">
+        {vistoria.bairro}
+      </p>
+      <p className="mt-espaco-3 font-ibm-plex-mono text-18 leading-6.5 font-semibold text-ferrugem-600">
+        {textos.vistoria.titulo(vistoria.total)}
+      </p>
+      <h3 className={`mt-espaco-3 ${NOTA}`}>{textos.vistoria.graus}</h3>
+      <dl className={`mt-espaco-1 ${TEXTO_CARTAO}`}>
+        {graus.map((g) => (
+          <div key={g.rotulo} className="flex justify-between gap-espaco-3">
+            <dt>{g.rotulo}</dt>
+            <dd className="tabular-nums">{inteiro.format(g.total)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className={`mt-espaco-1 ${NOTA}`}>{textos.vistoria.escala}</p>
+      <p className={`mt-espaco-3 ${NOTA}`}>
+        {textos.vistoria.datas(
+          mesAno(vistoria.primeira),
+          mesAno(vistoria.ultima),
+        )}
+      </p>
+      <p className={`mt-espaco-3 ${TEXTO_CARTAO}`}>{textos.vistoria.aviso}</p>
+      <p className={`mt-espaco-2 ${NOTA}`}>{textos.vistoria.localizacao}</p>
+    </div>
+  );
+}
+
+function CartaoLote({
+  lote,
+  textos,
+}: {
+  lote: LoteLicenciado;
+  textos: TextosMapa;
+}) {
+  const situacao = situacaoLote(lote);
+  return (
+    <div className="p-espaco-5 font-public-sans">
+      <h2 className="pr-espaco-6 font-newsreader text-28 leading-none font-semibold">
+        {lote.rua}
+      </h2>
+      <p className="mt-espaco-2 text-14 leading-apuracao text-texto-suave">
+        {lote.bairro}
+      </p>
+      <p className="mt-espaco-3 inline-flex items-center gap-espaco-2 bg-papel-200 px-espaco-2 py-espaco-1 text-14 leading-apuracao text-tinta-900">
+        <span aria-hidden className={`size-3.5 ${COR_SITUACAO[situacao]}`} />
+        {textos.situacoes[situacao]}
+      </p>
+      <h3 className={`mt-espaco-4 ${NOTA}`}>{textos.licenca.titulo}</h3>
+      <ul className={`mt-espaco-1 ${TEXTO_CARTAO}`}>
+        {lote.processos.map((p, i) => (
+          <li key={`${p.tipo}-${p.data}-${String(i)}`}>
+            {textos.licenca.processo(
+              textos.processos[p.tipo] ?? p.tipo,
+              diaMesAno(p.data),
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className={`mt-espaco-3 ${TEXTO_CARTAO}`}>{textos.licenca.aviso}</p>
+    </div>
   );
 }

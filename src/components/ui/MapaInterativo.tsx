@@ -4,7 +4,7 @@ import {
   PlusIcon,
   XIcon,
 } from "@phosphor-icons/react";
-import { AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   memo,
   useCallback,
@@ -15,15 +15,19 @@ import {
   type ReactNode,
 } from "react";
 import type { useVistaMapa } from "../../hooks/useVistaMapa";
-import type { BairroBase, BaseMapa, SituacaoPredio } from "../../types/mapa";
+import type { BairroBase, BaseMapa, SituacaoPonto } from "../../types/mapa";
 import { MarcadorPredio } from "./MarcadorPredio";
+import { CURVA_OUT_CUBIC } from "./Revelar";
 
 export interface PontoMapa {
   id: string;
-  situacao: SituacaoPredio;
+  situacao: SituacaoPonto;
   rotulo: string;
-  /** Contador de pulsos do marcador (ver `MarcadorPredio`). */
-  pulso?: number;
+  /** Posição em unidades do viewBox da base. */
+  x: number;
+  y: number;
+  /** Diâmetro do círculo em px na tela (vistorias). */
+  diametro?: number;
 }
 
 export interface CartaoMapa {
@@ -40,15 +44,13 @@ interface MapaInterativoProps {
   controle: ReturnType<typeof useVistaMapa>;
   /** Classe de preenchimento de cada bairro, pelo nome. */
   preenchimentos: Readonly<Record<string, string>>;
-  /** Raio relativo (0 a 1) do círculo de cada bairro; null desliga a camada. */
-  circulos: Readonly<Record<string, number>> | null;
   bairroSelecionado: string | null;
   bairroRealcado: string | null;
   onRealcar: (nome: string | null) => void;
   dica: (nome: string) => ReactNode;
   pontos: readonly PontoMapa[];
-  predioSelecionado: string | null;
-  onSelecionarPredio: (id: string) => void;
+  pontoSelecionado: string | null;
+  onSelecionarPonto: (id: string) => void;
   cartao: CartaoMapa | null;
   onFecharCartao: () => void;
   /** Cada valor novo leva o foco ao cartão aberto, mesmo que ele não tenha trocado. */
@@ -76,8 +78,6 @@ interface Caixa {
 const TRANSICAO = { duration: 0.5, ease: [0.215, 0.61, 0.355, 1] } as const;
 const SEM_TRANSICAO = { duration: 0 } as const;
 const POP = { type: "spring", stiffness: 420, damping: 30 } as const;
-/** Raio, em px na tela, do maior círculo; a legenda usa o mesmo. */
-export const RAIO_MAXIMO_PX = 30;
 const LARGURA_CARTAO = 340;
 const AFASTAMENTO_CARTAO = 28;
 const MARGEM = 16;
@@ -90,7 +90,7 @@ const AREA_MARCADOR_PX = 44;
 // Até aqui o dedo ainda pode estar tocando, e não arrastando.
 const LIMIAR_ARRASTO_PX = 10;
 const DURACAO_DICA_MS = 1800;
-// Rolar a página por cima do mapa é o caminho normal até as listas: a dica não volta a cada giro.
+// Rolar a página por cima do mapa é o caminho normal para passar por ele: a dica não volta a cada giro.
 const INTERVALO_DICA_MS = 8000;
 
 type DicaGesto = "rolagem" | "dedos";
@@ -146,14 +146,13 @@ export function MapaInterativo({
   base,
   controle,
   preenchimentos,
-  circulos,
   bairroSelecionado,
   bairroRealcado,
   onRealcar,
   dica,
   pontos,
-  predioSelecionado,
-  onSelecionarPredio,
+  pontoSelecionado,
+  onSelecionarPonto,
   cartao,
   onFecharCartao,
   pedidoFoco = 0,
@@ -189,6 +188,7 @@ export function MapaInterativo({
   });
   const temporizadorDica = useRef<number | undefined>(undefined);
   const gaveta = tamanho.w < LARGURA_GAVETA;
+  const reduzido = useReducedMotion();
   const aproximado = vista.k > 1;
   const chaveCartao = cartao?.chave ?? null;
   const cartaoAberto = chaveCartao !== null;
@@ -290,7 +290,7 @@ export function MapaInterativo({
     };
   }, [chaveCartao, elemento]);
 
-  // O foco vai ao cartão quando ele abre ou quando o pai pede; quem o abriu (marcador, ranking, "Ver no mapa")
+  // O foco vai ao cartão quando ele abre ou quando o pai pede; quem o abriu (marcador ou ranking)
   // recebe o foco de volta quando ele fecha. O próprio mapa, focado pelo clique num bairro, não: voltar a ele
   // depois de um Esc poria o contorno do teclado em volta do mapa inteiro.
   useEffect(() => {
@@ -344,21 +344,19 @@ export function MapaInterativo({
     y: number,
     porPonteiro: boolean,
   ) {
-    if (porPonteiro && id !== predioSelecionado) {
+    if (porPonteiro && id !== pontoSelecionado) {
       const vizinho = Math.min(
         ...pontos
           .filter((ponto) => ponto.id !== id)
           .map((ponto) => {
-            const posicao = base.pontos[ponto.id];
-            if (!posicao) return Infinity;
-            const outro = noMapa(posicao.x, posicao.y);
+            const outro = noMapa(ponto.x, ponto.y);
             return Math.hypot(outro.x - x, outro.y - y);
           }),
       );
       if (vizinho < AREA_MARCADOR_PX)
         zoomEm(AREA_MARCADOR_PX / Math.max(vizinho, 1), x, y);
     }
-    onSelecionarPredio(id);
+    onSelecionarPonto(id);
   }
 
   const contornos = [bairroRealcado, bairroSelecionado]
@@ -367,13 +365,6 @@ export function MapaInterativo({
     )
     .map((nome) => base.bairros.find((b) => b.nome === nome))
     .filter((b) => b !== undefined);
-
-  const circulosOrdenados = circulos
-    ? base.bairros
-        .map((b) => ({ bairro: b, raio: circulos[b.nome] ?? 0 }))
-        .filter((c) => c.raio > 0)
-        .sort((a, b) => b.raio - a.raio)
-    : [];
 
   let posicaoCartao = { x: 0, y: 0, origem: "0% 50%" };
   if (cartao && !gaveta) {
@@ -455,22 +446,6 @@ export function MapaInterativo({
               preenchimentos={preenchimentos}
             />
             <CamadaAgua agua={base.agua} />
-            {circulosOrdenados.map(({ bairro, raio }) => (
-              <g
-                key={bairro.nome}
-                transform={`translate(${String(bairro.centro.x)} ${String(bairro.centro.y)})`}
-                className="pointer-events-none"
-              >
-                <m.circle
-                  r={RAIO_MAXIMO_PX}
-                  initial={false}
-                  animate={{ scale: escala > 0 ? raio / escala : 0 }}
-                  transition={transicao}
-                  vectorEffect="non-scaling-stroke"
-                  className="fill-dado-abandonado stroke-terra-900 opacity-80"
-                />
-              </g>
-            ))}
             {/* Contorno com halo branco: a classe mais escura da rampa é quase
                 a cor do traço, e sem o halo a seleção some nela. */}
             {contornos.map((bairro) => {
@@ -536,11 +511,9 @@ export function MapaInterativo({
       </div>
 
       {pontos.map((ponto) => {
-        const posicao = base.pontos[ponto.id];
-        if (!posicao) return null;
-        const { x, y } = noMapa(posicao.x, posicao.y);
+        const { x, y } = noMapa(ponto.x, ponto.y);
         const visivel = x >= 0 && x <= tamanho.w && y >= 0 && y <= tamanho.h;
-        const selecionado = ponto.id === predioSelecionado;
+        const selecionado = ponto.id === pontoSelecionado;
         return (
           <m.div
             key={ponto.id}
@@ -556,7 +529,7 @@ export function MapaInterativo({
                 situacao={ponto.situacao}
                 estado={selecionado ? "selecionado" : "padrao"}
                 rotulo={ponto.rotulo}
-                pulso={ponto.pulso}
+                diametro={ponto.diametro}
                 onSelecionar={(porPonteiro) => {
                   selecionarPonto(ponto.id, x, y, porPonteiro);
                 }}
@@ -588,14 +561,16 @@ export function MapaInterativo({
             aria-label={cartao.rotulo}
             tabIndex={-1}
             initial={
-              gaveta
-                ? { opacity: 0, y: 48 }
-                : {
-                    opacity: 0,
-                    scale: 0.85,
-                    x: posicaoCartao.x,
-                    y: posicaoCartao.y,
-                  }
+              reduzido
+                ? false
+                : gaveta
+                  ? { opacity: 0, y: 48 }
+                  : {
+                      opacity: 0,
+                      scale: 0.85,
+                      x: posicaoCartao.x,
+                      y: posicaoCartao.y,
+                    }
             }
             animate={
               gaveta
@@ -635,8 +610,9 @@ export function MapaInterativo({
       {dicaGesto && (
         <m.p
           role="status"
-          initial={{ opacity: 0 }}
+          initial={reduzido ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
+          transition={{ duration: 0.3, ease: CURVA_OUT_CUBIC }}
           className="pointer-events-none absolute inset-x-espaco-4 bottom-espaco-6 z-40 mx-auto w-fit rounded-raio-2 bg-noite-900 px-espaco-4 py-espaco-2 text-center font-public-sans text-15 leading-texto text-noite-100 shadow-elevado"
         >
           {dicaGesto === "rolagem" ? textos.dicaRolagem : textos.dicaDoisDedos}
