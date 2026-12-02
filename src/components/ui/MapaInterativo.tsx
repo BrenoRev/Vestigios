@@ -21,6 +21,8 @@ export interface PontoMapa {
   id: string;
   situacao: SituacaoPredio;
   rotulo: string;
+  /** Contador de pulsos do marcador (ver `MarcadorPredio`). */
+  pulso?: number;
 }
 
 export interface CartaoMapa {
@@ -297,6 +299,7 @@ export function MapaInterativo({
                   ponto.id === predioSelecionado ? "selecionado" : "padrao"
                 }
                 rotulo={ponto.rotulo}
+                pulso={ponto.pulso}
                 onSelecionar={() => {
                   onSelecionarPredio(ponto.id);
                 }}

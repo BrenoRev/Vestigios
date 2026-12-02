@@ -1,3 +1,4 @@
+import { m } from "motion/react";
 import type { SituacaoPredio } from "../../types/mapa";
 
 export type EstadoMarcador = "padrao" | "selecionado";
@@ -6,6 +7,11 @@ interface MarcadorPredioProps {
   situacao: SituacaoPredio;
   estado: EstadoMarcador;
   rotulo: string;
+  /**
+   * Cada valor novo (acima de 0) dispara um pulso: a linha do tempo chegou ao
+   * ano do abandono do prédio. Quem chama não incrementa com movimento reduzido.
+   */
+  pulso?: number;
   onSelecionar: () => void;
 }
 
@@ -14,6 +20,15 @@ export const COR_SITUACAO: Record<SituacaoPredio, string> = {
   reversao: "bg-dado-reversao",
   a_confirmar: "bg-dado-a-confirmar",
 };
+
+const ANEL_SITUACAO: Record<SituacaoPredio, string> = {
+  abandonado: "border-dado-abandonado",
+  reversao: "border-dado-reversao",
+  a_confirmar: "border-dado-a-confirmar",
+};
+
+// Sem Figma (ADR-023, adendo das transições): anel que cresce e some, só scale e opacity.
+const PULSO = { duration: 0.8, ease: [0.215, 0.61, 0.355, 1] } as const;
 
 /**
  * Variantes Padrão e Selecionado do Figma (`2:1084`). A troca é instantânea,
@@ -24,6 +39,7 @@ export function MarcadorPredio({
   situacao,
   estado,
   rotulo,
+  pulso = 0,
   onSelecionar,
 }: MarcadorPredioProps) {
   const cor = COR_SITUACAO[situacao];
@@ -34,8 +50,18 @@ export function MarcadorPredio({
       aria-label={rotulo}
       aria-pressed={estado === "selecionado"}
       onClick={onSelecionar}
-      className="flex size-11 cursor-pointer items-center justify-center rounded-raio-cheio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
+      className="relative flex size-11 cursor-pointer items-center justify-center rounded-raio-cheio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
     >
+      {pulso > 0 ? (
+        <m.span
+          key={pulso}
+          aria-hidden
+          className={`pointer-events-none absolute inset-0 m-auto size-4.5 rounded-raio-cheio border-3 ${ANEL_SITUACAO[situacao]}`}
+          initial={{ scale: 1, opacity: 1 }}
+          animate={{ scale: 3, opacity: 0 }}
+          transition={PULSO}
+        />
+      ) : null}
       {estado === "selecionado" ? (
         <span
           aria-hidden

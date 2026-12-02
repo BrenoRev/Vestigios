@@ -37,9 +37,17 @@
   animation-duration: 300ms;
 }
 
-/* O capítulo 3 é muito mais alto que o topo do mapa: encolhe inteiro dentro dele, em vez de vazar. */
-::view-transition-group(rota-mapa) {
+/*
+ * "Zoom saindo do capítulo": o capítulo 3, muito mais alto que o topo do mapa, encolhe inteiro dentro
+ * dele em vez de vazar, e fica visível por mais tempo que o cartão das histórias para o encolhimento ser lido.
+ */
+::view-transition-group(rota-mapa),
+::view-transition-new(rota-mapa) {
   animation-duration: 600ms;
+}
+
+::view-transition-old(rota-mapa) {
+  animation-duration: 450ms;
 }
 
 ::view-transition-old(rota-mapa),
