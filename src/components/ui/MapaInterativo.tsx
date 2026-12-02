@@ -28,6 +28,8 @@ export interface PontoMapa {
   y: number;
   /** Diâmetro do círculo em px na tela (vistorias). */
   diametro?: number;
+  /** Deslocamento horizontal em px na tela, para dois pontos do mesmo lugar não se cobrirem. */
+  deslocamento?: number;
 }
 
 export interface CartaoMapa {
@@ -511,7 +513,9 @@ export function MapaInterativo({
       </div>
 
       {pontos.map((ponto) => {
-        const { x, y } = noMapa(ponto.x, ponto.y);
+        const naTela = noMapa(ponto.x, ponto.y);
+        const x = naTela.x + (ponto.deslocamento ?? 0);
+        const y = naTela.y;
         const visivel = x >= 0 && x <= tamanho.w && y >= 0 && y <= tamanho.h;
         const selecionado = ponto.id === pontoSelecionado;
         return (

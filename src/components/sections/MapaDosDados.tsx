@@ -1,3 +1,4 @@
+import { CaretDownIcon } from "@phosphor-icons/react";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useVistaMapa } from "../../hooks/useVistaMapa";
 import type {
@@ -5,7 +6,7 @@ import type {
   DadosMapa,
   IdIndicador,
   IndicadoresBairro,
-  LoteLicenciado,
+  RuaLicenciada,
   PontoProjetado,
   RuaVistoriada,
   SituacaoPonto,
@@ -70,6 +71,7 @@ const K_ENQUADRAMENTO = 6;
 const K_CAMADAS = 2;
 // O círculo da rua com mais vistorias tem a área de toque; a área dos outros é proporcional.
 const DIAMETRO_MAXIMO_PX = 44;
+const AREA_TOQUE_PX = 44;
 const CAIXA_PAINEL =
   "rounded-raio-2 bg-superficie p-espaco-4 font-public-sans shadow-elevado";
 const PAINEL = `absolute z-10 ${CAIXA_PAINEL}`;
@@ -108,7 +110,7 @@ function diaMesAno(data: string) {
   return dia && mes ? `${dia}/${mes}/${ano ?? ""}` : mesAno(data);
 }
 
-const situacaoLote = (lote: LoteLicenciado): SituacaoPonto =>
+const situacaoLote = (lote: RuaLicenciada): SituacaoPonto =>
   lote.situacao === "reformado" ? "reformado" : "emObra";
 
 const valorDe = (b: IndicadoresBairro | undefined, id: IdIndicador) =>
@@ -139,6 +141,8 @@ export function MapaDosDados({
   const [mostrarLicencas, setMostrarLicencas] = useState(false);
   const [pontoSelecionado, setPontoSelecionado] = useState<string | null>(null);
   const idTitulo = useId();
+  const idRanking = useId();
+  const [rankingAberto, setRankingAberto] = useState(false);
 
   const controle = useVistaMapa({
     lado: base.lado,
@@ -239,6 +243,21 @@ export function MapaDosDados({
   const diametroDe = (total: number) =>
     DIAMETRO_MAXIMO_PX * Math.sqrt(total / maiorTotal);
 
+  // Alvará e habite-se da mesma rua caem no mesmo ponto: cada um vai meia área de toque para um lado.
+  const lugaresComAsDuas = new Set(
+    dados.licencas
+      .filter((l) =>
+        dados.licencas.some(
+          (o) => o.x === l.x && o.y === l.y && o.situacao !== l.situacao,
+        ),
+      )
+      .map((l) => `${String(l.x)},${String(l.y)}`),
+  );
+  const deslocamentoLicenca = (l: RuaLicenciada) =>
+    lugaresComAsDuas.has(`${String(l.x)},${String(l.y)}`)
+      ? (situacaoLote(l) === "emObra" ? -1 : 1) * (AREA_TOQUE_PX / 2)
+      : 0;
+
   const pontos: PontoMapa[] = [
     ...(mostrarVistorias
       ? dados.vistorias.map((v) => ({
@@ -257,10 +276,11 @@ export function MapaDosDados({
           rotulo: textos.rotuloPonto.licenca(
             l.rua,
             textos.situacoes[situacaoLote(l)],
-            mesAno(l.processos.at(-1)?.data ?? ""),
+            l.lotes,
           ),
           x: l.x,
           y: l.y,
+          deslocamento: deslocamentoLicenca(l),
         }))
       : []),
     ...historias.map((h) => ({
@@ -600,6 +620,35 @@ export function MapaDosDados({
                   </div>
                 )}
               </div>
+              {/* Abaixo do lg o ranking não cabe como painel próprio: fica recolhido na legenda, para o leitor de
+                  tela e o teclado chegarem aos valores sem o mapa. */}
+              <div className="mt-espaco-2 lg:hidden">
+                <button
+                  type="button"
+                  aria-expanded={rankingAberto}
+                  aria-controls={idRanking}
+                  onClick={() => {
+                    setRankingAberto(!rankingAberto);
+                  }}
+                  className="flex min-h-11 items-center gap-espaco-2 font-public-sans text-14 leading-apuracao font-semibold text-texto decoration-from-font hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
+                >
+                  <CaretDownIcon
+                    aria-hidden
+                    size={14}
+                    className={rankingAberto ? "rotate-180" : ""}
+                  />
+                  {textos.verRanking}
+                </button>
+                <div id={idRanking} hidden={!rankingAberto}>
+                  <RankingBairros
+                    titulo={textoIndicador.ranking}
+                    itens={ranking}
+                    selecionado={bairroSelecionado}
+                    onSelecionar={selecionarBairro}
+                    onRealcar={setBairroRealcado}
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -699,11 +748,26 @@ function CartaoVistoria({
   );
 }
 
+// Subunidades de um mesmo prédio recebem o mesmo processo no mesmo dia: uma linha com a contagem.
+function agruparProcessos(processos: RuaLicenciada["processos"]) {
+  const grupos = new Map<
+    string,
+    { tipo: string; data: string; quantidade: number }
+  >();
+  for (const p of processos) {
+    const chave = `${p.tipo}|${p.data}`;
+    const grupo = grupos.get(chave) ?? { ...p, quantidade: 0 };
+    grupo.quantidade++;
+    grupos.set(chave, grupo);
+  }
+  return [...grupos.values()];
+}
+
 function CartaoLote({
   lote,
   textos,
 }: {
-  lote: LoteLicenciado;
+  lote: RuaLicenciada;
   textos: TextosMapa;
 }) {
   const situacao = situacaoLote(lote);
@@ -719,18 +783,23 @@ function CartaoLote({
         <span aria-hidden className={`size-3.5 ${COR_SITUACAO[situacao]}`} />
         {textos.situacoes[situacao]}
       </p>
+      <p className="mt-espaco-3 font-ibm-plex-mono text-18 leading-6.5 font-semibold text-ferrugem-600">
+        {textos.licenca.lotes(lote.lotes)}
+      </p>
       <h3 className={`mt-espaco-4 ${NOTA}`}>{textos.licenca.titulo}</h3>
       <ul className={`mt-espaco-1 ${TEXTO_CARTAO}`}>
-        {lote.processos.map((p, i) => (
-          <li key={`${p.tipo}-${p.data}-${String(i)}`}>
+        {agruparProcessos(lote.processos).map((p) => (
+          <li key={`${p.tipo}-${p.data}`}>
             {textos.licenca.processo(
               textos.processos[p.tipo] ?? p.tipo,
               diaMesAno(p.data),
+              p.quantidade,
             )}
           </li>
         ))}
       </ul>
       <p className={`mt-espaco-3 ${TEXTO_CARTAO}`}>{textos.licenca.aviso}</p>
+      <p className={`mt-espaco-2 ${NOTA}`}>{textos.licenca.localizacao}</p>
     </div>
   );
 }

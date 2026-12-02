@@ -69,12 +69,14 @@ export interface RuaVistoriada extends PontoProjetado {
 }
 
 /** Processos de licenciamento de um lote, sem o número do endereço. */
-export interface LoteLicenciado extends PontoProjetado {
+/** Lotes licenciados de uma rua com a mesma situação, no meio da rua: o lote não é publicado. */
+export interface RuaLicenciada extends PontoProjetado {
   id: string;
   rua: string;
   bairro: string;
-  /** Situação do processo mais recente: alvará (em obra) ou habite-se e aceite-se (reformado). */
+  /** Situação do processo mais recente de cada lote: alvará (em obra) ou habite-se e aceite-se (reformado). */
   situacao: string;
+  lotes: number;
   /** Do mais antigo ao mais recente; `tipo` é a chave de `TextosMapa.processos`. */
   processos: readonly { tipo: string; data: string }[];
 }
@@ -85,7 +87,7 @@ export interface DadosMapa {
   /** Limites superiores das classes de cada indicador, em ordem crescente. */
   quebras: Readonly<Record<IdIndicador, readonly number[]>>;
   vistorias: readonly RuaVistoriada[];
-  licencas: readonly LoteLicenciado[];
+  licencas: readonly RuaLicenciada[];
   periodos: Readonly<
     Record<"vistorias" | "licencas", { de: string; ate: string }>
   >;
@@ -145,6 +147,8 @@ export interface TextosMapa {
   /** Avisos sobre o mapa quando o gesto rola a página em vez de mexer no mapa. */
   dicas: { rolagem: string; rolagemMac: string; doisDedos: string };
   legendaPontos: string;
+  /** Botão que abre o ranking abaixo do Desktop. */
+  verRanking: string;
   legendaCirculos: string;
   bairrosNaClasse: string;
   semDado: string;
@@ -170,9 +174,11 @@ export interface TextosMapa {
     localizacao: string;
   };
   licenca: {
+    lotes: (lotes: number) => string;
     titulo: string;
-    processo: (tipo: string, data: string) => string;
+    processo: (tipo: string, data: string, quantidade: number) => string;
     aviso: string;
+    localizacao: string;
   };
   processos: Readonly<Record<string, string>>;
   historia: {
@@ -181,7 +187,7 @@ export interface TextosMapa {
   };
   rotuloPonto: {
     vistoria: (rua: string, total: number) => string;
-    licenca: (rua: string, situacao: string, data: string) => string;
+    licenca: (rua: string, situacao: string, lotes: number) => string;
     historia: (nome: string) => string;
   };
 }

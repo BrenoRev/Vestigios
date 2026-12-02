@@ -85,6 +85,7 @@ export const textosMapa: Provisorio<TextosMapa> = provisorio(
       doisDedos: "Use dois dedos para mover o mapa",
     },
     legendaPontos: "Marcadores",
+    verRanking: "Os cinco bairros de maior valor",
     legendaCirculos: "Área do círculo proporcional ao número de vistorias",
     bairrosNaClasse: "bairros",
     semDado: "Sem dado",
@@ -113,10 +114,16 @@ export const textosMapa: Provisorio<TextosMapa> = provisorio(
       localizacao: "Localização: meio da rua, não o prédio.",
     },
     licenca: {
-      titulo: "Processos de licenciamento neste lote",
-      processo: (tipo, data) => `${tipo} · ${data}`,
+      lotes: (lotes) =>
+        `${plural(lotes, "imóvel licenciado", "imóveis licenciados")} nesta rua`,
+      titulo: "Processos de licenciamento",
+      processo: (tipo, data, quantidade) =>
+        quantidade > 1
+          ? `${tipo} · ${data} · ${String(quantidade)} imóveis`
+          : `${tipo} · ${data}`,
       aviso:
         "Alvará é uma autorização e não prova que a obra aconteceu. O habite-se também vale para construção nova. Só entram processos digitais.",
+      localizacao: "Localização: meio da rua, não os imóveis.",
     },
     processos: {
       alvaraInicial: "Alvará de construção",
@@ -134,8 +141,8 @@ export const textosMapa: Provisorio<TextosMapa> = provisorio(
     rotuloPonto: {
       vistoria: (rua, total) =>
         `${rua}: ${plural(total, "vistoria", "vistorias")} de risco, 2020–2024`,
-      licenca: (rua, situacao, data) =>
-        `${rua}: ${situacao}, último processo em ${data}`,
+      licenca: (rua, situacao, lotes) =>
+        `${rua}: ${situacao}, ${plural(lotes, "imóvel", "imóveis")}`,
       historia: (nome) => nome,
     },
   },
