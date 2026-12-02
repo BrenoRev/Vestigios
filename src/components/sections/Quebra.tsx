@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { ConteudoQuebra } from "../../types/pagina-inicial";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
 import { Paralaxe } from "../ui/Paralaxe";
@@ -9,7 +10,6 @@ interface QuebraProps {
 
 export function Quebra({ conteudo }: QuebraProps) {
   const { estrofes, papel, papelVertical, poste } = conteudo;
-  const texto = estrofes.map((versos) => versos.join("\n")).join("\n\n");
 
   return (
     // No Desktop o frame não recorta: o papel sobe 20px sobre o capítulo anterior.
@@ -46,7 +46,25 @@ export function Quebra({ conteudo }: QuebraProps) {
         </Paralaxe>
         <div className="relative ml-17.75 flex h-141.75 w-56.5 items-center md:ml-48.75 md:h-123.25 md:w-auto md:items-start lg:ml-48">
           <p className="text-center font-newsreader text-16 leading-citacao font-medium tracking-titulo whitespace-pre-line text-tinta-600 md:text-left md:text-20">
-            {texto}
+            {/* Um verso por bloco, para cada um entrar quando o leitor chega nele; o <br> entre
+                estrofes ocupa uma linha, como a linha em branco do texto corrido. */}
+            {estrofes.map((versos, estrofe) => (
+              <Fragment key={estrofe}>
+                {estrofe > 0 ? <br /> : null}
+                {versos.map((verso, indice) => (
+                  <Revelar
+                    key={indice}
+                    como="span"
+                    ordem={indice}
+                    subida={12}
+                    naLinhaDeLeitura
+                    className="block"
+                  >
+                    {verso}
+                  </Revelar>
+                ))}
+              </Fragment>
+            ))}
           </p>
         </div>
       </div>
