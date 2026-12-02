@@ -3,12 +3,11 @@ import type { TextosMapa } from "../types/mapa";
 
 /*
  * Rótulos de interface do mapa. Não são dados, mas também não foram
- * confirmados pelo Jornalismo nem estão no Figma (exceto "Mapa dos Dados", do
- * menu do Figma, e as situações do Marcador de prédio). Os dados do mapa são
- * fictícios e ficam em src/prototipo/ (ADR-021).
+ * confirmados pelo Jornalismo nem vêm do protótipo, salvo o título e os nomes
+ * das situações. Os dados do mapa são fictícios e ficam em src/prototipo/.
  */
 
-/** O Figma não desenha o mapa: a trilha segue a das histórias e parte do capítulo 3, onde fica o botão "Destroço em Dados". */
+/** A trilha segue a das histórias e parte do capítulo 3, onde fica o botão que abre o mapa. */
 export const cabecalhoMapa: ConteudoCabecalhoHistoria = {
   rotuloRetornar: "Voltar para o capítulo 3 da página principal",
   caminho: "Vestígios / 03 O que está por trás das ruínas ",

@@ -2,7 +2,7 @@ import type { ConteudoCasarao } from "../types/historias";
 import { pendente } from "./pendente";
 import { negrito } from "./texto";
 
-/** Texto do Figma de 2026-12-01 (frames `257:439`, `257:440` e `257:441`), transcrito literalmente (ADR-023). */
+/** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const casaraoDaVarzea: ConteudoCasarao = {
   cabecalho: {
     rotuloRetornar: "Voltar para a página principal",

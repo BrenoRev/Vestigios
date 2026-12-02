@@ -8,7 +8,7 @@
 @import "@fontsource/ibm-plex-mono/latin-600.css";
 @import "@fontsource/ibm-plex-mono/latin-700.css";
 
-/* Variável com eixo de tamanho óptico: o Figma usa opsz automático (ADR-024). */
+/* Variável com eixo de tamanho óptico: o Figma usa opsz automático. */
 @import "@fontsource-variable/newsreader/opsz.css";
 
 @import "@fontsource/public-sans/latin-300.css";

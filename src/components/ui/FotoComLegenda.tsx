@@ -4,15 +4,15 @@ import { PendenciaApuracao } from "./PendenciaApuracao";
 
 interface FotoComLegendaProps {
   foto: FotoLegendada;
-  /** Largura e espaço entre foto e legenda, lidos do frame. */
+  /** Largura e espaço entre foto e legenda. */
   className: string;
   classeImagem: string;
-  /** O corpo da legenda muda de instância para instância (12 ou 14px) e ela se alinha à esquerda ou à direita. */
+  /** O corpo da legenda muda de foto para foto (12 ou 14px), e ela se alinha à esquerda ou à direita. */
   classeLegenda?: string;
   classeTamanhoLegenda?: string;
 }
 
-// A instância de "Pendência de apuração" sob as fotos das subpáginas do Teatro tem 43px de altura fixa, com o texto centrado.
+// A legenda sob as fotos das subpáginas do Teatro tem 43px de altura fixa, com o texto centrado.
 export function FotoComLegenda({
   foto,
   className,

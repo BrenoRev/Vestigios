@@ -12,7 +12,7 @@ interface TresHistoriasUmaMesmaCidadeProps {
 // Passo entre cartões no carrossel do Mobile: 215px de cartão + 23px de espaço.
 const PASSO_DO_CARROSSEL = 238;
 
-// No Mobile o frame não aplica ao terceiro cartão o azul dos outros: título tinta/900 e botão do tema A.
+// No Mobile o terceiro cartão não leva o azul dos outros, de propósito.
 const MOBILE_TERCEIRO = {
   classeTitulo: "text-tinta-900",
   classeBotao: "border-terra-900 text-terra-900",

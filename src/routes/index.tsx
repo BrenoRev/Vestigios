@@ -14,7 +14,6 @@ function FundoAoCarregar() {
   return <div className={`min-h-dvh ${fundo}`} />;
 }
 
-// O Figma não desenha página 404; até existir uma, caminho desconhecido volta ao início.
 export const router = createBrowserRouter([
   {
     Component: Raiz,
@@ -119,7 +118,7 @@ export const router = createBrowserRouter([
           return { Component: Mapa };
         },
       },
-      // Endereço antigo, já publicado e citado nas docs (ADR-021).
+      // Endereço antigo, já publicado e citado nas docs.
       { path: "/prototipo/mapa", loader: () => redirect("/mapa") },
       { path: "*", loader: () => redirect("/") },
     ],

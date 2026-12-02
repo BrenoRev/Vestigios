@@ -82,7 +82,7 @@ export function TeatroDoApogeuARuina() {
             <p className={`md:w-109 md:shrink-0 ${TEXTO}`}>
               <Texto valor={fechado.texto} />
             </p>
-            {/* No Tablet a foto passa da coluna e o frame a corta na borda do conteúdo, levando junto a legenda. */}
+            {/* No Tablet a legenda fica invisível de propósito: no desenho, a borda do conteúdo corta a foto e leva a legenda junto. */}
             <FotoComLegenda
               foto={fechado.foto}
               className="w-full gap-3.5 md:w-65 lg:w-111.5"
@@ -177,7 +177,7 @@ export function TeatroDoApogeuARuina() {
           medidas={{
             cartao:
               "gap-4 px-11 md:h-52.25 md:justify-between md:gap-4.5 lg:gap-4.5",
-            // No Mobile o frame passa o bloco 27px do recuo do cartão de cada lado; a margem negativa faz isso sem a largura fixa, que o cartão cortaria abaixo de 360px ou com a fonte maior.
+            // No Mobile o bloco passa 27px do recuo do cartão de cada lado de propósito; a margem negativa evita a largura fixa, que o cartão cortaria abaixo de 360px ou com a fonte maior.
             blocoTitulo: "-mx-6.75 self-stretch md:mx-0 md:w-86.5 md:self-auto",
             titulo: "text-28 md:text-34 lg:text-36",
             botao:

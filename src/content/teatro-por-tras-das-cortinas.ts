@@ -17,7 +17,7 @@ const foto = (descricao: string) =>
     `${descricao} na subpágina "Por trás das cortinas" do Teatro (quadriculado no Figma), Design`,
   );
 
-/** Texto do Figma de 2026-12-01 (frames `257:424`, `267:984` e `267:880`), transcrito literalmente (ADR-023). */
+/** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
   cabecalho: {
     conteudo: {

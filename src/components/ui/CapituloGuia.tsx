@@ -21,13 +21,13 @@ export interface IdentificacaoCapitulo {
 interface CapituloGuiaProps {
   capitulo: IdentificacaoCapitulo;
   cabecalho: Cabecalho;
-  /** Os capítulos 1 e 5 do frame usam Public Sans Regular no parágrafo; os demais, Medium. */
+  /** Os capítulos 1 e 5 usam Public Sans Regular no parágrafo; os demais, Medium. */
   introducaoLeve?: boolean;
-  /** Largura e quebras do parágrafo de abertura em cada breakpoint, lidas do frame. */
+  /** Largura e quebras do parágrafo de abertura em cada breakpoint. */
   classeIntroducao?: string;
   /** No Mobile, só o 6/6 mostra o total ("6/6") no marcador. */
   totalNoMobile?: boolean;
-  /** Espaço entre o marcador e o conteúdo no Mobile, que muda de capítulo a capítulo no frame. */
+  /** Espaço entre o marcador e o conteúdo no Mobile, que muda de capítulo a capítulo. */
   classeLinha: string;
   /** Espaço entre o cabeçalho e o corpo. */
   classeConteudo: string;
@@ -35,7 +35,7 @@ interface CapituloGuiaProps {
   classeCorpo: string;
   /** No Mobile, o botão aberto fica no fim do corpo (capítulos 1 a 3); nos outros, continua no título. */
   botaoNoMobile?: boolean;
-  /** Recebe o botão do Mobile, para a seção o pôr onde o frame o põe, e se o capítulo está aberto. */
+  /** Recebe o botão do Mobile, para a seção decidir onde pô-lo, e se o capítulo está aberto. */
   children: (botaoMobile: ReactNode, aberto: boolean) => ReactNode;
 }
 
@@ -51,7 +51,6 @@ export function CapituloGuia({
   botaoNoMobile = false,
   children,
 }: CapituloGuiaProps) {
-  // Comentário do Design no Figma: só o primeiro capítulo começa aberto (ADR-023).
   const [aberto, setAberto] = useState(numero === 1);
   const idCorpo = useId();
   const idTitulo = useId();
@@ -92,7 +91,7 @@ export function CapituloGuia({
         }}
         className={`relative size-6.5 shrink-0 items-center justify-center rounded-raio-12 borda-1-5 border-acordeao transition-transform duration-300 ease-out-cubic after:absolute after:-inset-2.75 hover:scale-110 ${className}`}
       >
-        {/* Seta decorativa (o nome vem do aria-label); fechado, o Figma a espelha na vertical. */}
+        {/* Seta decorativa: o nome vem do aria-label. */}
         <img
           src={iconeRecolher}
           alt={""}

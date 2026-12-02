@@ -14,7 +14,7 @@ const TEXTO =
 const TITULO =
   "font-newsreader leading-none font-semibold whitespace-pre-line text-ruina-100";
 
-// Componente "Frame 36" do .fig (variantes Default, Hover e as "mob"): no Tablet ele usa a variante do Desktop.
+// No Tablet o cartão usa as mesmas medidas do Desktop.
 const MEDIDAS_CARTAO = {
   cartao: "w-54.75 gap-5 md:h-38.75 md:w-63.25 md:gap-5.5",
   titulo:

@@ -18,7 +18,6 @@ interface ProgressoLeitura {
 // O capítulo vira "atual" quando o topo dele passa desta fração da altura da tela.
 const LINHA_DE_LEITURA = 0.4;
 
-/** Progresso de leitura para o "Menu Guia" e os estados do índice, pedidos nos comentários do Design no Figma (ADR-023). */
 export function useProgressoLeitura(
   alvos: readonly string[],
   idIndice: string,

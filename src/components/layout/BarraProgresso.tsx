@@ -1,11 +1,6 @@
 import { motion, useScroll } from "motion/react";
 
-/**
- * Barra fina no topo das histórias e do mapa, que enche com a rolagem da
- * página. Sem frame no Figma (ADR-023, adendo das transições de página).
- * Acompanha a rolagem sem mola nem atraso, por isso fica também com
- * movimento reduzido.
- */
+/** Segue a rolagem sem mola nem atraso, por isso continua ativa com movimento reduzido. */
 export function BarraProgresso() {
   const { scrollYProgress } = useScroll();
 

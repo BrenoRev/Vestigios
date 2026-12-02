@@ -13,7 +13,7 @@ import { creditoEquipe } from "./creditos";
 import { pendente } from "./pendente";
 import { italico, negrito } from "./texto";
 
-// O componente "Pendência de apuração" do Figma traz este texto em todas as legendas de foto do Teatro; o check-conteudo o lista até a legenda chegar.
+// Texto de modelo das legendas de foto do Teatro, mantido como está no original; o check-conteudo o aponta.
 export const legendaDoFigma = "Lorem ipsum set";
 
 export const rotaTeatro = "/historias/teatro-valdemar-de-oliveira";
@@ -72,7 +72,7 @@ export const capituloFuturo: CapituloTeatro = {
   },
 };
 
-/** Texto do Figma de 2026-12-01 (frames `187:73`, `247:12531` e `247:14364`), transcrito literalmente (ADR-023). */
+/** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroValdemarDeOliveira: ConteudoTeatro = {
   cabecalho: {
     rotuloRetornar: "Voltar para a página principal",

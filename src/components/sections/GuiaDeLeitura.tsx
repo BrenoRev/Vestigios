@@ -28,7 +28,7 @@ export function GuiaDeLeitura({ conteudo }: GuiaDeLeituraProps) {
       className="mx-auto flex max-w-5xl flex-col gap-15 bg-pagina p-5.5 md:p-12 lg:p-13"
     >
       <header className="flex flex-col gap-3.5 text-tinta-600">
-        {/* No Mobile o frame quebra o rótulo depois de "2:", com a segunda linha recuada sob "Capítulo". */}
+        {/* No Mobile o rótulo quebra depois de "2:", com a segunda linha recuada sob "Capítulo". */}
         <Revelar>
           <RotuloCapitulo
             texto={conteudo.rotulo}

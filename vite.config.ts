@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { imagetools } from "vite-imagetools";
 
-// Larguras genéricas até haver breakpoints do Figma; revisar na Fase 2 (ADR-016).
+// Larguras genéricas, não derivadas dos breakpoints: cada imagem escolhe a variante pelo `sizes`.
 const LARGURAS_RESPONSIVAS = "640;960;1280;1920";
 
 export default defineConfig({

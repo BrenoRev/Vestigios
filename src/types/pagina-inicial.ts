@@ -11,26 +11,26 @@ export interface ConteudoIndice {
   rotulo: string;
   itens: readonly ItemIndice[];
   rotuloAbrir: string;
-  /** Nome do "Menu Guia": repete o "N/total" que aparece no botão, para quem usa leitor de tela ou comando de voz. */
+  /** Nome acessível do botão do menu guia: repete o "N/total" visível, para quem usa leitor de tela ou comando de voz. */
   rotuloGuia: (capitulo: number, total: number) => string;
   rotuloFechar: string;
 }
 
 export interface ConteudoHero {
   fundo: OuPendente<Imagem>;
-  /** Uma entrada por linha, como as quebras do frame. */
+  /** Uma entrada por linha. */
   titulo: readonly string[];
   subtitulo: string;
-  /** Seta do canto do Hero: leva ao capítulo 4 (comentários do Design no Figma). */
+  /** Seta do canto do Hero, que pula para o capítulo 4. */
   seta: { rotulo: string; alvo: string };
 }
 
 export interface ConteudoCapitulo1 {
   alvo: string;
   rotulo: string;
-  /** Uma entrada por linha, como as quebras do frame. */
+  /** Uma entrada por linha. */
   titulo: readonly string[];
-  /** Parágrafos separados por linha em branco, como no frame. */
+  /** Parágrafos separados por linha em branco. */
   texto: TextoRico;
   ilustracao: Imagem;
   lerMais: string;
@@ -66,16 +66,14 @@ export interface ConteudoPorTrasDasRuinas {
   titulo: string;
   texto: string;
   botao: string;
-  /** Destino do botão: o mapa, como o Design pede no comentário "Levar para o mapa". */
   rotaBotao: string;
   papel: Imagem;
   ilustracao: Imagem;
 }
 
 export interface Historia {
-  /** Quebras de linha do frame com "\n". */
+  /** Quebras de linha com "\n". */
   titulo: string;
-  /** Rota da página da história (ADR-023). */
   rota: string;
 }
 
@@ -91,7 +89,7 @@ export interface ConteudoTresHistorias {
 
 export interface Instrumento {
   numero: string;
-  /** Quebras de linha do frame com "\n". */
+  /** Quebras de linha com "\n". */
   titulo: string;
   nota?: string;
 }
@@ -141,7 +139,6 @@ export interface ConteudoFuturo {
 
 export interface Cabecalho {
   titulo: Texto;
-  /** Parágrafos separados por linha em branco, como no frame. */
   paragrafos: readonly Texto[];
 }
 
@@ -172,7 +169,7 @@ export interface ConteudoGuia {
   rotulo: string;
   titulo: string;
   introducao: string;
-  /** Nome acessível do botão "Expandir / Recolher" de cada capítulo do guia. */
+  /** Nome acessível do botão que abre ou fecha cada capítulo do guia. */
   expandir: string;
   recolher: string;
   prediosHistoricos: {
@@ -209,7 +206,6 @@ export interface ConteudoGuia {
   duracao: {
     cabecalho: Cabecalho;
     estatisticas: readonly Estatistica[];
-    /** Texto do componente "Pendência de apuração" do frame. */
     apuracao: string;
   };
   panorama: {
@@ -228,7 +224,7 @@ export interface ConteudoGuia {
     custo: {
       titulo: string;
       foto: Imagem;
-      /** No Desktop as quebras de linha são as do frame; nos outros tamanhos o texto corre. */
+      /** No Desktop as quebras de linha são fixas; nos outros tamanhos o texto corre. */
       texto: Texto;
       apuracao: string;
     };
@@ -248,7 +244,7 @@ export interface ConteudoRodape {
   textura: Imagem;
   docente: { titulo: string; pessoas: readonly string[] };
   discente: { titulo: string; cursos: readonly CursoRodape[] };
-  /** O Figma mostra um e-mail sob cada nome; até chegarem, o rodapé mostra só os nomes. */
+  /** Pendentes: o rodapé mostra só os nomes, sem o e-mail sob cada um. */
   emails: Pendente;
   contribuicao: { titulo: string; descricao: string; botao: string };
 }

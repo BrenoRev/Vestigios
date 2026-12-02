@@ -14,7 +14,7 @@ const foto = (descricao: string) =>
     `${descricao} na subpágina "O primeiro incêndio" do Teatro (quadriculado no Figma), Design`,
   );
 
-/** Texto do Figma de 2026-12-01 (frames `267:1063`, `267:1195` e `267:1131`), transcrito literalmente (ADR-023). */
+/** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
   cabecalho: {
     conteudo: {

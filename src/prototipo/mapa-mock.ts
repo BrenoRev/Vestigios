@@ -1,12 +1,11 @@
 /*
- * DADOS FICTÍCIOS. NÃO PUBLICAR.
+ * DADOS FICTÍCIOS.
  *
- * Tudo neste arquivo foi inventado para testar o protótipo do mapa, na branch
- * prototipo/mapa-mock, que nunca vai para a main. Só são reais os nomes dos
- * prédios (escolhidos pela equipe) e as coordenadas, que dizem a origem e se
- * são aproximadas. Situação, anos, usos, tombamento, proprietário, PEUC e
+ * Tudo neste arquivo foi inventado para testar o mapa. Só são reais os nomes
+ * dos prédios (escolhidos pela equipe) e as coordenadas, que dizem a origem e
+ * se são aproximadas. Situação, anos, usos, tombamento, proprietário, PEUC e
  * memória são ficção e não podem ser citados, copiados para src/content/ nem
- * aparecer num print fora do aviso "DADOS FICTÍCIOS — PROTÓTIPO".
+ * aparecer fora do aviso "DADOS FICTÍCIOS — PROTÓTIPO".
  */
 import type { Predio } from "../types/mapa";
 

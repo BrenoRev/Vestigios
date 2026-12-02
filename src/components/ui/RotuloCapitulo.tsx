@@ -3,9 +3,9 @@ const TRAVESSAO = "\u2014";
 
 interface RotuloCapituloProps {
   texto: string;
-  /** Tamanho e cor de cada capítulo, lidos do frame. */
+  /** Tamanho e cor ficam com quem chama, porque variam por capítulo. */
   className?: string;
-  /** Cor do travessão em negrito: laranja na maioria dos capítulos; no Cap. 3 herda o branco do texto. */
+  /** Cor do travessão em negrito. Vazia, o travessão herda a cor do texto. */
   classeTravessao?: string;
 }
 

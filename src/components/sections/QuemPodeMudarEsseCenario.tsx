@@ -15,7 +15,7 @@ const SUBTITULO =
 const TEXTO =
   "font-public-sans text-16 leading-texto font-normal tracking-texto whitespace-pre-line md:text-18";
 
-// O primeiro cartão do frame tem 26px de respiro vertical e título com entrelinha de 69%; os outros, 16px e 100%.
+// O primeiro cartão difere dos outros de propósito: mais respiro vertical e entrelinha mais curta no título.
 const CARTAO = ["py-6.5", "py-4", "py-4", "py-4"];
 const TITULO_DO_CARTAO = [
   "leading-compacto",

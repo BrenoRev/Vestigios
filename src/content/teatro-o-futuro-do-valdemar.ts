@@ -13,7 +13,7 @@ const foto = (descricao: string) =>
     `${descricao} na subpágina "O futuro do Valdemar" do Teatro (quadriculado no Figma), Design`,
   );
 
-/** Texto do Figma de 2026-12-01 (frames `274:2177`, `274:2290` e `274:2232`), transcrito literalmente (ADR-023). */
+/** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroOFuturoDoValdemar: ConteudoOFuturoDoValdemar = {
   cabecalho: {
     conteudo: {

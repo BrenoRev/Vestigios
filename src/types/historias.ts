@@ -2,7 +2,7 @@ import type { Imagem, Pendente, TextoRico } from "./content";
 import type { Historia } from "./pagina-inicial";
 
 export interface ConteudoCabecalhoHistoria {
-  /** Nome acessível da seta de retorno, que no frame só tem o ícone. */
+  /** Nome acessível da seta de retorno, que só tem o ícone. */
   rotuloRetornar: string;
   /** Trecho da trilha em IBM Plex Mono ExtraLight. */
   caminho: string;
@@ -10,7 +10,7 @@ export interface ConteudoCabecalhoHistoria {
   atual: string;
   /** No Tablet e no Mobile do Ribamar a trilha inteira é ExtraLight. */
   atualRegularSoNoDesktop?: boolean;
-  /** Trilha abreviada do Mobile, quando o frame a encurta (Teatro). */
+  /** Trilha abreviada do Mobile (Teatro). */
   caminhoMobile?: string;
   titulo: string;
   /** O mapa não tem subtítulo. */
@@ -19,7 +19,7 @@ export interface ConteudoCabecalhoHistoria {
 
 export interface BlocoHistoria {
   titulo: string;
-  /** Parágrafos separados por linha em branco, como no frame. */
+  /** Parágrafos separados por linha em branco. */
   texto: TextoRico;
   imagem: Pendente;
 }
@@ -103,9 +103,9 @@ export interface DepoimentoTeatro {
   /** Trecho do cartão, que abre o depoimento completo. */
   chamada: string;
   foto: Pendente;
-  /** Texto do componente "Pendência de apuração" sob a foto do depoimento. */
+  /** Legenda da foto, mostrada em `PendenciaApuracao`. */
   legendaFoto: string;
-  /** Na ordem do frame: parágrafos em Public Sans e citações em itálico. */
+  /** Parágrafos em Public Sans e citações em itálico, na ordem de leitura. */
   blocos: readonly { citacao?: boolean; texto: TextoRico }[];
 }
 
@@ -128,7 +128,7 @@ export interface ConteudoTeatro {
   abertura: {
     texto: TextoRico;
     imagem: Pendente;
-    /** Crédito da foto de abertura (comentário "Creditos da imagem" do Design). */
+    /** Crédito da foto de abertura. */
     legenda: string;
     faixa: Pendente;
   };
@@ -147,20 +147,20 @@ export interface ConteudoTeatro {
   };
   coxia: {
     titulo: string;
-    /** O frame quebra as linhas à mão, em pontos diferentes no Desktop e no Tablet/Mobile. */
+    /** Linhas quebradas à mão, em pontos diferentes no Desktop e no Tablet/Mobile. */
     texto: TextoRico;
     textoTabletMobile: TextoRico;
     ilustracao: Imagem;
   };
   capitulos: {
     titulo: string;
-    /** Quadrado de 30px do botão "Tema=F + icon", quadriculado no Figma. */
+    /** Ícone de 30px dos botões dos cartões de capítulo. */
     iconeBotao: Pendente;
     lista: readonly CapituloTeatro[];
   };
 }
 
-/** Foto quadriculada no Figma com o componente "Pendência de apuração" sob ela. */
+/** Foto pendente com a legenda em `PendenciaApuracao` sob ela. */
 export interface FotoLegendada {
   imagem: Pendente;
   legenda: string;
@@ -198,7 +198,7 @@ export interface ConteudoPorTrasDasCortinas {
     foto: FotoLegendada;
   };
   magia: { titulo: string; texto: TextoRico };
-  /** Cartão que leva à subpágina seguinte, com o rótulo e o recorte da foto deste frame. */
+  /** Cartão que leva à subpágina seguinte, com o rótulo e o recorte da foto próprios desta página. */
   proximo: CapituloTeatro;
 }
 

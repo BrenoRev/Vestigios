@@ -6,7 +6,7 @@ interface LegendaSituacaoProps {
 }
 
 /**
- * O Filtro do Figma não tem cor; sem esta legenda a cor do marcador não se lê.
+ * O `Filtro` não tem cor; sem esta legenda a cor do marcador não se lê.
  * No Mobile ela encolhe para caber no painel da legenda sem cobrir mais o mapa.
  */
 export function LegendaSituacao({ itens }: LegendaSituacaoProps) {

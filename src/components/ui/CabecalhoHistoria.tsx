@@ -6,7 +6,7 @@ import { Icone } from "./Icone";
 
 interface CabecalhoHistoriaProps {
   conteudo: ConteudoCabecalhoHistoria;
-  /** Distância entre a trilha e o título, que acompanha o espaçamento de cada frame. */
+  /** Distância entre a trilha e o título, que muda de página para página. */
   classeEspaco: string;
   /** Posição da seta, altura e corpo da trilha e tamanhos do título, quando a página foge do Casarão. */
   classeRetornar?: string;
@@ -15,22 +15,23 @@ interface CabecalhoHistoriaProps {
   classeSubtitulo?: string;
   /** Destino da seta: a página principal nas histórias, a abertura do Teatro nas subpáginas, o capítulo 3 no mapa. */
   destino?: string;
-  /** Cor da seta e da trilha (laranja nas histórias, tinta ou página nas subpáginas do Teatro). */
+  /** Cor da seta e da trilha (laranja nas histórias; escura ou clara nas subpáginas do Teatro). */
   classeCor?: string;
   /** Posição horizontal da seta em relação à trilha. */
   classePosicaoX?: string;
-  /** Quando o frame põe o trecho final da trilha numa linha própria (Tablet de "O primeiro incêndio"). */
+  /** Para quando o trecho final da trilha vai numa linha própria (no Tablet, em "O primeiro incêndio"). */
   classeAtual?: string;
 }
 
-// A seta é a instância "Retornar" do Menu Navegação, espelhada e fora do fluxo no frame; nas histórias o destino é a página principal (frame 7:3).
+// A seta é o ícone de retornar espelhado e fora do fluxo, de propósito.
 export function CabecalhoHistoria({
   conteudo,
   classeEspaco,
   classeRetornar = "top-0 md:-top-1 lg:-top-2",
   classeTrilha = "min-h-19.25 w-78.75 pt-8.5 text-12 md:min-h-14.25 md:w-auto md:pt-0 md:text-16 lg:min-h-13.5",
   classeTitulo = "text-36 md:text-48 lg:text-56",
-  // O Figma encolhe a linha de tamanho misto: o subtítulo sobe 2, 3 e 4px em relação à entrelinha de 100%.
+  // No desenho, a linha de tamanho misto fica mais baixa que a entrelinha de 100%: o subtítulo sobe
+  // 2, 3 e 4px no Mobile, no Tablet e no Desktop.
   classeSubtitulo = "-mt-0.5 text-28 md:-mt-0.75 md:text-36 lg:-mt-1 lg:text-40",
   destino = "/",
   classeCor = "text-laranja-400",
@@ -72,12 +73,12 @@ export function CabecalhoHistoria({
           void navegar(-1);
         }}
         aria-label={conteudo.rotuloRetornar}
-        // O desenho do frame tem 32px; o ::after leva a área de toque a 44px sem mudar o círculo nem o contorno de foco.
+        // O círculo tem 32px; o ::after leva a área de toque a 44px sem mudar o círculo nem o contorno de foco.
         className={`absolute flex size-8 items-center justify-center rounded-raio-cheio transition-transform duration-300 ease-out-cubic after:absolute after:-inset-1.5 hover:-translate-x-1 focus-visible:outline-2 focus-visible:outline-current ${classeCor} ${classePosicaoX} ${classeRetornar}`}
       >
         <Icone src={iconeRetornar} className="h-3.75 w-5.5 -scale-x-100" />
       </Link>
-      {/* Largura e altura da trilha são as do frame em 360px. Abaixo disso, ou com a fonte do navegador maior, ela quebra na coluna
+      {/* Largura e altura da trilha são as do Mobile (360px). Abaixo disso, ou com a fonte do navegador maior, ela quebra na coluna
           em vez de vazar, e cresce para baixo (a altura é mínima e o respiro do topo guarda o lugar da seta) em vez de subir sobre a seta. */}
       <p
         className={`flex max-w-full items-end font-ibm-plex-mono leading-apuracao ${classeCor} ${classeTrilha}`}

@@ -1,10 +1,10 @@
 /*
- * DADOS FICTÍCIOS. NÃO PUBLICAR.
+ * DADOS FICTÍCIOS.
  *
  * Indicadores por bairro sorteados para testar o mapa, com a mesma regra de
  * mapa-mock.ts: só os nomes e as formas dos bairros são reais. Os números
  * saem de um sorteio com semente fixa (o mesmo a cada build), puxados para
- * o Centro só para o protótipo ter um padrão visível; não descrevem nada.
+ * o Centro só para o mapa ter um padrão visível; não descrevem nada.
  */
 import type {
   BaseMapa,

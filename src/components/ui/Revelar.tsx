@@ -20,8 +20,7 @@ interface RevelarProps {
   className?: string;
 }
 
-// Efeito de entrada (ADR-023, adendo dos efeitos de rolagem): só opacity e transform,
-// então o espaço ocupado não muda e não há layout shift.
+// Só opacity e transform: o espaço ocupado não muda e não há layout shift.
 export function Revelar({
   children,
   ordem = 0,

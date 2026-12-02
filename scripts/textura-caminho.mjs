@@ -1,7 +1,7 @@
 // Estrada do caminho do tombamento (Cap. 2, Desktop): a foto em degradê do
-// .fig recortada pela forma vetorial da estrada, girada 90° como no frame.
-// node scripts/fig-svg.mjs 234:802 <tmp>/caminho.svg
-// node scripts/textura-caminho.mjs <tmp>/caminho.svg figma/extraido/imagens/77410c2e… src/assets/images/ilustracao-caminho-do-tombamento.webp
+// .fig recortada pela forma vetorial da estrada e girada 90°.
+// node scripts/fig-svg.mjs <no-da-estrada> <tmp>/caminho.svg
+// node scripts/textura-caminho.mjs <tmp>/caminho.svg figma/extraido/imagens/<foto> src/assets/images/ilustracao-caminho-do-tombamento.webp
 import { Buffer } from "node:buffer";
 import fs from "node:fs";
 import sharp from "sharp";
@@ -14,7 +14,7 @@ if (!svgEntrada || !imagem || !saida)
 
 let s = fs.readFileSync(svgEntrada, "utf8");
 // O fig-svg exporta as máscaras como paths pretos: o 1º é a forma da estrada
-// (máscara 234:805) e os 2 seguintes são máscaras retangulares sem efeito visível.
+// e os 2 seguintes são máscaras retangulares sem efeito visível.
 const pretos = [...s.matchAll(/<path d="([^"]*)" fill="#000000"\/>/g)];
 const estrada = pretos[0][1];
 const base64 = fs.readFileSync(imagem).toString("base64");

@@ -355,3 +355,10 @@ Parado: implementação das telas com cor; só os tokens atuais estão disponív
 ## Página inicial implementada
 
 A primeira implementação (ADR-019) foi substituída pelo redesenho do Figma de 2026-12-01 (ADR-023). A tabela de unidades, com os `node-id` de cada breakpoint, as PNGs de referência, os componentes, as diferenças medidas e as escolhas sem definição no Figma, está em `.memory/fila-redesenho.md`.
+
+## Como refazer as texturas compostas
+
+| Imagem                                                                                                              | Comandos e nós                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ilustracao-caminho-do-tombamento.webp`                                                                             | `node scripts/fig-svg.mjs 234:802 <tmp>/caminho.svg` (estrada; máscara 234:805) e `node scripts/textura-caminho.mjs <tmp>/caminho.svg figma/extraido/imagens/77410c2e… src/assets/images/ilustracao-caminho-do-tombamento.webp` |
+| Texturas da abertura do Teatro (fundos dos cartões "Conheça sua história" e papel de "Vozes que guardam a memória") | `node scripts/textura-teatro.mjs <nó> <saida.webp>` com os nós 187:73, 247:12531 e 247:14364                                                                                                                                    |

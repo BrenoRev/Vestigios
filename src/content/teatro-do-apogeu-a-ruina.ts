@@ -12,7 +12,7 @@ const foto = (descricao: string) =>
     `${descricao} na subpágina "Do apogeu à ruína" do Teatro (quadriculado no Figma), Design`,
   );
 
-/** Texto do Figma de 2026-12-01 (frames `270:1613`, `270:1705` e `270:1658`), transcrito literalmente (ADR-023). */
+/** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
   cabecalho: {
     conteudo: {

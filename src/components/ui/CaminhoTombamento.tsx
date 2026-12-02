@@ -10,7 +10,7 @@ import type { Etapa } from "../../types/pagina-inicial";
 import { EtapaTombamento, OPACIDADE_APAGADA } from "./EtapaTombamento";
 import { ImagemResponsiva } from "./ImagemResponsiva";
 
-// No Desktop as etapas alternam de coluna, e as células vazias do frame têm 158px de altura.
+// No Desktop as etapas alternam de coluna, e as células vazias têm 158px de altura.
 const POSICAO_DAS_ETAPAS = [
   "lg:col-start-1 lg:row-start-1",
   "lg:col-start-2 lg:row-start-2",
@@ -22,7 +22,7 @@ const porcento = (fracao: number) => String(fracao * 100) + "%";
 
 interface CaminhoTombamentoProps {
   etapas: readonly Etapa[];
-  /** Estrada que liga as etapas; o frame só a mostra no Desktop. */
+  /** Estrada que liga as etapas; só aparece no Desktop. */
   ilustracao: Imagem;
 }
 

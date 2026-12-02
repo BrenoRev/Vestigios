@@ -9,10 +9,6 @@ interface MenuMobileProps {
   conteudo: ConteudoIndice;
 }
 
-// Transição do protótipo: MOVE_FROM_LEFT, 0,25 s, OUT_CUBIC com a curva [0, 0, 0.58, 1].
-// Comportamento descrito nos comentários do Design no Figma (ADR-023): no Mobile, sanduíche
-// até o leitor passar o banner e "Menu Guia" (número do capítulo) depois; no Tablet e no
-// Desktop, o "Menu Guia" flutua quando o índice lateral sai da tela.
 const transicao = { duration: 0.25, ease: [0, 0, 0.58, 1] } as const;
 
 // No quadro seguinte ao clique: a ida até a âncora acontece depois dele e, ao chegar numa seção
@@ -35,6 +31,8 @@ function focarTitulo(alvo: string) {
   });
 }
 
+// No Mobile, o sanduíche fica até o leitor passar o banner; depois entra o botão com o número do
+// capítulo. No Tablet e no Desktop, esse botão só aparece quando o índice lateral sai da tela.
 export function MenuMobile({ conteudo }: MenuMobileProps) {
   const [aberto, setAberto] = useState(false);
   useTravarRolagem(aberto);
@@ -119,7 +117,7 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
         >
           <span className="font-bold">{atual + 1}</span>
           <span>{"/" + String(conteudo.itens.length)}</span>
-          {/* Progresso dentro do capítulo, sem frame no Figma (ADR-023, adendo das transições); scaleX, e não largura, pelo orçamento de performance. */}
+          {/* Progresso dentro do capítulo: scaleX, e não largura, para não refazer o layout a cada quadro. */}
           <span
             aria-hidden
             className="absolute top-full left-0 mt-1 h-1 w-full overflow-hidden rounded-raio-cheio bg-laranja-400"

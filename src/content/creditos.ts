@@ -1,4 +1,4 @@
-/** Ilustrações e artes do Figma: autoria e licença confirmadas pelo responsável em 2026-12-01. */
+/** Crédito das ilustrações e artes feitas pela equipe. */
 export const creditoEquipe = {
   credito: "Equipe Vestígios",
   licenca: "Própria, uso autorizado pela equipe",

@@ -1,5 +1,5 @@
 // Decodifica a cópia local do Figma (Arquivo → Salvar cópia local) para que
-// medidas, textos e imagens sejam lidos sem gastar o limite do MCP (ADR-023).
+// medidas, textos e imagens sejam lidos sem gastar a cota de leitura do Figma online.
 // Uso: node scripts/fig-extrair.mjs ["figma/arquivo.fig"]
 // Saída em figma/extraido/ (fora do Git, como todo o figma/).
 import { Buffer } from "node:buffer";

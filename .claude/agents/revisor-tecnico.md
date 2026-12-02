@@ -28,7 +28,7 @@ git diff --stat origin/main...HEAD
    - seção pesada sem `React.lazy`; scroll-jacking ou listener de scroll no lugar de `useScroll`/`useInView`/`IntersectionObserver`.
 6. **Movimento reduzido:** animação não essencial que não respeita `prefers-reduced-motion`.
 7. **Acessibilidade:** HTML não semântico, títulos fora de ordem, elemento clicável sem teclado, foco invisível, gráfico ou mapa sem alternativa em texto.
-8. **Comentários:** comentário que repete o código, comentário temporal ("Fase N", "por enquanto"), código comentado, `TODO` solto.
+8. **Comentários:** comentário que repete o código, comentário temporal ("Fase N", "por enquanto"), código comentado, `TODO` solto, e comentário que cita ADR, IA ou agente, processo ("pedido do responsável", "comentário do Design", fila, unidade, PR) ou nó, frame ou componente do Figma. Só o porquê técnico fica.
 9. **Git:** mensagem fora de `tipo: descrição` em português; `Co-Authored-By` ou atribuição de IA em commit.
 
 ## Saída
