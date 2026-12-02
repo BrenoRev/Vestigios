@@ -2,17 +2,30 @@
 @import "./fonts.css";
 @import "./tokens.css";
 
-/* Cobre só animações CSS; as do Motion são reduzidas pelo MotionConfig em App.tsx. */
-/* O preflight do Tailwind v4 deixa botões com o cursor padrão; aqui todo clicável mostra a mão. */
 @layer base {
+  /* O preflight do Tailwind v4 deixa botões com o cursor padrão; aqui todo clicável mostra a mão. */
   button:not(:disabled),
   [role="button"],
   summary,
   label[for] {
     cursor: pointer;
   }
+
+  /* O "Menu Guia" fica fixo nos primeiros 73 px da tela (círculo e barra de progresso): sem esta
+     margem, o rótulo e o título do capítulo escolhido no índice ficam debaixo dele. */
+  main section[id] {
+    scroll-margin-top: var(--spacing-espaco-8);
+  }
+
+  /* Título ou `main` que recebe o foco só por script (o capítulo escolhido no índice, a página nova,
+     o "Pular para o conteúdo"): o foco serve ao leitor de tela e ao Tab seguinte; eles não são
+     clicáveis, então não ganham contorno. */
+  :is(main, h1, h2)[tabindex="-1"]:focus {
+    outline: none;
+  }
 }
 
+/* Cobre só animações CSS; as do Motion são reduzidas pelo MotionConfig em App.tsx. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

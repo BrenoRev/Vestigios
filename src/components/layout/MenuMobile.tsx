@@ -15,6 +15,26 @@ interface MenuMobileProps {
 // Desktop, o "Menu Guia" flutua quando o índice lateral sai da tela.
 const transicao = { duration: 0.25, ease: [0, 0, 0.58, 1] } as const;
 
+// No quadro seguinte ao clique: a ida até a âncora acontece depois dele e, ao chegar numa seção
+// que não recebe foco, o Chrome tira o foco de onde estiver.
+function focarTitulo(alvo: string) {
+  requestAnimationFrame(() => {
+    const titulo = document.getElementById(alvo)?.querySelector("h2");
+    if (!titulo) return;
+    if (!titulo.hasAttribute("tabindex")) {
+      titulo.tabIndex = -1;
+      titulo.addEventListener(
+        "blur",
+        () => {
+          titulo.removeAttribute("tabindex");
+        },
+        { once: true },
+      );
+    }
+    titulo.focus({ preventScroll: true });
+  });
+}
+
 export function MenuMobile({ conteudo }: MenuMobileProps) {
   const [aberto, setAberto] = useState(false);
   useTravarRolagem(aberto);
@@ -28,22 +48,45 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
   );
   const botaoAbrir = useRef<HTMLButtonElement>(null);
   const botaoFechar = useRef<HTMLButtonElement>(null);
+  const camada = useRef<HTMLDivElement>(null);
+  const capituloEscolhido = useRef<string | null>(null);
 
   useEffect(() => {
     if (!aberto) return;
+    const quemAbriu = botaoAbrir.current;
+    // aria-modal não prende o foco: sem `inert` no resto da página (texto, rodapé e o botão
+    // fixo), o Tab passa para trás do véu e rola a página.
+    const inertes: Element[] = [];
+    for (
+      let no: HTMLElement | null = camada.current;
+      no?.parentElement && no !== document.body;
+      no = no.parentElement
+    ) {
+      for (const irmao of no.parentElement.children) {
+        if (irmao !== no && !irmao.hasAttribute("inert")) {
+          irmao.setAttribute("inert", "");
+          inertes.push(irmao);
+        }
+      }
+    }
     botaoFechar.current?.focus();
     const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape") fechar();
+      if (e.key === "Escape") setAberto(false);
     };
     document.addEventListener("keydown", aoTeclar);
     return () => {
       document.removeEventListener("keydown", aoTeclar);
+      // O foco só volta depois de tirar o `inert`: elemento inerte não recebe foco.
+      for (const elemento of inertes) elemento.removeAttribute("inert");
+      const alvo = capituloEscolhido.current;
+      capituloEscolhido.current = null;
+      if (alvo) focarTitulo(alvo);
+      else quemAbriu?.focus();
     };
   }, [aberto]);
 
   function fechar() {
     setAberto(false);
-    botaoAbrir.current?.focus();
   }
 
   return (
@@ -67,12 +110,12 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
         <button
           ref={botaoAbrir}
           type="button"
-          aria-label={conteudo.rotuloAbrir}
+          aria-label={conteudo.rotuloGuia(atual + 1, conteudo.itens.length)}
           aria-expanded={aberto}
           onClick={() => {
             setAberto(true);
           }}
-          className={`fixed top-9.25 left-5.5 z-20 size-7 items-center justify-center rounded-raio-cheio bg-laranja-400 font-public-sans text-14 leading-legenda text-terra-900 transition-transform duration-300 ease-out-cubic after:absolute after:-inset-2 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra-900 md:left-12 lg:left-13 ${indiceForaDaTela ? "flex" : "flex md:hidden"}`}
+          className={`fixed top-9.25 left-5.5 z-20 size-7 items-center justify-center rounded-raio-cheio bg-laranja-400 font-public-sans text-14 leading-legenda text-terra-900 shadow-elevado transition-transform duration-300 ease-out-cubic after:absolute after:-inset-2 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra-900 md:left-12 lg:left-13 ${indiceForaDaTela ? "flex" : "flex md:hidden"}`}
         >
           <span className="font-bold">{atual + 1}</span>
           <span>{"/" + String(conteudo.itens.length)}</span>
@@ -90,7 +133,7 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
       )}
       <AnimatePresence>
         {aberto ? (
-          <div className="fixed inset-0 z-30">
+          <div ref={camada} className="fixed inset-0 z-30">
             <motion.div
               aria-hidden
               onClick={fechar}
@@ -110,20 +153,22 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
               exit={{ x: "-100%" }}
               transition={transicao}
             >
+              {/* Área de toque de 40 px deslocada para a esquerda: centrada no X, ela passa da borda da gaveta e cria rolagem lateral, também no hover, que amplia o botão em 25%. */}
               <button
                 ref={botaoFechar}
                 type="button"
                 aria-label={conteudo.rotuloFechar}
                 onClick={fechar}
-                className="absolute top-4 left-34.75 size-2.5 transition-transform duration-300 ease-out-cubic after:absolute after:-inset-4 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-laranja-400"
+                className="absolute top-4 left-34.75 size-2.5 transition-transform duration-300 ease-out-cubic after:absolute after:-inset-y-4 after:-right-1.5 after:-left-6 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-laranja-400"
               >
                 <span className="absolute top-1 -left-0.25 h-0.5 w-3 rotate-45 bg-laranja-400" />
                 <span className="absolute top-1 -left-0.25 h-0.5 w-3 -rotate-45 bg-laranja-400" />
               </button>
               <IndiceMateria
                 conteudo={conteudo}
-                atual={Math.max(atual, 0)}
-                onEscolher={() => {
+                atual={atual}
+                onEscolher={(alvo) => {
+                  capituloEscolhido.current = alvo;
                   setAberto(false);
                 }}
                 variante="gaveta"

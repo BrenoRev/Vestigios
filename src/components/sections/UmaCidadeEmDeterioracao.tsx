@@ -30,7 +30,7 @@ export function UmaCidadeEmDeterioracao({
     >
       <IndiceMateria
         conteudo={indice}
-        atual={Math.max(atual, 0)}
+        atual={atual}
         variante="lateral"
         className="hidden shrink-0 md:flex md:w-40 lg:h-177 lg:w-43.75"
       />

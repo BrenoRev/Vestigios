@@ -11,6 +11,8 @@ export interface ConteudoIndice {
   rotulo: string;
   itens: readonly ItemIndice[];
   rotuloAbrir: string;
+  /** Nome do "Menu Guia": repete o "N/total" que aparece no botão, para quem usa leitor de tela ou comando de voz. */
+  rotuloGuia: (capitulo: number, total: number) => string;
   rotuloFechar: string;
 }
 

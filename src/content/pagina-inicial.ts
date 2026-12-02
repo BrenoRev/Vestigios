@@ -81,6 +81,8 @@ export const indice: ConteudoIndice = {
     },
   ],
   rotuloAbrir: "Abrir o índice da matéria",
+  rotuloGuia: (capitulo, total) =>
+    `Abrir o índice da matéria, capítulo ${String(capitulo)} de ${String(total)}`,
   rotuloFechar: "Fechar o índice da matéria",
 };
 
