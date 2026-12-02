@@ -81,6 +81,8 @@ export const indice: ConteudoIndice = {
     },
   ],
   rotuloAbrir: "Abrir o índice da matéria",
+  rotuloGuia: (capitulo, total) =>
+    `Abrir o índice da matéria, capítulo ${String(capitulo)} de ${String(total)}`,
   rotuloFechar: "Fechar o índice da matéria",
 };
 
@@ -99,7 +101,7 @@ export const capitulo1: ConteudoCapitulo1 = {
   ],
   ilustracao: {
     arquivo: ilustracaoFachada,
-    alt: "Desenho em traço de uma fachada antiga em ruína, com coluna, janela, porta e parede rachada.",
+    alt: "Ilustração de uma fachada antiga em ruínas, com a parede rachada.",
     ...creditoEquipe,
   },
   lerMais: "Ler Mais",
@@ -156,7 +158,7 @@ export const quebra: ConteudoQuebra = {
   papelVertical: { arquivo: papelRasgadoVertical, alt: "", ...creditoEquipe },
   poste: {
     arquivo: ilustracaoPoste,
-    alt: "Desenho em traço de um poste de iluminação antigo.",
+    alt: "Ilustração de um poste de iluminação antigo.",
     ...creditoEquipe,
   },
 };
@@ -336,7 +338,7 @@ export const guia: ConteudoGuia = {
       ],
       ilustracao: {
         arquivo: ilustracaoCaminhoDoTombamento,
-        alt: "Caminho sinuoso que liga cinco ícones circulares: uma lupa sobre uma casa, um calendário com relógio, setas de decisão entre um visto e um xis, um livro aberto e um sinal de alerta.",
+        alt: "Ilustração do caminho do tombamento, com um ícone para cada etapa.",
         ...creditoEquipe,
       },
     },
@@ -473,7 +475,7 @@ export const guia: ConteudoGuia = {
       titulo: "O que a espera custa?",
       foto: {
         arquivo: fotoDemolicaoRuaDaGuia,
-        alt: "Registro da demolição do edifício localizado na Rua da Guia, no Bairro do Recife: um prédio de vários andares parcialmente derrubado ao lado de um guindaste amarelo.",
+        alt: "Prédio de vários andares parcialmente demolido na Rua da Guia, no Bairro do Recife, ao lado de um guindaste.",
         credito: "AC Demolidora",
         licenca: "Uso autorizado, confirmado pelo responsável em 2026-12-01",
         acervo: "AC Demolidora",
@@ -504,7 +506,7 @@ export const porTrasDasRuinas: ConteudoPorTrasDasRuinas = {
   papel: { arquivo: papelRasgadoFaixa, alt: "", ...creditoEquipe },
   ilustracao: {
     arquivo: ilustracaoPredioEmTraco,
-    alt: "Desenho em traço branco de um prédio histórico de esquina, com duas cúpulas e fachada de muitas janelas.",
+    alt: "Ilustração de um prédio histórico de esquina, com duas cúpulas.",
     ...creditoEquipe,
   },
 };
@@ -632,7 +634,7 @@ export const futuroQueQueremos: ConteudoFuturo = {
       "A cidade respira cultura, memória e histórias de muitas pessoas que transitam por ela.\nNos prédios, não é diferente. Dentro desses espaços existem memórias, encontros e formações culturais que também fazem parte da vida urbana.\n\nRevitalizar e preservar esses locais vai muito além de movimentar um ponto turístico.\n\nÉ manter viva uma tradição que já existia, resgatar histórias e fortalecer comunidades e identidades que também constroem a cidade.",
     vaso: {
       arquivo: ilustracaoVasoDeFlores,
-      alt: "Desenho em traço de um vaso ornamentado com um grande arranjo de flores.",
+      alt: "Ilustração de um vaso com um arranjo de flores.",
       ...creditoEquipe,
     },
   },
@@ -669,7 +671,7 @@ export const futuroQueQueremos: ConteudoFuturo = {
     ),
     poste: {
       arquivo: ilustracaoPosteDuplo,
-      alt: "Desenho em traço de um poste de iluminação antigo com duas luminárias.",
+      alt: "Ilustração de um poste antigo com duas luminárias.",
       ...creditoEquipe,
     },
   },

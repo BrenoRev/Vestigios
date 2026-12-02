@@ -230,7 +230,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
       "A importância do Valdemar é inegável, \ntanto para quem estava em cena, contracenando e dando vida às \nhistórias, quanto para quem estava \nna platéia acompanhando o \ndesenrolar das peças. \n\nA estrutura do teatro permitia uma aproximação maior entre o público \ne os artistas, com seus canhões de \nluzes e cortinas esvoaçantes, era como adentrar em um mundo de pura magia. \n\nO público se recorda, claramente, de como tudo era íntimo e banhado de uma misticidade que fez o teatro se tornar um símbolo na cultura pernambucana.",
     ilustracao: {
       arquivo: ilustracaoTeatro,
-      alt: "Desenho em traço branco da fachada do Teatro Valdemar de Oliveira, com o letreiro do nome e as colunas da entrada.",
+      alt: "Ilustração da fachada do Teatro Valdemar de Oliveira.",
       ...creditoEquipe,
     },
   },

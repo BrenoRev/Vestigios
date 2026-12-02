@@ -5,7 +5,7 @@ export const ID_INDICE_LATERAL = "indice-lateral";
 
 interface IndiceMateriaProps {
   conteudo: ConteudoIndice;
-  /** Capítulo atual da leitura (posição em `conteudo.itens`). */
+  /** Capítulo atual da leitura (posição em `conteudo.itens`); -1 antes do primeiro. */
   atual: number;
   onEscolher?: (alvo: string) => void;
   /** "lateral" é a variante Desktop do componente (degradê); "gaveta", a do menu (fundo liso). */
@@ -38,6 +38,8 @@ export function IndiceMateria({
   className = "",
 }: IndiceMateriaProps) {
   const idRotulo = `indice-${variante}-rotulo`;
+  // Antes do primeiro capítulo o Figma já destaca o 01, mas o aria-current só marca o capítulo que está sendo lido.
+  const destacado = Math.max(atual, 0);
   const fundo =
     variante === "lateral"
       ? "bg-linear-to-b from-ruina-100 from-64% via-menu-transicao/57 via-86% to-pagina/0"
@@ -58,7 +60,11 @@ export function IndiceMateria({
       <ol className="flex w-31.25 flex-col">
         {conteudo.itens.map((item, indice) => {
           const estado =
-            indice < atual ? "passada" : indice === atual ? "atual" : "futura";
+            indice < destacado
+              ? "passada"
+              : indice === destacado
+                ? "atual"
+                : "futura";
           return (
             <li key={item.alvo} className="flex gap-1.5">
               <span
@@ -77,7 +83,7 @@ export function IndiceMateria({
               </span>
               <a
                 href={`#${item.alvo}`}
-                aria-current={estado === "atual" ? "location" : undefined}
+                aria-current={indice === atual ? "location" : undefined}
                 onClick={() => {
                   onEscolher?.(item.alvo);
                 }}

@@ -23,7 +23,6 @@ interface Opcoes {
 
 // Acima disso o gesto conta como arrasto, e o toque não seleciona bairro.
 const LIMIAR_ARRASTO_PX = 5;
-const DURACAO_DICA_MS = 1800;
 // Folga entre o Recife inteiro e a borda da tela.
 const OCUPACAO_INICIAL = 0.94;
 
@@ -34,18 +33,20 @@ const OCUPACAO_INICIAL = 0.94;
  *
  * A roda sozinha rola a página: só aproxima com Ctrl ou ⌘ (a pinça do
  * trackpad chega assim), para o mapa de tela cheia não prender o scroll.
- * No toque, um dedo rola a página com o mapa inteiro; aproximado, move o
- * mapa. Dois dedos sempre aproximam.
+ * No toque, um dedo sempre rola a página (gesto cooperativo); dois dedos
+ * movem e aproximam o mapa. A dica sobre isso fica no `MapaInterativo`.
+ * Controles e painéis não entram no gesto, mas o dedo pousado neles conta:
+ * com ele na tela, o outro dedo arrasta o mapa e, ao soltar, não abre bairro.
  */
 export function useVistaMapa({ lado, kMaximo, onToque }: Opcoes) {
   const [tamanho, setTamanho] = useState({ w: 0, h: 0 });
   const [vistaBruta, setVista] = useState<Vista>({ k: 1, x: 0, y: 0 });
   const [emGesto, setEmGesto] = useState(false);
-  const [dicaRolagem, setDicaRolagem] = useState(false);
   const elemento = useRef<HTMLDivElement>(null);
   const ponteiros = useRef(new Map<number, { x: number; y: number }>());
   const gesto = useRef({ moveu: false, alvo: null as Element | null });
-  const temporizadorDica = useRef<number | undefined>(undefined);
+  // Todos os dedos na tela, inclusive os que começaram num controle (fora de `ponteiros`).
+  const dedos = useRef({ naTela: 0, variosNoGesto: false });
 
   const escalaBase =
     (Math.min(tamanho.w, tamanho.h) / lado) * OCUPACAO_INICIAL || 0;
@@ -152,14 +153,7 @@ export function useVistaMapa({ lado, kMaximo, onToque }: Opcoes) {
     const no = elemento.current;
     if (!no) return;
     function aoRolar(evento: WheelEvent) {
-      if (!evento.ctrlKey && !evento.metaKey) {
-        setDicaRolagem(true);
-        window.clearTimeout(temporizadorDica.current);
-        temporizadorDica.current = window.setTimeout(() => {
-          setDicaRolagem(false);
-        }, DURACAO_DICA_MS);
-        return;
-      }
+      if (!evento.ctrlKey && !evento.metaKey) return;
       evento.preventDefault();
       const { x, y } = pontoLocal(evento.clientX, evento.clientY);
       zoomEm(Math.exp(-evento.deltaY * 0.01), x, y);
@@ -167,9 +161,31 @@ export function useVistaMapa({ lado, kMaximo, onToque }: Opcoes) {
     no.addEventListener("wheel", aoRolar, { passive: false });
     return () => {
       no.removeEventListener("wheel", aoRolar);
-      window.clearTimeout(temporizadorDica.current);
     };
   }, [pontoLocal, zoomEm]);
+
+  useEffect(() => {
+    const no = elemento.current;
+    if (!no) return;
+    function contar(evento: TouchEvent) {
+      const quantos = evento.touches.length;
+      dedos.current.naTela = quantos;
+      if (quantos > 1) dedos.current.variosNoGesto = true;
+      else if (evento.type === "touchstart")
+        dedos.current.variosNoGesto = false;
+    }
+    const tipos = [
+      "touchstart",
+      "touchmove",
+      "touchend",
+      "touchcancel",
+    ] as const;
+    for (const tipo of tipos)
+      no.addEventListener(tipo, contar, { passive: true });
+    return () => {
+      for (const tipo of tipos) no.removeEventListener(tipo, contar);
+    };
+  }, []);
 
   function aoPressionar(evento: PointerEvent<HTMLDivElement>) {
     if (evento.pointerType === "mouse" && evento.button !== 0) return;
@@ -196,22 +212,37 @@ export function useVistaMapa({ lado, kMaximo, onToque }: Opcoes) {
       const [, p] = outro;
       const antes = Math.hypot(anterior.x - p.x, anterior.y - p.y);
       const depois = Math.hypot(atual.x - p.x, atual.y - p.y);
+      const fator = antes > 0 ? depois / antes : 1;
+      // O ponto do mapa sob o meio dos dois dedos acompanha o meio: o mesmo gesto move e aproxima.
+      const meioAntes = pontoLocal(
+        (anterior.x + p.x) / 2,
+        (anterior.y + p.y) / 2,
+      );
       const meio = pontoLocal((atual.x + p.x) / 2, (atual.y + p.y) / 2);
-      if (antes > 0) zoomEm(depois / antes, meio.x, meio.y);
+      aplicar((v) => {
+        const k = Math.min(kMaximo, Math.max(1, v.k * fator));
+        const razao = k / v.k;
+        return {
+          k,
+          x: meio.x - (meioAntes.x - v.x) * razao,
+          y: meio.y - (meioAntes.y - v.y) * razao,
+        };
+      });
       gesto.current.moveu = true;
       setEmGesto(true);
     } else {
+      // Um dedo sozinho é da página: só o mouse, a caneta e o dedo com outro pousado na tela arrastam o mapa.
+      if (evento.pointerType === "touch" && dedos.current.naTela < 2) {
+        ponteiros.current.set(evento.pointerId, atual);
+        return;
+      }
       const dx = atual.x - anterior.x;
       const dy = atual.y - anterior.y;
       if (!gesto.current.moveu && Math.hypot(dx, dy) < LIMIAR_ARRASTO_PX)
         return;
       gesto.current.moveu = true;
-      const toqueComMapaInteiro =
-        evento.pointerType === "touch" && vista.k === 1;
-      if (!toqueComMapaInteiro) {
-        setEmGesto(true);
-        aplicar((v) => ({ ...v, x: v.x + dx, y: v.y + dy }));
-      }
+      setEmGesto(true);
+      aplicar((v) => ({ ...v, x: v.x + dx, y: v.y + dy }));
     }
     ponteiros.current.set(evento.pointerId, atual);
   }
@@ -220,7 +251,9 @@ export function useVistaMapa({ lado, kMaximo, onToque }: Opcoes) {
     if (!ponteiros.current.delete(evento.pointerId)) return;
     if (ponteiros.current.size > 0) return;
     setEmGesto(false);
-    if (!gesto.current.moveu && evento.type === "pointerup")
+    const doisDedos =
+      evento.pointerType === "touch" && dedos.current.variosNoGesto;
+    if (!gesto.current.moveu && !doisDedos && evento.type === "pointerup")
       onToque(gesto.current.alvo);
   }
 
@@ -231,7 +264,6 @@ export function useVistaMapa({ lado, kMaximo, onToque }: Opcoes) {
     noMapa,
     pontoLocal,
     emGesto,
-    dicaRolagem,
     elemento,
     zoomEm,
     enquadrar,

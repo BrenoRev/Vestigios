@@ -2,6 +2,29 @@
 @import "./fonts.css";
 @import "./tokens.css";
 
+@layer base {
+  /* O preflight do Tailwind v4 deixa botões com o cursor padrão; aqui todo clicável mostra a mão. */
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  /* O "Menu Guia" fica fixo nos primeiros 73 px da tela (círculo e barra de progresso): sem esta
+     margem, o rótulo e o título do capítulo escolhido no índice ficam debaixo dele. */
+  main section[id] {
+    scroll-margin-top: var(--spacing-espaco-8);
+  }
+
+  /* Título ou `main` que recebe o foco só por script (o capítulo escolhido no índice, a página nova,
+     o "Pular para o conteúdo"): o foco serve ao leitor de tela e ao Tab seguinte; eles não são
+     clicáveis, então não ganham contorno. */
+  :is(main, h1, h2)[tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
 /* Cobre só animações CSS; as do Motion são reduzidas pelo MotionConfig em App.tsx. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -14,8 +37,64 @@
   }
 }
 
+/*
+ * Transições de página (View Transitions API, via `viewTransition` do React Router; ADR-023, adendo
+ * das transições de página). O Figma não define movimento. O cartão ou bloco que abre a página
+ * cresce até o topo dela enquanto as duas páginas se cruzam; sem a API, a navegação é instantânea.
+ */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out-cubic);
+}
+
+/* O cartão some no começo do voo: ampliado até a largura do cabeçalho, o texto dele viraria um borrão. */
+::view-transition-old(*) {
+  animation-duration: 200ms;
+}
+
+/* As duas páginas se cruzam em sincronia (o plus-lighter soma as duas) e terminam antes de o cartão pousar. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+/*
+ * "Zoom saindo do capítulo": o capítulo 3, muito mais alto que o topo do mapa, encolhe inteiro dentro
+ * dele em vez de vazar, e fica visível por mais tempo que o cartão das histórias para o encolhimento ser lido.
+ */
+::view-transition-group(rota-mapa),
+::view-transition-new(rota-mapa) {
+  animation-duration: 600ms;
+}
+
+::view-transition-old(rota-mapa) {
+  animation-duration: 450ms;
+}
+
+::view-transition-old(rota-mapa),
+::view-transition-new(rota-mapa) {
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @utility borda-1-5 {
   border-width: 1.5px;
+}
+
+/* Hover dos botões com contorno: o Figma passa a borda de 1,5 para 2 px. A sombra interna de 0,5 px
+   dá a mesma espessura visual sem mudar o tamanho da caixa (mudar a borda empurrava o layout). */
+@utility borda-hover-2 {
+  box-shadow: inset 0 0 0 0.5px currentColor;
 }
 
 @utility largura-1-5 {

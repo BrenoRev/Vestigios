@@ -29,12 +29,13 @@ export function LegendaIndicador({
   return (
     <div className="font-public-sans text-14 leading-apuracao">
       <p className="text-texto-suave">{titulo}</p>
+      {/* Faixa e contagem encolhem até o texto em tela estreita, sem a linha vazar do painel. */}
       {classes && (
         <ul className="mt-espaco-2 flex flex-col gap-espaco-1">
           {classes.map((item) => (
             <li key={item.rotulo} className="flex items-center gap-espaco-2">
               <span aria-hidden className={`h-4 w-6 shrink-0 ${item.classe}`} />
-              <span className="w-28 shrink-0 whitespace-nowrap tabular-nums">
+              <span className="w-28 whitespace-nowrap tabular-nums">
                 {item.rotulo}
               </span>
               <span aria-hidden className="h-2 grow bg-papel-200">
@@ -45,7 +46,7 @@ export function LegendaIndicador({
                   className={`block h-full origin-left rounded-r-raio-1 transition-transform duration-300 ease-out-cubic ${item.classe}`}
                 />
               </span>
-              <span className="w-20 shrink-0 text-right text-texto-suave tabular-nums">
+              <span className="w-20 text-right whitespace-nowrap text-texto-suave tabular-nums">
                 {item.quantidade} {sufixoQuantidade}
               </span>
             </li>

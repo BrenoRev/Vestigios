@@ -69,7 +69,8 @@ export const textosMapa: TextosMapa = {
     protegidos: {
       nome: "Imóveis protegidos",
       unidade: "imóveis",
-      descricao: "Imóveis tombados ou classificados como IEP no bairro.",
+      descricao:
+        "Imóveis tombados ou classificados como Imóvel Especial de Preservação (IEP) no bairro.",
     },
   },
   rotuloIndicadores: "Indicador",
@@ -83,15 +84,22 @@ export const textosMapa: TextosMapa = {
     afastar: "Afastar",
     inicio: "Ver o Recife inteiro",
   },
-  dicaRolagem: "Use Ctrl + rolagem para aproximar o mapa",
+  dicas: {
+    rolagem: "Use Ctrl + rolagem para aproximar o mapa",
+    rolagemMac: "Use ⌘ + rolagem para aproximar o mapa",
+    doisDedos: "Use dois dedos para mover o mapa",
+  },
   dicaGestos:
-    "Arraste para mover; use os botões, Ctrl + rolagem ou dois dedos para aproximar.",
+    "Arraste com o mouse ou com dois dedos para mover o mapa; para aproximar, use os botões, dois dedos ou Ctrl + rolagem (⌘ no Mac).",
+  siglas:
+    "Nas fichas, PEUC é Parcelamento, Edificação ou Utilização Compulsórios, e IEP é Imóvel Especial de Preservação.",
   mostrarPredios: "Prédios",
+  rotuloMostrarPredios: "Mostrar os prédios no mapa",
   legendaPredios: "Situação dos prédios",
   legendaClasses: "Quartis de todos os anos e bairros",
   legendaCirculos: "Área do círculo proporcional ao total",
   bairrosNaClasse: "bairros",
-  fechar: "Fechar",
+  fechar: (nome) => `Fechar ${nome}`,
   posicao: "Posição",
   de: "de",
   medianaRecife: "Mediana dos bairros",

@@ -47,7 +47,8 @@ export function HeroSection({ conteudo }: HeroSectionProps) {
         <a
           href={`#${seta.alvo}`}
           aria-label={seta.rotulo}
-          className="flex size-9 shrink-0 items-center justify-center text-pagina transition-transform duration-300 ease-out-cubic hover:translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:size-12 lg:size-15"
+          // No Mobile o desenho tem 36px; o ::after leva a área de toque a 44px sem mudar a seta.
+          className="relative flex size-9 shrink-0 items-center justify-center text-pagina transition-transform duration-300 ease-out-cubic after:absolute after:-inset-1 hover:translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:size-12 lg:size-15"
         >
           <ArrowDownIcon aria-hidden weight="light" className="size-full" />
         </a>

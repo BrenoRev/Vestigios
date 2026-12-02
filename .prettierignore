@@ -3,3 +3,4 @@ node_modules/
 package-lock.json
 BASE.MD
 src/prototipo/mapa-base.json
+.claude/worktrees/

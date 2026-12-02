@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import {
   CartaoCapituloTeatro,
@@ -45,7 +46,7 @@ const ANOS_MARCOS = [
   "text-marco-2024",
 ];
 
-// Uma entrada por cartão, na ordem do conteúdo (a do Desktop): o Tablet e o Mobile trocam o segundo e o terceiro de lugar, e cada cartão tem medidas e variante de botão próprias no frame.
+// Uma entrada por cartão, na ordem das subpáginas em todos os tamanhos: o frame do Tablet e do Mobile troca o segundo e o terceiro de lugar, mas assim a tela segue a mesma ordem do teclado e do leitor de tela. Cada cartão leva as medidas e a variante de botão que tem no frame.
 const CARTOES_CAPITULO: MedidasCartaoCapitulo[] = [
   {
     cartao: "gap-5 px-4 md:px-11",
@@ -55,23 +56,21 @@ const CARTOES_CAPITULO: MedidasCartaoCapitulo[] = [
     botao: "px-3.5 py-2 text-16 lg:px-6 lg:py-3 lg:text-22",
   },
   {
-    cartao:
-      "order-3 gap-5.75 px-3.5 md:h-53.5 md:justify-end md:gap-5.25 md:px-11 lg:order-2",
+    cartao: "gap-5.75 px-3.5 md:h-53.5 md:justify-end md:gap-5.25 md:px-11",
     blocoTitulo: "gap-2.75 md:gap-0",
     titulo: "text-24 md:text-36",
     texto: "lg:w-115",
     botao: "px-3.5 py-2 text-14 lg:px-6 lg:py-3 lg:text-22",
   },
   {
-    cartao:
-      "order-2 gap-5 px-3.5 md:h-53.5 md:justify-end md:gap-5.25 md:px-11 lg:order-3",
+    cartao: "gap-5 px-3.5 md:h-53.5 md:justify-end md:gap-5.25 md:px-11",
     blocoTitulo: "",
     titulo: "text-28 md:text-36 lg:text-40",
     texto: "lg:w-127.25",
     botao: "px-3.5 py-2 text-14 lg:px-6 lg:py-3 lg:text-22",
   },
   {
-    cartao: "order-4 gap-4 px-3.5 md:gap-10 md:px-11",
+    cartao: "gap-4 px-3.5 md:gap-10 md:px-11",
     blocoTitulo: "",
     titulo: "text-28 md:text-34 lg:text-36",
     texto: "",
@@ -98,13 +97,17 @@ export function TeatroValdemarDeOliveira() {
       id="teatro-valdemar-de-oliveira"
       className="overflow-hidden bg-fundo-teatro"
     >
-      <main className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-11.25 md:p-12 lg:gap-14 lg:p-13">
+      <BarraProgresso />
+      <main
+        id="conteudo"
+        className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-11.25 md:p-12 lg:gap-14 lg:p-13"
+      >
         <div className="flex flex-col">
           <CabecalhoHistoria
             conteudo={cabecalho}
             classeEspaco="mt-7 md:mt-11.25 lg:mt-6"
             classeRetornar="top-5.5 md:-top-1 lg:-top-2"
-            classeTrilha="h-22.5 text-11-5 md:h-15.75 md:text-14 lg:h-13.5 lg:text-16"
+            classeTrilha="min-h-22.5 pt-14 text-11-5 md:min-h-15.75 md:pt-0 md:text-14 lg:min-h-13.5 lg:text-16"
             classeTitulo="text-36 md:text-48 lg:text-64"
             classeSubtitulo="-mt-0.25 text-32 md:text-44 md:whitespace-pre-wrap lg:-mt-0.5 lg:text-54"
           />
@@ -182,6 +185,8 @@ export function TeatroValdemarDeOliveira() {
           </header>
 
           <div className="relative flex flex-col items-center gap-1.75">
+            {/* O frame não tem barra nem setas: o snap para em cada cartão, e o scroll-padding deixa o primeiro onde o frame o põe.
+                Pelo teclado, o Tab passa pelo botão de cada cartão e o traz inteiro para a tela (useFocoNaNavegacao). */}
             <ul
               onScroll={(evento) => {
                 setDepoimentoVisivel(
@@ -190,10 +195,10 @@ export function TeatroValdemarDeOliveira() {
                   ),
                 );
               }}
-              className="-mx-5.5 rolagem-oculta flex gap-7 self-stretch overflow-x-auto px-5.5 pb-2 md:-mx-12 md:px-12 lg:mx-0 lg:justify-between lg:overflow-visible lg:px-0 lg:pb-0"
+              className="-mx-5.5 rolagem-oculta flex snap-x snap-mandatory scroll-px-5.5 gap-7 self-stretch overflow-x-auto px-5.5 pb-2 md:-mx-12 md:scroll-px-12 md:px-12 lg:mx-0 lg:justify-between lg:overflow-visible lg:px-0 lg:pb-0"
             >
               {vozes.depoimentos.map((depoimento, indice) => (
-                <li key={depoimento.nome} className="flex">
+                <li key={depoimento.nome} className="flex snap-start">
                   <CartaoDepoimento
                     depoimento={depoimento}
                     rotuloBotao={vozes.rotuloBotao}
@@ -264,8 +269,8 @@ export function TeatroValdemarDeOliveira() {
                 <Texto valor={coxia.textoTabletMobile} />
               </p>
             </div>
-            {/* No Mobile o desenho fica no fluxo, sob o texto; no Tablet e no Desktop ele flutua à direita e passa da borda, como no frame. */}
-            <div className="pointer-events-none -mt-6 -ml-3 w-85 md:absolute md:top-4.25 md:left-80.5 md:mt-0 md:ml-0 md:w-161.5 lg:-top-21.5 lg:left-109.5 lg:w-219.75">
+            {/* No Mobile o desenho fica no fluxo, sob o texto, e passa 12px da coluna de cada lado (margem negativa em vez de largura fixa, que vazaria da tela abaixo de 360px); no Tablet e no Desktop ele flutua à direita e passa da borda, como no frame. */}
+            <div className="pointer-events-none -mx-3 -mt-6 md:absolute md:top-4.25 md:left-80.5 md:mx-0 md:mt-0 md:w-161.5 lg:-top-21.5 lg:left-109.5 lg:w-219.75">
               <ImagemResponsiva
                 imagem={coxia.ilustracao}
                 sizes="(min-width: 1024px) 879px, (min-width: 768px) 646px, 340px"
@@ -279,9 +284,10 @@ export function TeatroValdemarDeOliveira() {
           aria-labelledby="capitulos-teatro"
           className="flex flex-col gap-10.5"
         >
+          {/* O frame só mostra o título no Desktop; abaixo dele ele fica para o leitor de tela, que precisa do h2 antes dos cartões (h3). */}
           <h2
             id="capitulos-teatro"
-            className={`hidden text-center lg:block lg:text-54 ${TITULO}`}
+            className={`sr-only text-center lg:not-sr-only lg:text-54 ${TITULO}`}
           >
             {capitulos.titulo}
           </h2>

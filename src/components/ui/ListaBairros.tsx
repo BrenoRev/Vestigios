@@ -60,8 +60,9 @@ export function ListaBairros({
             key={item.nome}
             className={`flex flex-col gap-espaco-3 py-espaco-4 ${item.nome === selecionado ? "-mx-5 bg-papel-100 px-5 md:-mx-6 md:px-6" : ""}`}
           >
+            {/* O nome cresce a partir de zero: em tela estreita, quem quebra primeiro é a unidade, sem o nome vazar do cartão. */}
             <div className="flex items-start justify-between gap-espaco-3">
-              <div className="flex items-baseline gap-espaco-2">
+              <div className="flex flex-1 items-baseline gap-espaco-2">
                 <span className="w-6 shrink-0 text-right font-ibm-plex-mono text-12 text-texto-suave tabular-nums">
                   {String(posicao + 1)}
                 </span>
@@ -70,12 +71,12 @@ export function ListaBairros({
                   onClick={() => {
                     onVerNoMapa(item.nome);
                   }}
-                  className="min-h-11 cursor-pointer text-left font-newsreader text-20 leading-none font-semibold underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque md:text-24"
+                  className="min-h-11 cursor-pointer text-left font-newsreader text-20 leading-none font-semibold underline decoration-1 underline-offset-4 hover:text-ferrugem-600 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque md:text-24"
                 >
                   {item.nome}
                 </button>
               </div>
-              <p className="shrink-0 text-right">
+              <p className="text-right">
                 <span className="block font-ibm-plex-mono text-20 leading-none font-semibold text-ferrugem-600 tabular-nums">
                   {item.valores[iAno]}
                 </span>

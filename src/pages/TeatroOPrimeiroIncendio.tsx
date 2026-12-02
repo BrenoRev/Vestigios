@@ -1,3 +1,4 @@
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
@@ -25,21 +26,25 @@ export function TeatroOPrimeiroIncendio() {
       id="o-primeiro-incendio"
       className="relative overflow-hidden bg-fundo-incendio"
     >
+      <BarraProgresso />
       <FaixaCabecalhoTeatro
         fundo={cabecalho.fundo}
         className="top-0 h-54.75 md:h-66.75 lg:h-92.75"
       />
 
-      <main className="relative mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-9 md:p-9 lg:gap-11.5 lg:p-13">
+      <main
+        id="conteudo"
+        className="relative mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-9 md:p-9 lg:gap-11.5 lg:p-13"
+      >
         <CabecalhoHistoria
           conteudo={cabecalho.conteudo}
           destino={rotaTeatro}
           classeCor="text-ruina-100 lg:text-branco"
           classePosicaoX="-left-1.75 md:-left-3.5 lg:-left-1"
           classeRetornar="top-0.25 md:-top-3.25 lg:top-5.5"
-          classeTrilha="h-21.5 w-78.75 text-12 md:h-20.75 md:w-163 md:text-16 lg:h-32.5 lg:w-auto lg:text-18"
+          classeTrilha="min-h-21.5 w-78.75 pt-8.5 text-12 md:min-h-20.75 md:w-163 md:pt-0 md:text-16 lg:min-h-32.5 lg:w-auto lg:text-18"
           classeAtual="md:block lg:inline"
-          classeEspaco="mt-7 flex h-20.75 flex-col md:mt-9 md:h-30 md:justify-center lg:mt-11.5 lg:h-35.75"
+          classeEspaco="mt-7 flex min-h-20.75 flex-col md:mt-9 md:min-h-30 md:justify-center lg:mt-11.5 lg:min-h-35.75"
           classeTitulo="text-34 text-branco md:text-46 lg:text-56"
           classeSubtitulo="font-public-sans text-18 leading-6.5 font-medium tracking-texto text-branco md:text-24 md:leading-texto lg:text-28"
         />
@@ -68,9 +73,10 @@ export function TeatroOPrimeiroIncendio() {
             <p className={`md:w-93.75 ${TEXTO}`}>
               <Texto valor={noite.nota} />
             </p>
+            {/* No Mobile o frame passa a foto 3px da coluna; a margem negativa faz isso sem a largura fixa, que vazaria da tela abaixo de 360px. */}
             <EspacoReservado
               pendencia={noite.imagem}
-              className="h-32.25 w-79.75 md:absolute md:top-0 md:left-93.75 md:h-26 md:w-80.25"
+              className="-mr-0.75 h-32.25 md:absolute md:top-0 md:left-93.75 md:mr-0 md:h-26 md:w-80.25"
             />
           </div>
           <EspacoReservado
@@ -94,7 +100,7 @@ export function TeatroOPrimeiroIncendio() {
           <div className="flex flex-col gap-5.5 md:flex-row md:gap-18.75 lg:justify-between lg:gap-0">
             <FotoComLegenda
               foto={mobilizacao.foto}
-              className="w-77.75 gap-3.5 lg:w-127.5"
+              className="w-77.75 max-w-full gap-3.5 lg:w-127.5"
               classeImagem="h-50.5 md:h-70.75 lg:h-63.75"
             />
             <figure className="flex flex-col items-center gap-4.5 rounded-raio-2 bg-branco/95 p-4 text-terra-900 shadow-elevado md:flex-1 md:self-start lg:w-97.25 lg:flex-none">
@@ -127,7 +133,7 @@ export function TeatroOPrimeiroIncendio() {
             </p>
             <FotoComLegenda
               foto={retorno.foto}
-              className="w-77.75 gap-3.5"
+              className="w-77.75 max-w-full gap-3.5"
               classeImagem="h-50.5 md:h-90.25 lg:h-70.75"
               classeLegenda="self-start md:self-end"
             />

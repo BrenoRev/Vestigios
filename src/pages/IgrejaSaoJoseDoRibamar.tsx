@@ -1,3 +1,4 @@
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { Texto } from "../components/ui/Texto";
@@ -36,7 +37,11 @@ export function IgrejaSaoJoseDoRibamar() {
 
   return (
     <div className="bg-fundo-historia">
-      <main className="mx-auto flex max-w-5xl flex-col gap-9 p-5.5 md:gap-12 md:p-12 lg:gap-14 lg:p-13">
+      <BarraProgresso />
+      <main
+        id="conteudo"
+        className="mx-auto flex max-w-5xl flex-col gap-9 p-5.5 md:gap-12 md:p-12 lg:gap-14 lg:p-13"
+      >
         <CabecalhoHistoria
           conteudo={cabecalho}
           classeEspaco="mt-9 md:mt-12 lg:mt-6"
@@ -71,9 +76,10 @@ export function IgrejaSaoJoseDoRibamar() {
         </section>
 
         <section className="flex flex-col gap-10 md:flex-row lg:items-start lg:justify-between lg:gap-0">
+          {/* O frame passa a foto 2px da coluna no Mobile; a margem negativa faz isso sem a largura fixa, que vazaria da tela abaixo de 360px. */}
           <EspacoReservado
             pendencia={irmandade.imagem}
-            className="order-2 h-50 w-79.5 md:order-none md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-155.75 lg:w-86.5 lg:self-auto"
+            className="order-2 -mr-0.5 h-50 md:order-none md:mr-0 md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-155.75 lg:w-86.5 lg:self-auto"
           />
           <div className="flex flex-col gap-5.5 md:flex-1 lg:w-134 lg:flex-none">
             <h2 className={`${TITULO} ${TAMANHO_TITULO}`}>
@@ -101,7 +107,7 @@ export function IgrejaSaoJoseDoRibamar() {
           </div>
           <div className="flex flex-col gap-5.75 md:flex-row lg:gap-11.5">
             <p
-              className={`order-2 w-78 self-end text-ruina-100 md:order-none md:shrink-0 md:self-auto lg:w-104.25 ${TEXTO_BASE} ${TAMANHO_TEXTO}`}
+              className={`order-2 w-78 max-w-full self-end text-ruina-100 md:order-none md:shrink-0 md:self-auto lg:w-104.25 ${TEXTO_BASE} ${TAMANHO_TEXTO}`}
             >
               <Texto valor={estrutura.texto} />
             </p>

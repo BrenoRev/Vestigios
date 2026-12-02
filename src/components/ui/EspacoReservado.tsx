@@ -12,8 +12,7 @@ export function EspacoReservado({
   return (
     <div
       aria-hidden
-      title={pendencia.descricao}
-      data-pendente
+      data-pendente={pendencia.descricao}
       className={`espaco-reservado ${className}`}
     />
   );

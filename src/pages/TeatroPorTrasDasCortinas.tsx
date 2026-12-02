@@ -1,3 +1,4 @@
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
@@ -42,20 +43,24 @@ export function TeatroPorTrasDasCortinas() {
       id="por-tras-das-cortinas"
       className="relative overflow-hidden bg-ruina-100"
     >
+      <BarraProgresso />
       <FaixaCabecalhoTeatro
         fundo={cabecalho.fundo}
         className="top-0.25 h-66.25 md:h-60.5 lg:top-0 lg:h-81.25"
       />
 
-      <main className="relative mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-10 md:p-9 lg:gap-11.5 lg:p-13">
+      <main
+        id="conteudo"
+        className="relative mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-10 md:p-9 lg:gap-11.5 lg:p-13"
+      >
         <CabecalhoHistoria
           conteudo={cabecalho.conteudo}
           destino={rotaTeatro}
           classeCor="text-tinta-600"
           classePosicaoX="-left-1.75 md:-left-3.5 lg:-left-1"
           classeRetornar="top-0.25 md:-top-3.25 lg:top-5.5"
-          classeTrilha="h-17.75 w-78.75 text-12 md:h-13.5 md:w-auto lg:h-21 lg:text-16"
-          classeEspaco="mt-2.5 flex h-40.75 flex-col justify-center md:h-35.75 lg:mt-11.5"
+          classeTrilha="min-h-17.75 w-78.75 pt-8.5 text-12 md:min-h-13.5 md:w-auto md:pt-0 lg:min-h-21 lg:text-16"
+          classeEspaco="mt-2.5 flex min-h-40.75 flex-col justify-center md:min-h-35.75 lg:mt-11.5"
           classeTitulo="text-36 text-tinta-600 md:text-48 lg:text-56"
           classeSubtitulo="font-public-sans text-20 leading-texto font-medium tracking-texto text-tinta-600 md:text-24 lg:text-22"
         />
@@ -71,7 +76,7 @@ export function TeatroPorTrasDasCortinas() {
           </p>
           <FotoComLegenda
             foto={abertura.foto}
-            className="w-77.75 gap-3.5 lg:w-104.5"
+            className="w-77.75 max-w-full gap-3.5 lg:w-104.5"
             classeImagem="h-50.5 md:h-58.25 lg:h-45.25"
             classeTamanhoLegenda="text-12 lg:text-14"
           />
@@ -82,9 +87,10 @@ export function TeatroPorTrasDasCortinas() {
         </p>
 
         <div className="flex flex-col gap-5.5 md:flex-row lg:gap-13.75">
+          {/* No Mobile o frame passa a foto 12px da coluna; a margem negativa faz isso sem a largura fixa, que vazaria da tela abaixo de 360px. */}
           <FotoComLegenda
             foto={tradicao.foto}
-            className="w-82 gap-3.5"
+            className="-mr-3 gap-3.5 md:mr-0 md:w-82"
             classeImagem="h-67.25"
           />
           <p className={`md:flex-1 ${TEXTO}`}>
@@ -106,7 +112,7 @@ export function TeatroPorTrasDasCortinas() {
           </div>
           <FotoComLegenda
             foto={coletivo.foto}
-            className="w-77.75 gap-5"
+            className="w-77.75 max-w-full gap-5"
             classeImagem="h-57 md:h-85 lg:h-70.75"
             classeLegenda="self-end"
             classeTamanhoLegenda="text-12 lg:text-14"
@@ -153,7 +159,7 @@ export function TeatroPorTrasDasCortinas() {
           <div className="flex flex-col gap-4.75 md:flex-row md:items-center">
             <FotoComLegenda
               foto={passagem.lembranca.foto}
-              className="w-77.75 gap-3.5"
+              className="w-77.75 max-w-full gap-3.5"
               classeImagem="h-72.75 md:h-87 lg:h-82"
             />
             <div className="flex flex-col gap-4 md:flex-1 lg:w-141.25 lg:flex-none lg:gap-6 lg:pt-4">
@@ -196,7 +202,7 @@ export function TeatroPorTrasDasCortinas() {
           </div>
           <FotoComLegenda
             foto={aprendizado.foto}
-            className="w-77.75 gap-5 self-end md:w-64 md:self-auto lg:w-77.75"
+            className="w-77.75 max-w-full gap-5 self-end md:w-64 md:self-auto lg:w-77.75"
             classeImagem="h-108.75 md:h-116.75 lg:h-108.75"
             classeLegenda="self-end"
           />
