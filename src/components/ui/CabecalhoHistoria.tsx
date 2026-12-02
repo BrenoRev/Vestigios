@@ -1,5 +1,6 @@
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import iconeRetornar from "../../assets/images/icone-retornar.svg";
+import { useTransicaoDaRota } from "../../hooks/useTransicaoDaRota";
 import type { ConteudoCabecalhoHistoria } from "../../types/historias";
 import { Icone } from "./Icone";
 
@@ -22,7 +23,7 @@ interface CabecalhoHistoriaProps {
   classeAtual?: string;
 }
 
-// A seta é a instância "Retornar" do Menu Navegação, espelhada e fora do fluxo no frame; nas histórias o clique leva ao topo da página principal (frame 7:3).
+// A seta é a instância "Retornar" do Menu Navegação, espelhada e fora do fluxo no frame; nas histórias o destino é a página principal (frame 7:3).
 export function CabecalhoHistoria({
   conteudo,
   classeEspaco,
@@ -36,10 +37,40 @@ export function CabecalhoHistoria({
   classePosicaoX = "left-0 lg:-left-1",
   classeAtual = "",
 }: CabecalhoHistoriaProps) {
+  // O cabeçalho é o topo de onde chega o cartão do Cap. 4 (histórias) ou o bloco do Cap. 3 (mapa).
+  const localizacao = useLocation();
+  const { pathname } = localizacao;
+  const estado: unknown = localizacao.state;
+  const estiloTransicao = useTransicaoDaRota(pathname);
+  const navegar = useNavigate();
+  // O `Link` só faz PUSH, e o ScrollRestoration só devolve a posição no POP: quando o leitor veio do próprio destino
+  // da seta (a origem vem no estado dos links de `CartaoHistoria` e `Botao`), a seta volta no histórico, ao ponto onde
+  // ele estava. Em acesso direto, link externo ou nova aba não há origem, e o `Link` leva ao destino. O href fica.
+  const origem =
+    typeof estado === "object" &&
+    estado !== null &&
+    "origem" in estado &&
+    typeof estado.origem === "string"
+      ? estado.origem
+      : null;
+  const voltaNoHistorico = origem === destino.replace(/#.*$/, "");
+
   return (
-    <header className="relative flex flex-col">
+    <header style={estiloTransicao} className="relative flex flex-col">
       <Link
         to={destino}
+        viewTransition
+        onClick={(evento) => {
+          const novaAba =
+            evento.button !== 0 ||
+            evento.metaKey ||
+            evento.ctrlKey ||
+            evento.shiftKey ||
+            evento.altKey;
+          if (!voltaNoHistorico || novaAba) return;
+          evento.preventDefault();
+          void navegar(-1);
+        }}
         aria-label={conteudo.rotuloRetornar}
         className={`absolute flex size-8 items-center justify-center rounded-raio-cheio transition-transform duration-300 ease-out-cubic hover:-translate-x-1 focus-visible:outline-2 focus-visible:outline-current ${classeCor} ${classePosicaoX} ${classeRetornar}`}
       >

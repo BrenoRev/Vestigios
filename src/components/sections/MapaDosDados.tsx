@@ -1,5 +1,5 @@
 import { useReducedMotion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useVistaMapa } from "../../hooks/useVistaMapa";
 import type {
   BaseMapa,
@@ -109,6 +109,13 @@ function campos(predio: Predio, textos: TextosMapa): CampoFicha[] {
   ];
 }
 
+/** Sem campo próprio nos dados: sai de `anoReferencia − anosSemUso`; prédio em uso (null) não tem. */
+function anoDoAbandono(predio: Predio) {
+  return predio.anosSemUso === null
+    ? null
+    : predio.anoReferencia - predio.anosSemUso;
+}
+
 function notas(predio: Predio, textos: TextosMapa) {
   return [
     `${textos.valores.anoReferencia} ${String(predio.anoReferencia)}`,
@@ -137,6 +144,32 @@ export function MapaDosDados({
   );
   const refMapa = useRef<HTMLDivElement>(null);
   const movimentoReduzido = useReducedMotion();
+  // Quantas vezes a linha do tempo passou pelo ano do abandono de cada prédio: cada valor novo é um pulso.
+  const [pulsos, setPulsos] = useState<Readonly<Record<string, number>>>({});
+  const refIAno = useRef(iAno);
+
+  // A linha do tempo anda de dois em dois anos: o prédio pulsa no primeiro ano mostrado que alcança o
+  // do abandono, só avançando (anterior < abandono ≤ novo). Antes de 2012, nunca pulsa.
+  const mudarAno = useCallback(
+    (novo: number) => {
+      const de = anos[refIAno.current];
+      const ate = anos[novo];
+      refIAno.current = novo;
+      setIAno(novo);
+      if (movimentoReduzido || de === undefined || ate === undefined) return;
+      const alcancados = predios.filter((p) => {
+        const ano = anoDoAbandono(p);
+        return ano !== null && de < ano && ano <= ate;
+      });
+      if (alcancados.length === 0) return;
+      setPulsos((anteriores) => {
+        const novos = { ...anteriores };
+        for (const p of alcancados) novos[p.id] = (novos[p.id] ?? 0) + 1;
+        return novos;
+      });
+    },
+    [anos, predios, movimentoReduzido],
+  );
 
   const controle = useVistaMapa({
     lado: base.lado,
@@ -408,6 +441,7 @@ export function MapaDosDados({
                   id: p.id,
                   situacao: p.situacao,
                   rotulo: rotuloPredio(p),
+                  pulso: pulsos[p.id] ?? 0,
                 }))
               : []
           }
@@ -447,7 +481,7 @@ export function MapaDosDados({
               <LinhaDoTempo
                 anos={anos}
                 indice={iAno}
-                onMudar={setIAno}
+                onMudar={mudarAno}
                 rotuloAno={textos.rotuloAno}
                 rotuloTocar={textos.tocar}
                 rotuloPausar={textos.pausar}

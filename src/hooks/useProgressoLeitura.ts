@@ -1,4 +1,9 @@
-import { useMotionValueEvent, useScroll } from "motion/react";
+import {
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  type MotionValue,
+} from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 
 interface ProgressoLeitura {
@@ -6,6 +11,8 @@ interface ProgressoLeitura {
   atual: number;
   /** O índice lateral (Tablet e Desktop) já saiu da tela pelo topo. */
   indiceForaDaTela: boolean;
+  /** Quanto do capítulo atual já passou da linha de leitura, de 0 a 1. */
+  fracao: MotionValue<number>;
 }
 
 // O capítulo vira "atual" quando o topo dele passa desta fração da altura da tela.
@@ -16,18 +23,22 @@ export function useProgressoLeitura(
   alvos: readonly string[],
   idIndice: string,
 ): ProgressoLeitura {
-  const [progresso, setProgresso] = useState<ProgressoLeitura>({
+  const [progresso, setProgresso] = useState<Omit<ProgressoLeitura, "fracao">>({
     atual: -1,
     indiceForaDaTela: false,
   });
+  // Muda a cada quadro de rolagem: como MotionValue, não renderiza o componente de novo.
+  const fracao = useMotionValue(0);
   const { scrollY } = useScroll();
 
   const medir = useCallback(() => {
     const linha = window.innerHeight * LINHA_DE_LEITURA;
+    const caixas = alvos.map((alvo) =>
+      document.getElementById(alvo)?.getBoundingClientRect(),
+    );
     let atual = -1;
-    alvos.forEach((alvo, indice) => {
-      const secao = document.getElementById(alvo);
-      if (secao && secao.getBoundingClientRect().top <= linha) atual = indice;
+    caixas.forEach((caixa, indice) => {
+      if (caixa && caixa.top <= linha) atual = indice;
     });
     const indice = document.getElementById(idIndice);
     const indiceForaDaTela = indice
@@ -38,7 +49,24 @@ export function useProgressoLeitura(
         ? anterior
         : { atual, indiceForaDaTela },
     );
-  }, [alvos, idIndice]);
+
+    // O capítulo vai do próprio topo até o topo do seguinte (Quebra e Guia ficam no meio) ou, no último, até o fim dele.
+    const caixa = caixas[atual];
+    if (!caixa) {
+      fracao.set(0);
+      return;
+    }
+    const fim = caixas[atual + 1]?.top ?? caixa.bottom;
+    const fimDaPagina =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 1;
+    const extensao = fim - caixa.top;
+    fracao.set(
+      fimDaPagina || extensao <= 0
+        ? 1
+        : Math.min(1, Math.max(0, (linha - caixa.top) / extensao)),
+    );
+  }, [alvos, idIndice, fracao]);
 
   useEffect(() => {
     // A primeira medida espera o layout do quadro seguinte (a página pode abrir no meio, com âncora).
@@ -51,5 +79,5 @@ export function useProgressoLeitura(
   }, [medir]);
   useMotionValueEvent(scrollY, "change", medir);
 
-  return progresso;
+  return { ...progresso, fracao };
 }

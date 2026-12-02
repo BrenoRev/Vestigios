@@ -24,6 +24,56 @@
   }
 }
 
+/*
+ * Transições de página (View Transitions API, via `viewTransition` do React Router; ADR-023, adendo
+ * das transições de página). O Figma não define movimento. O cartão ou bloco que abre a página
+ * cresce até o topo dela enquanto as duas páginas se cruzam; sem a API, a navegação é instantânea.
+ */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out-cubic);
+}
+
+/* O cartão some no começo do voo: ampliado até a largura do cabeçalho, o texto dele viraria um borrão. */
+::view-transition-old(*) {
+  animation-duration: 200ms;
+}
+
+/* As duas páginas se cruzam em sincronia (o plus-lighter soma as duas) e terminam antes de o cartão pousar. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+/*
+ * "Zoom saindo do capítulo": o capítulo 3, muito mais alto que o topo do mapa, encolhe inteiro dentro
+ * dele em vez de vazar, e fica visível por mais tempo que o cartão das histórias para o encolhimento ser lido.
+ */
+::view-transition-group(rota-mapa),
+::view-transition-new(rota-mapa) {
+  animation-duration: 600ms;
+}
+
+::view-transition-old(rota-mapa) {
+  animation-duration: 450ms;
+}
+
+::view-transition-old(rota-mapa),
+::view-transition-new(rota-mapa) {
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @utility borda-1-5 {
   border-width: 1.5px;
 }

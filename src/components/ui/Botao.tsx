@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { Pendente } from "../../types/content";
 import { EspacoReservado } from "./EspacoReservado";
 
@@ -22,6 +22,8 @@ type BotaoProps = {
   classeTamanho?: string;
   /** Quadrado de 30px das variantes "+ icon", quadriculado no Figma. */
   icone?: Pendente;
+  /** Com `rota`: troca de página pela View Transitions API (ADR-023, adendo das transições de página). */
+  transicaoDePagina?: boolean;
 } & (
   | { alvo: string; rota?: never; onClick?: never; expandido?: never }
   | { rota: string; alvo?: never; onClick?: never; expandido?: never }
@@ -66,8 +68,10 @@ export function Botao({
   tamanho = "responsivo",
   classeTamanho,
   icone,
+  transicaoDePagina = false,
   ...acao
 }: BotaoProps) {
+  const { pathname } = useLocation();
   const { base, hover, borda } = ESTILOS[tema];
   const interativo = Boolean(acao.onClick ?? acao.rota ?? acao.alvo);
   const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${classeTamanho ?? TAMANHOS[tamanho]} ${base} ${interativo ? (borda ?? "") : ""}`;
@@ -113,7 +117,13 @@ export function Botao({
 
   if (acao.rota)
     return (
-      <Link to={acao.rota} className={classes}>
+      <Link
+        to={acao.rota}
+        // A seta do `CabecalhoHistoria` lê a origem para voltar no histórico, ao ponto onde o leitor estava.
+        state={{ origem: pathname }}
+        viewTransition={transicaoDePagina}
+        className={classes}
+      >
         {conteudo}
       </Link>
     );

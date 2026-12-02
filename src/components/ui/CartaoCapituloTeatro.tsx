@@ -71,6 +71,7 @@ export function CartaoCapituloTeatro({
             classeTamanho={medidas.botao}
             icone={iconeBotao}
             rota={capitulo.rota}
+            transicaoDePagina
           />
         </span>
         <span className="hidden lg:inline">
@@ -80,6 +81,7 @@ export function CartaoCapituloTeatro({
             classeTamanho={medidas.botao}
             icone={iconeBotao}
             rota={capitulo.rota}
+            transicaoDePagina
           />
         </span>
       </span>

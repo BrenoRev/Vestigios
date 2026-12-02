@@ -1,3 +1,4 @@
+import { useTransicaoDaRota } from "../../hooks/useTransicaoDaRota";
 import type { ConteudoPorTrasDasRuinas } from "../../types/pagina-inicial";
 import { Botao } from "../ui/Botao";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
@@ -10,9 +11,13 @@ interface OQueEstaPorTrasDasRuinasProps {
 export function OQueEstaPorTrasDasRuinas({
   conteudo,
 }: OQueEstaPorTrasDasRuinasProps) {
+  // O bloco azul encolhe até o topo do mapa ao abrir "Destroço em Dados" e volta a ser ele com a seta do mapa.
+  const estiloTransicao = useTransicaoDaRota(conteudo.rotaBotao);
+
   return (
     <section
       id={conteudo.alvo}
+      style={estiloTransicao}
       className="relative mx-auto flex max-w-5xl flex-col items-start gap-9 overflow-hidden bg-rio-700 p-12 text-branco lg:p-13"
     >
       {/* Fora do fluxo: o <picture> viraria item do flex e ganharia o gap. */}
@@ -44,6 +49,7 @@ export function OQueEstaPorTrasDasRuinas({
           rota={conteudo.rotaBotao}
           tema="E"
           tamanho="tablet-desktop"
+          transicaoDePagina
         />
       </div>
       <div className="relative h-61 w-full md:h-129.75 lg:h-160.25">
