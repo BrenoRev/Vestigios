@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import { useTravarRolagem } from "../../hooks/useTravarRolagem";
 import type { DepoimentoTeatro } from "../../types/historias";
 import { EspacoReservado } from "./EspacoReservado";
 import { PendenciaApuracao } from "./PendenciaApuracao";
@@ -20,6 +21,7 @@ export function DialogoDepoimento({
 }: DialogoDepoimentoProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const idTitulo = useId();
+  useTravarRolagem(aberto);
 
   useEffect(() => {
     const dialogo = ref.current;
@@ -46,14 +48,14 @@ export function DialogoDepoimento({
       ref={ref}
       aria-labelledby={idTitulo}
       onClose={aoFechar}
-      className="m-auto w-80 rounded-raio-14 bg-cartao-teatro p-0 text-ruina-600 backdrop:bg-transparent md:w-149 lg:w-222"
+      className="m-auto max-h-dvh w-80 overscroll-contain rounded-raio-14 bg-cartao-teatro p-0 text-ruina-600 backdrop:bg-transparent md:w-149 lg:w-222"
     >
       <div className="relative flex flex-col items-center gap-6 px-4.5 py-5.5 md:p-7 lg:flex-row lg:items-stretch lg:justify-center lg:px-13 lg:py-9.25">
         <button
           type="button"
           onClick={aoFechar}
           aria-label={rotuloFechar}
-          className="absolute top-3.25 right-2.25 flex size-4.5 items-center justify-center rounded-raio-cheio bg-fechar-fundo/64 transition-transform duration-300 ease-out-cubic hover:scale-110 focus-visible:outline-2 focus-visible:outline-fechar-traco md:top-3.75 md:right-3.75 md:size-6.5 lg:right-5.5"
+          className="absolute top-3.25 right-2.25 flex size-4.5 items-center justify-center rounded-raio-cheio bg-fechar-fundo/64 transition-transform duration-300 ease-out-cubic after:absolute after:-inset-3 hover:scale-125 hover:bg-fechar-fundo focus-visible:outline-2 focus-visible:outline-fechar-traco md:top-3.75 md:right-3.75 md:size-6.5 lg:right-5.5"
         >
           <span aria-hidden className="relative size-2.5 md:size-3 lg:size-4">
             <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rotate-45 rounded-raio-1 bg-fechar-traco lg:h-0.75" />
