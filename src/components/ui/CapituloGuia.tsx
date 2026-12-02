@@ -57,7 +57,7 @@ export function CapituloGuia({
         onClick={() => {
           setAberto(!aberto);
         }}
-        className={`size-6.5 shrink-0 items-center justify-center rounded-raio-12 borda-1-5 border-acordeao ${className}`}
+        className={`size-6.5 shrink-0 items-center justify-center rounded-raio-12 borda-1-5 border-acordeao transition-transform duration-300 ease-out-cubic hover:scale-110 ${className}`}
       >
         {/* Seta decorativa (o nome vem do aria-label); fechado, o Figma a espelha na vertical. */}
         <img

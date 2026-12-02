@@ -205,7 +205,7 @@ export function MapaInterativo({
   }
 
   const botaoZoom =
-    "flex size-11 cursor-pointer items-center justify-center border border-borda bg-superficie text-texto shadow-elevado focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+    "flex size-11 cursor-pointer items-center justify-center border border-borda bg-superficie text-texto shadow-elevado transition-transform duration-300 ease-out-cubic hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
   return (
     <div
@@ -402,7 +402,7 @@ export function MapaInterativo({
               aria-label={textos.fechar}
               title={textos.fechar}
               onClick={onFecharCartao}
-              className="absolute top-espaco-2 right-espaco-2 z-10 flex size-11 cursor-pointer items-center justify-center text-texto focus-visible:outline-2 focus-visible:outline-destaque"
+              className="absolute top-espaco-2 right-espaco-2 z-10 flex size-11 cursor-pointer items-center justify-center text-texto transition-transform duration-300 ease-out-cubic hover:scale-110 focus-visible:outline-2 focus-visible:outline-destaque"
             >
               <XIcon aria-hidden size={20} />
             </button>

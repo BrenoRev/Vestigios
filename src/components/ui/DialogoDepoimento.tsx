@@ -53,7 +53,7 @@ export function DialogoDepoimento({
           type="button"
           onClick={aoFechar}
           aria-label={rotuloFechar}
-          className="absolute top-3.25 right-2.25 flex size-4.5 items-center justify-center rounded-raio-cheio bg-fechar-fundo/64 focus-visible:outline-2 focus-visible:outline-fechar-traco md:top-3.75 md:right-3.75 md:size-6.5 lg:right-5.5"
+          className="absolute top-3.25 right-2.25 flex size-4.5 items-center justify-center rounded-raio-cheio bg-fechar-fundo/64 transition-transform duration-300 ease-out-cubic hover:scale-110 focus-visible:outline-2 focus-visible:outline-fechar-traco md:top-3.75 md:right-3.75 md:size-6.5 lg:right-5.5"
         >
           <span aria-hidden className="relative size-2.5 md:size-3 lg:size-4">
             <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rotate-45 rounded-raio-1 bg-fechar-traco lg:h-0.75" />

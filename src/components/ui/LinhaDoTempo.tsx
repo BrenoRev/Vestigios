@@ -15,7 +15,7 @@ interface LinhaDoTempoProps {
 
 const PASSO_MS = 900;
 const BOTAO =
-  "flex size-11 shrink-0 cursor-pointer items-center justify-center bg-terra-900 text-fundo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+  "flex size-11 shrink-0 cursor-pointer items-center justify-center bg-terra-900 text-fundo transition-transform duration-300 ease-out-cubic hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
 /**
  * Durante a reprodução o cursor desliza entre os anos (posição fracionária a

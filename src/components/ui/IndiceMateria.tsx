@@ -69,6 +69,11 @@ export function IndiceMateria({
                   className={`shrink-0 rounded-raio-cheio ${PONTO[estado]}`}
                 />
                 <span className={`largura-1-5 grow ${LINHA[estado]}`} />
+                {indice === conteudo.itens.length - 1 ? (
+                  <span
+                    className={`size-1.5 shrink-0 rounded-raio-cheio ${LINHA[estado]}`}
+                  />
+                ) : null}
               </span>
               <a
                 href={`#${item.alvo}`}
@@ -76,7 +81,7 @@ export function IndiceMateria({
                 onClick={() => {
                   onEscolher?.(item.alvo);
                 }}
-                className={`block w-26.25 pb-6.25 font-public-sans text-14 leading-legenda text-terra-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${PESO[estado]}`}
+                className={`block w-26.25 pb-6.25 font-public-sans text-14 leading-legenda text-terra-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${PESO[estado]}`}
               >
                 <span className="block">{item.numero}</span>
                 {item.titulo}
