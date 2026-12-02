@@ -1,7 +1,8 @@
 /*
- * Gera src/prototipo/mapa-base.json: os bairros e a água do Recife como
- * `path` SVG já projetados, com centro e caixa de cada bairro, a posição de cada prédio do mock e os
- * enquadramentos.
+ * Gera src/dados/mapa-base.json: os bairros e a água do Recife como `path`
+ * SVG já projetados, com centro e caixa de cada bairro, os enquadramentos e
+ * os parâmetros da projeção, que scripts/gerar-dados-mapa.mjs usa para pôr os
+ * pontos no mesmo lugar sem depender do d3-geo.
  *
  * Bases da Prefeitura do Recife (dados.recife.pe.gov.br, ODbL), fora do Git:
  * - "Limites dos Bairros 2023" (2 MB)
@@ -9,12 +10,10 @@
  * - "Recursos Hídricos", do conjunto Área urbana (25 MB)
  *   https://dados.recife.pe.gov.br/dataset/1702c764-ec7a-4ef0-9861-8acd0e40c819/resource/dc655db0-6b58-4334-8d72-1ef666de4b86/download/recursos-hidricos.geojson
  *
- * Uso: node scripts/gerar-mapa-prototipo.mjs caminho/bairros.geojson caminho/recursos-hidricos.geojson
- * O Node lê o .ts do mock direto, removendo os tipos, a partir do 22.18.
+ * Uso: node scripts/gerar-mapa-base.mjs caminho/bairros.geojson caminho/recursos-hidricos.geojson
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { geoMercator } from "d3-geo";
-import { prediosMock } from "../src/prototipo/mapa-mock.ts";
 
 const LADO = 1000;
 const MARGEM = 24;
@@ -24,13 +23,8 @@ const PASSO_MINIMO = 0.7;
 // Abaixo de 2 ha (canais e riachos) a água some até no enquadramento do
 // Centro; os 42 corpos maiores somam 99% da área.
 const AREA_MINIMA_AGUA_M2 = 20_000;
-const ENQUADRAMENTO_CENTRO = [
-  "teatro-valdemar-de-oliveira",
-  "igreja-sao-jose-do-ribamar",
-  "cine-art-palacio",
-  "cinema-sao-luiz",
-  "edificio-jk",
-];
+// Os pontos das camadas de vistorias e licenças só cobrem estes bairros.
+const BAIRROS_CENTRO = ["Recife", "Santo Antônio", "São José", "Boa Vista"];
 
 const [origemBairros, origemAgua] = process.argv.slice(2);
 if (!origemBairros || !origemAgua) {
@@ -70,17 +64,6 @@ function anelProjetado(anel) {
     pontos.push([x, y]);
   }
   return pontos;
-}
-
-function dentro([x, y], anel) {
-  let resultado = false;
-  for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
-    const [xi, yi] = anel[i];
-    const [xj, yj] = anel[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi)
-      resultado = !resultado;
-  }
-  return resultado;
 }
 
 // Comandos relativos encurtam o JSON em cerca de um terço; os deltas saem
@@ -158,24 +141,15 @@ const aguaProjetada = agua.features
   )
   .map((f) => caminho(projetarAneis(f.geometry)));
 
-const pontos = {};
-for (const predio of prediosMock) {
-  const { latitude, longitude } = predio.coordenada;
-  const [x, y] = projecao([longitude, latitude]);
-  pontos[predio.id] = { x: arredonda(x), y: arredonda(y) };
-  const bairro = bairrosProjetados.find((b) =>
-    b.aneis.some((a) => dentro([x, y], a)),
-  );
-  if (bairro?.nome !== predio.bairro)
-    console.warn(
-      `${predio.id}: o ponto cai em "${bairro?.nome ?? "nenhum bairro"}", o mock diz "${predio.bairro}".`,
-    );
-}
-
-function enquadramento(ids) {
-  const xs = ids.map((id) => pontos[id].x);
-  const ys = ids.map((id) => pontos[id].y);
-  const folga = 0.35;
+function enquadramento(nomes) {
+  const caixas = nomes.map((nome) => {
+    const bairro = bairrosProjetados.find((b) => b.nome === nome);
+    if (!bairro) throw new Error(`Bairro "${nome}" não existe na base.`);
+    return caixa(bairro.aneis);
+  });
+  const xs = caixas.flatMap(([x0, , x1]) => [x0, x1]);
+  const ys = caixas.flatMap(([, y0, , y1]) => [y0, y1]);
+  const folga = 0.08;
   const largura = Math.max(...xs) - Math.min(...xs);
   const altura = Math.max(...ys) - Math.min(...ys);
   const lado = Math.max(largura, altura) * (1 + 2 * folga);
@@ -198,15 +172,20 @@ const saida = {
     caixa,
   })),
   agua: aguaProjetada,
-  pontos,
   enquadramentos: {
     recife: { escala: 1, x: 0, y: 0 },
-    centro: enquadramento(ENQUADRAMENTO_CENTRO),
+    centro: enquadramento(BAIRROS_CENTRO),
+  },
+  // Mercator do d3-geo: x = tx + k·λ e y = ty − k·ln(tan(π/4 + φ/2)), em radianos.
+  projecao: {
+    k: projecao.scale(),
+    tx: projecao.translate()[0],
+    ty: projecao.translate()[1],
   },
 };
 
-const destino = new URL("../src/prototipo/mapa-base.json", import.meta.url);
+const destino = new URL("../src/dados/mapa-base.json", import.meta.url);
 writeFileSync(destino, JSON.stringify(saida));
 console.log(
-  `${saida.bairros.length} bairros, ${saida.agua.length} corpos d'água, ${Object.keys(pontos).length} prédios, ${(JSON.stringify(saida).length / 1024).toFixed(0)} KB.`,
+  `${saida.bairros.length} bairros, ${saida.agua.length} corpos d'água, ${(JSON.stringify(saida).length / 1024).toFixed(0)} KB.`,
 );
