@@ -1,6 +1,7 @@
 import type { ConteudoQuemPodeMudar } from "../../types/pagina-inicial";
 import { EspacoReservado } from "../ui/EspacoReservado";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
+import { Revelar } from "../ui/Revelar";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
 import { Texto } from "../ui/Texto";
 
@@ -54,14 +55,18 @@ export function QuemPodeMudarEsseCenario({
         <header className="flex flex-col md:h-74.5 md:justify-end lg:h-auto lg:flex-1 lg:justify-center">
           <div className="flex flex-col md:gap-8.25 lg:gap-12">
             <div className="flex flex-col gap-4">
-              <RotuloCapitulo
-                texto={conteudo.rotulo}
-                classeTravessao=""
-                className="text-22 text-verde-600 md:text-24 lg:text-28"
-              />
-              <h2 className="font-newsreader text-36 leading-none font-semibold md:text-48 lg:text-56">
-                {conteudo.titulo}
-              </h2>
+              <Revelar>
+                <RotuloCapitulo
+                  texto={conteudo.rotulo}
+                  classeTravessao=""
+                  className="text-22 text-verde-600 md:text-24 lg:text-28"
+                />
+              </Revelar>
+              <Revelar ordem={1}>
+                <h2 className="font-newsreader text-36 leading-none font-semibold md:text-48 lg:text-56">
+                  {conteudo.titulo}
+                </h2>
+              </Revelar>
             </div>
             <p className="font-public-sans text-16 leading-texto font-normal tracking-texto whitespace-pre-line md:text-20 lg:text-22">
               {conteudo.introducao}

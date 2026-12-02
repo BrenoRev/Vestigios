@@ -1,6 +1,7 @@
 import type { ConteudoFuturo } from "../../types/pagina-inicial";
 import { EspacoReservado } from "../ui/EspacoReservado";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
+import { Revelar } from "../ui/Revelar";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
 import { Texto } from "../ui/Texto";
 
@@ -23,14 +24,18 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
       className="mx-auto flex max-w-5xl flex-col gap-9 overflow-hidden bg-pagina p-5.5 md:p-12 lg:p-13"
     >
       <header className="flex flex-col gap-4">
-        <RotuloCapitulo
-          texto={conteudo.rotulo}
-          classeTravessao=""
-          className="text-20 text-verde-600 md:text-24 lg:text-28"
-        />
-        <h2 className="font-newsreader text-36 leading-none font-semibold text-verde-900 md:max-w-166 md:text-48 lg:text-56">
-          {conteudo.titulo}
-        </h2>
+        <Revelar>
+          <RotuloCapitulo
+            texto={conteudo.rotulo}
+            classeTravessao=""
+            className="text-20 text-verde-600 md:text-24 lg:text-28"
+          />
+        </Revelar>
+        <Revelar ordem={1}>
+          <h2 className="font-newsreader text-36 leading-none font-semibold text-verde-900 md:max-w-166 md:text-48 lg:text-56">
+            {conteudo.titulo}
+          </h2>
+        </Revelar>
       </header>
 
       <div className="flex flex-col gap-3.25">
@@ -50,11 +55,13 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
               <Texto valor={preservar.texto} />
             </p>
             <div className="relative h-71.5 w-18.75 shrink-0 md:w-27.25">
-              <ImagemResponsiva
-                imagem={preservar.vaso}
-                sizes="(min-width: 64rem) 228px, (min-width: 48rem) 141px, 179px"
-                className="pointer-events-none absolute -top-18.5 -left-px h-110 w-44.75 max-w-none md:-top-7.5 md:h-86.5 md:w-35.25 lg:-top-80 lg:-left-13 lg:h-149 lg:w-57"
-              />
+              <Revelar className="pointer-events-none absolute inset-0">
+                <ImagemResponsiva
+                  imagem={preservar.vaso}
+                  sizes="(min-width: 64rem) 228px, (min-width: 48rem) 141px, 179px"
+                  className="pointer-events-none absolute -top-18.5 -left-px h-110 w-44.75 max-w-none md:-top-7.5 md:h-86.5 md:w-35.25 lg:-top-80 lg:-left-13 lg:h-149 lg:w-57"
+                />
+              </Revelar>
             </div>
           </div>
         </div>

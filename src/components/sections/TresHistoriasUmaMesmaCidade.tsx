@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ConteudoTresHistorias } from "../../types/pagina-inicial";
 import { CartaoHistoria } from "../ui/CartaoHistoria";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
+import { Revelar } from "../ui/Revelar";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
 
 interface TresHistoriasUmaMesmaCidadeProps {
@@ -47,14 +48,18 @@ export function TresHistoriasUmaMesmaCidade({
       </div>
       <header className="relative flex flex-col gap-6.5 text-center md:gap-5 lg:gap-13">
         <div className="flex flex-col gap-4">
-          <RotuloCapitulo
-            texto={conteudo.rotulo}
-            classeTravessao=""
-            className="text-22 md:text-24 lg:text-28"
-          />
-          <h2 className="font-newsreader text-36 leading-none font-semibold md:text-48 lg:text-56">
-            {conteudo.titulo}
-          </h2>
+          <Revelar>
+            <RotuloCapitulo
+              texto={conteudo.rotulo}
+              classeTravessao=""
+              className="text-22 md:text-24 lg:text-28"
+            />
+          </Revelar>
+          <Revelar ordem={1}>
+            <h2 className="font-newsreader text-36 leading-none font-semibold md:text-48 lg:text-56">
+              {conteudo.titulo}
+            </h2>
+          </Revelar>
         </div>
         <p className="font-public-sans text-16 leading-texto font-normal tracking-texto md:text-22 lg:text-24">
           {conteudo.texto}
