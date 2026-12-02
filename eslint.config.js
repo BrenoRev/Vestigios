@@ -17,7 +17,7 @@ const MSG_ARBITRARIO =
   "Valor arbitrário do Tailwind é proibido. Use apenas tokens de src/styles/tokens.css, extraídos do Figma (DESIGN_SYSTEM.md).";
 
 export default defineConfig(
-  { ignores: ["dist/", "node_modules/", ".vercel/"] },
+  { ignores: ["dist/", "node_modules/", ".vercel/", ".claude/worktrees/"] },
 
   {
     files: ["**/*.{js,mjs}"],

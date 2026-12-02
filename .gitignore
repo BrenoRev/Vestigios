@@ -18,3 +18,6 @@ dist/
 
 # export local do protótipo: 63 MB e imagens sem crédito (ADR-017)
 figma/
+
+# Cópias de trabalho dos agentes do Claude Code (isolation: worktree)
+.claude/worktrees/
