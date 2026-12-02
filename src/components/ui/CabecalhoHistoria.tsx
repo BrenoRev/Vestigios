@@ -1,5 +1,6 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import iconeRetornar from "../../assets/images/icone-retornar.svg";
+import { useTransicaoDaRota } from "../../hooks/useTransicaoDaRota";
 import type { ConteudoCabecalhoHistoria } from "../../types/historias";
 import { Icone } from "./Icone";
 
@@ -36,10 +37,15 @@ export function CabecalhoHistoria({
   classePosicaoX = "left-0 lg:-left-1",
   classeAtual = "",
 }: CabecalhoHistoriaProps) {
+  // O cabeçalho é o topo de onde chega o cartão do Cap. 4 (histórias) ou o bloco do Cap. 3 (mapa).
+  const { pathname } = useLocation();
+  const estiloTransicao = useTransicaoDaRota(pathname);
+
   return (
-    <header className="relative flex flex-col">
+    <header style={estiloTransicao} className="relative flex flex-col">
       <Link
         to={destino}
+        viewTransition
         aria-label={conteudo.rotuloRetornar}
         className={`absolute flex size-8 items-center justify-center rounded-raio-cheio focus-visible:outline-2 focus-visible:outline-current ${classeCor} ${classePosicaoX} ${classeRetornar}`}
       >

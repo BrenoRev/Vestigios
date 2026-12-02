@@ -1,4 +1,6 @@
-import { Link } from "react-router";
+import { useState } from "react";
+import { Link, NavigationType, useNavigationType } from "react-router";
+import { useTransicaoDaRota } from "../../hooks/useTransicaoDaRota";
 import type { Historia } from "../../types/pagina-inicial";
 
 /** Tamanhos do cartão, do título e do botão em cada breakpoint, lidos do frame. */
@@ -34,9 +36,23 @@ export function CartaoHistoria({
   classeBotao = "border-transparent bg-botao-historia text-noite-100",
   medidas = MEDIDAS_CAPITULO,
 }: CartaoHistoriaProps) {
+  const [abrindo, setAbrindo] = useState(false);
+  const tipoNavegacao = useNavigationType();
+  // A seta da história volta ao topo da página principal (PUSH), com o cartão fora da tela, e o cabeçalho voaria até ele.
+  // O cartão só se liga ao cabeçalho na ida e no "voltar" do navegador (POP), que restaura a rolagem com o cartão à vista.
+  const estiloTransicao = useTransicaoDaRota(
+    historia.rota,
+    abrindo || tipoNavegacao === NavigationType.Pop,
+  );
+
   return (
     <Link
       to={historia.rota}
+      viewTransition
+      onClick={() => {
+        setAbrindo(true);
+      }}
+      style={estiloTransicao}
       className={`group flex shrink-0 flex-col items-center justify-center rounded-raio-2 bg-branco/67 p-5 shadow-elevado hover:bg-botao-historia focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rio-700 ${medidas.cartao}`}
     >
       <span

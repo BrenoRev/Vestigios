@@ -20,6 +20,8 @@ type BotaoProps = {
   classeTamanho?: string;
   /** Quadrado de 30px das variantes "+ icon", quadriculado no Figma. */
   icone?: Pendente;
+  /** Com `rota`: troca de página pela View Transitions API (ADR-023, adendo das transições de página). */
+  transicaoDePagina?: boolean;
 } & (
   | { alvo: string; rota?: never; onClick?: never; expandido?: never }
   | { rota: string; alvo?: never; onClick?: never; expandido?: never }
@@ -58,6 +60,7 @@ export function Botao({
   tamanho = "responsivo",
   classeTamanho,
   icone,
+  transicaoDePagina = false,
   ...acao
 }: BotaoProps) {
   const { base, hover } = ESTILOS[tema];
@@ -91,7 +94,11 @@ export function Botao({
 
   if (acao.rota)
     return (
-      <Link to={acao.rota} className={classes}>
+      <Link
+        to={acao.rota}
+        viewTransition={transicaoDePagina}
+        className={classes}
+      >
         {conteudo}
       </Link>
     );
