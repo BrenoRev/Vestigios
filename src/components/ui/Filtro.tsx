@@ -18,7 +18,7 @@ export function Filtro({ rotulo, estado, onAlternar }: FiltroProps) {
       type="button"
       aria-pressed={ativo}
       onClick={onAlternar}
-      className={`min-h-11 cursor-pointer px-espaco-4 py-espaco-3 font-space-grotesk text-15 leading-mapa-corpo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque ${ativo ? "bg-terra-900 text-fundo" : "border border-borda bg-fundo text-texto"}`}
+      className={`min-h-11 cursor-pointer px-espaco-4 py-espaco-3 font-space-grotesk text-15 leading-mapa-corpo hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque ${ativo ? "bg-terra-900 text-fundo" : "border border-borda bg-fundo text-texto"}`}
     >
       {rotulo}
     </button>

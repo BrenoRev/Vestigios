@@ -284,3 +284,11 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
   6. A faixa sob a foto de abertura do Teatro volta como o lugar do crédito da imagem (comentário "Creditos da imagem"), com o texto de espera "Lorem ipsum set", como as outras faixas de crédito do Teatro.
   7. As descrições dos espaços vazios dizem se ali vai foto ou ilustração e o que o Design pediu; os três "logos" do bloco "Quem protege" passam a ser as silhuetas do Brasil, de Pernambuco e do Recife.
   - O botão "Destroço em Dados" leva a `/mapa`, como o Design pede ("Levar para o mapa"), com o aviso de dados fictícios visível (ADR-021, adendo da rota final).
+- **Adendo (2026-12-01, hover e fim do índice, pedido do responsável):**
+  - **Botões:** o hover segue o "Estado=Hover" do componente Botões do Figma em todos os temas. O rótulo fica em SemiBold e sublinhado; nos temas com contorno (A, F), a borda vai a 2 px; nos cheios (B a E), o fundo escurece com a transição de opacidade que já existia. Botão sem ação (como "Enviar contribuição por email") não reage, para não parecer clicável.
+  - **Demais clicáveis:** o Figma não desenha hover para eles. Valem as mesmas regras da linguagem dos botões, animando só `transform` (300 ms, `ease-out-cubic`):
+    - textos clicáveis (itens do índice, filtros do mapa, nomes de bairro) sublinham;
+    - as setas andam 4 px no sentido em que apontam (a do Hero desce, a de voltar recua);
+    - os botões de ícone (sanduíche, Menu Guia, acordeão, fechar, play, zoom, marcadores) crescem de 5% a 10%.
+  - **Movimento reduzido:** a regra de `global.css` zera a duração, então o estado muda sem animação.
+  - **Fim do índice:** a linha do último item ("06 O futuro que queremos") termina num ponto de 6 px, na cor do estado do item, para marcar o fim da matéria.

@@ -4,7 +4,9 @@ import { EspacoReservado } from "./EspacoReservado";
 
 /**
  * "B-claro": instância Tema=B do rodapé com as cores trocadas para areia/100 e terra/900.
- * "A-icone": variante "Tema=A + icon", cujo hover no Figma engrossa a borda e sublinha o rótulo em SemiBold.
+ * "A-icone": variante "Tema=A + icon".
+ * Hover do Figma (Estado=Hover), igual em todos os temas: rótulo em SemiBold e sublinhado; nos temas
+ * com contorno (A, F) a borda vai a 2px; nos cheios (B a E) o fundo escurece. Sem ação, não há hover.
  */
 type Tema = "A" | "A-icone" | "B" | "B-claro" | "C" | "D" | "E" | "F";
 
@@ -34,23 +36,29 @@ const TAMANHOS = {
   "tablet-desktop": "px-3.5 py-2 text-16 md:px-6 md:py-3 md:text-22",
 };
 
-const ESTILOS: Record<Tema, { base: string; hover?: string }> = {
-  A: {
-    base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
-  },
-  "A-icone": {
-    base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao hover:border-2 hover:font-semibold hover:underline",
-  },
-  B: { base: "bg-ferrugem-600 text-areia-100", hover: "bg-botao-b-hover" },
-  "B-claro": { base: "bg-areia-100 text-terra-900" },
-  C: {
-    base: "borda-1-5 border-noite-100 bg-noite-900 text-noite-100",
-    hover: "bg-botao-c-hover",
-  },
-  D: { base: "bg-ferrugem-700 text-branco", hover: "bg-botao-d-hover" },
-  E: { base: "bg-laranja-400 text-noite-900", hover: "bg-botao-e-hover" },
-  F: { base: "borda-1-5 border-branco text-branco backdrop-blur-botao" },
-};
+const ESTILOS: Record<Tema, { base: string; hover?: string; borda?: string }> =
+  {
+    A: {
+      base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
+      borda: "hover:border-2",
+    },
+    "A-icone": {
+      base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
+      borda: "hover:border-2",
+    },
+    B: { base: "bg-ferrugem-600 text-areia-100", hover: "bg-botao-b-hover" },
+    "B-claro": { base: "bg-areia-100 text-terra-900" },
+    C: {
+      base: "borda-1-5 border-noite-100 bg-noite-900 text-noite-100",
+      hover: "bg-botao-c-hover",
+    },
+    D: { base: "bg-ferrugem-700 text-branco", hover: "bg-botao-d-hover" },
+    E: { base: "bg-laranja-400 text-noite-900", hover: "bg-botao-e-hover" },
+    F: {
+      base: "borda-1-5 border-branco text-branco backdrop-blur-botao",
+      borda: "hover:border-2",
+    },
+  };
 
 export function Botao({
   rotulo,
@@ -60,17 +68,22 @@ export function Botao({
   icone,
   ...acao
 }: BotaoProps) {
-  const { base, hover } = ESTILOS[tema];
-  const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${classeTamanho ?? TAMANHOS[tamanho]} ${base}`;
+  const { base, hover, borda } = ESTILOS[tema];
+  const interativo = Boolean(acao.onClick ?? acao.rota ?? acao.alvo);
+  const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${classeTamanho ?? TAMANHOS[tamanho]} ${base} ${interativo ? (borda ?? "") : ""}`;
   const conteudo = (
     <>
-      {hover ? (
+      {hover && interativo ? (
         <span
           aria-hidden
           className={`absolute inset-0 rounded-raio-12 opacity-0 transition-opacity duration-300 ease-out-cubic group-hover:opacity-100 ${hover}`}
         />
       ) : null}
-      <span className="relative">{rotulo}</span>
+      <span
+        className={`relative ${interativo ? "group-hover:font-semibold group-hover:underline" : ""}`}
+      >
+        {rotulo}
+      </span>
       {icone ? (
         <EspacoReservado pendencia={icone} className="size-7.5 shrink-0" />
       ) : null}

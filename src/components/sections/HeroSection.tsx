@@ -47,7 +47,7 @@ export function HeroSection({ conteudo }: HeroSectionProps) {
         <a
           href={`#${seta.alvo}`}
           aria-label={seta.rotulo}
-          className="flex size-9 shrink-0 items-center justify-center text-pagina focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:size-12 lg:size-15"
+          className="flex size-9 shrink-0 items-center justify-center text-pagina transition-transform duration-300 ease-out-cubic hover:translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:size-12 lg:size-15"
         >
           <ArrowDownIcon aria-hidden weight="light" className="size-full" />
         </a>

@@ -41,7 +41,7 @@ export function CabecalhoHistoria({
       <Link
         to={destino}
         aria-label={conteudo.rotuloRetornar}
-        className={`absolute flex size-8 items-center justify-center rounded-raio-cheio focus-visible:outline-2 focus-visible:outline-current ${classeCor} ${classePosicaoX} ${classeRetornar}`}
+        className={`absolute flex size-8 items-center justify-center rounded-raio-cheio transition-transform duration-300 ease-out-cubic hover:-translate-x-1 focus-visible:outline-2 focus-visible:outline-current ${classeCor} ${classePosicaoX} ${classeRetornar}`}
       >
         <Icone src={iconeRetornar} className="h-3.75 w-5.5 -scale-x-100" />
       </Link>

@@ -34,7 +34,7 @@ export function MarcadorPredio({
       aria-label={rotulo}
       aria-pressed={estado === "selecionado"}
       onClick={onSelecionar}
-      className="flex size-11 cursor-pointer items-center justify-center rounded-raio-cheio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-raio-cheio transition-transform duration-300 ease-out-cubic hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
     >
       {estado === "selecionado" ? (
         <span
