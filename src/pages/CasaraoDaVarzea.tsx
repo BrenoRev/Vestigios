@@ -33,7 +33,10 @@ export function CasaraoDaVarzea() {
   return (
     <div className="bg-fundo-historia">
       <BarraProgresso />
-      <main className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-12 md:p-12 lg:gap-11.5 lg:p-13">
+      <main
+        id="conteudo"
+        className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-12 md:p-12 lg:gap-11.5 lg:p-13"
+      >
         <CabecalhoHistoria
           conteudo={cabecalho}
           classeEspaco="mt-7 md:mt-12 lg:mt-6"
@@ -56,7 +59,8 @@ export function CasaraoDaVarzea() {
           <p className={`font-normal md:flex-1 ${TEXTO} ${TAMANHO_TEXTO}`}>
             <Texto valor={magitot.texto} />
           </p>
-          <div className="flex w-80.25 shrink-0 flex-col gap-4 lg:w-86.5 lg:gap-4.25">
+          {/* No Mobile o frame passa as fotos 5px da coluna; a margem negativa faz isso sem a largura fixa, que vazaria da tela abaixo de 360px. */}
+          <div className="-mr-1.25 flex shrink-0 flex-col gap-4 md:mr-0 md:w-80.25 lg:w-86.5 lg:gap-4.25">
             {magitot.imagens.map((imagem) => (
               <EspacoReservado
                 key={imagem.descricao}
@@ -81,9 +85,10 @@ export function CasaraoDaVarzea() {
         </section>
 
         <section className="flex flex-col gap-10 md:flex-row lg:items-start lg:justify-between lg:gap-0">
+          {/* 2px além da coluna no Mobile, como no frame, pelo mesmo motivo das fotos de 1944. */}
           <EspacoReservado
             pendencia={ilusao.imagem}
-            className="order-2 h-50 w-79.5 md:order-none md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-155.75 lg:w-86.5 lg:self-auto"
+            className="order-2 -mr-0.5 h-50 md:order-none md:mr-0 md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-155.75 lg:w-86.5 lg:self-auto"
           />
           <div className="flex flex-col gap-5.5 md:flex-1 lg:w-134 lg:flex-none">
             <h2 className={`${TITULO} ${TAMANHO_TITULO}`}>{ilusao.titulo}</h2>
@@ -217,9 +222,13 @@ export function CasaraoDaVarzea() {
           </h2>
           <div className="flex flex-col gap-5.5 md:flex-row md:gap-4.75 lg:items-start lg:justify-between lg:gap-0">
             <div className="flex flex-col gap-5.5 md:w-108 md:shrink-0 lg:w-134">
-              <h3 className={`hidden md:block ${TITULO} ${TAMANHO_TITULO}`}>
+              {/* Repete o h2 logo acima: fica só na tela, fora da leitura e da lista de títulos do leitor de tela. */}
+              <p
+                aria-hidden
+                className={`hidden md:block ${TITULO} ${TAMANHO_TITULO}`}
+              >
                 {futuro.subtitulo}
-              </h3>
+              </p>
               <p className={`font-medium ${TEXTO} ${TAMANHO_TEXTO}`}>
                 <Texto valor={futuro.texto} />
               </p>

@@ -17,7 +17,7 @@ export function Mapa() {
   return (
     <div className="min-h-dvh bg-rio-700 text-pagina">
       <BarraProgresso />
-      <main>
+      <main id="conteudo">
         <div className="mx-auto max-w-5xl px-5.5 pt-5.5 md:px-12 md:pt-12 lg:px-13 lg:pt-13">
           <CabecalhoHistoria
             conteudo={cabecalhoMapa}

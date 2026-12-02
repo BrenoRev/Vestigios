@@ -25,7 +25,7 @@ export function Inicio() {
   return (
     <div className="relative bg-pagina">
       <MenuMobile conteudo={indice} />
-      <main>
+      <main id="conteudo">
         <HeroSection conteudo={hero} />
         <UmaCidadeEmDeterioracao conteudo={capitulo1} indice={indice} />
         <Quebra conteudo={quebra} />

@@ -37,15 +37,18 @@ export function TeatroOFuturoDoValdemar() {
         className="top-0 h-54.75 md:h-66.75 lg:h-92.75"
       />
 
-      <main className="relative mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-9 md:p-9 lg:gap-11.5 lg:p-13">
+      <main
+        id="conteudo"
+        className="relative mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-9 md:p-9 lg:gap-11.5 lg:p-13"
+      >
         <CabecalhoHistoria
           conteudo={cabecalho.conteudo}
           destino={rotaTeatro}
           classeCor="text-ruina-100 lg:text-branco"
           classePosicaoX="-left-1.75 md:-left-3.5 lg:-left-1"
           classeRetornar="top-0.25 md:-top-3.25 lg:top-5.5"
-          classeTrilha="h-21.5 w-78.75 text-12 md:ml-1.5 md:h-17.5 md:w-172.75 md:text-16 lg:ml-0.5 lg:h-24.25 lg:w-auto lg:text-18"
-          classeEspaco="mt-7 flex h-20.75 flex-col md:mt-9 md:h-30 md:justify-center lg:mt-11.5 lg:h-44"
+          classeTrilha="min-h-21.5 w-78.75 pt-8.5 text-12 md:ml-1.5 md:min-h-17.5 md:w-172.75 md:pt-0 md:text-16 lg:ml-0.5 lg:min-h-24.25 lg:w-auto lg:text-18"
+          classeEspaco="mt-7 flex min-h-20.75 flex-col md:mt-9 md:min-h-30 md:justify-center lg:mt-11.5 lg:min-h-44"
           classeTitulo="text-32 text-branco md:text-46 lg:text-56"
           classeSubtitulo="font-public-sans text-18 leading-6.5 font-medium tracking-texto text-branco md:text-24 md:leading-texto lg:text-28"
         />
@@ -155,7 +158,7 @@ export function TeatroOFuturoDoValdemar() {
           </div>
           <h2
             id="outras-historias"
-            className="relative w-66.5 self-center text-center font-newsreader text-28 leading-none font-semibold text-botao-historia md:w-auto md:text-36 lg:text-40"
+            className="relative w-66.5 max-w-full self-center text-center font-newsreader text-28 leading-none font-semibold text-botao-historia md:w-auto md:text-36 lg:text-40"
           >
             {outras.titulo}
           </h2>

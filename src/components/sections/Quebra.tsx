@@ -31,7 +31,9 @@ export function Quebra({ conteudo }: QuebraProps) {
           sizes="(min-width: 1024px) 170px, (min-width: 768px) 174px, 102px"
           className="absolute top-73.25 -left-6.75 h-84 w-25.5 max-w-none md:top-0.25 md:left-2 md:h-143 md:w-43.5 lg:-top-9 lg:left-3 lg:h-140 lg:w-42.5"
         />
-        <div className="relative ml-17.75 flex h-141.75 w-56.5 items-center md:ml-48.75 md:h-123.25 md:w-auto md:items-start lg:ml-48">
+        {/* No Mobile o recuo é padding e entra na largura do frame (71 + 226px): com max-w-full, a fonte do
+            navegador maior estreita o poema até a borda da tela, em vez de a tela cortar o fim dos versos. */}
+        <div className="relative flex h-141.75 w-74.25 max-w-full items-center pl-17.75 md:ml-48.75 md:h-123.25 md:w-auto md:items-start md:pl-0 lg:ml-48">
           <p className="text-center font-newsreader text-16 leading-citacao font-medium tracking-titulo whitespace-pre-line text-tinta-600 md:text-left md:text-20">
             {texto}
           </p>
