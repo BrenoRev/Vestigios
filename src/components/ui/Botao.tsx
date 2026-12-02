@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { Pendente } from "../../types/content";
 import { EspacoReservado } from "./EspacoReservado";
 
@@ -63,6 +63,7 @@ export function Botao({
   transicaoDePagina = false,
   ...acao
 }: BotaoProps) {
+  const { pathname } = useLocation();
   const { base, hover } = ESTILOS[tema];
   const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${classeTamanho ?? TAMANHOS[tamanho]} ${base}`;
   const conteudo = (
@@ -96,6 +97,8 @@ export function Botao({
     return (
       <Link
         to={acao.rota}
+        // A seta do `CabecalhoHistoria` lê a origem para voltar no histórico, ao ponto onde o leitor estava.
+        state={{ origem: pathname }}
         viewTransition={transicaoDePagina}
         className={classes}
       >

@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { Link, NavigationType, useNavigationType } from "react-router";
+import {
+  Link,
+  NavigationType,
+  useLocation,
+  useNavigationType,
+} from "react-router";
 import { useTransicaoDaRota } from "../../hooks/useTransicaoDaRota";
 import type { Historia } from "../../types/pagina-inicial";
 
@@ -38,8 +43,10 @@ export function CartaoHistoria({
 }: CartaoHistoriaProps) {
   const [abrindo, setAbrindo] = useState(false);
   const tipoNavegacao = useNavigationType();
-  // A seta da história volta ao topo da página principal (PUSH), com o cartão fora da tela, e o cabeçalho voaria até ele.
-  // O cartão só se liga ao cabeçalho na ida e no "voltar" do navegador (POP), que restaura a rolagem com o cartão à vista.
+  const { pathname } = useLocation();
+  // Só a ida e as voltas por POP ligam o cartão ao cabeçalho: o POP (seta, quando o leitor veio do cartão, ou o "voltar"
+  // do navegador) restaura a rolagem com o cartão à vista; numa volta por PUSH (história aberta direto) a página abre no
+  // topo e o cabeçalho voaria até um cartão fora da tela.
   const estiloTransicao = useTransicaoDaRota(
     historia.rota,
     abrindo || tipoNavegacao === NavigationType.Pop,
@@ -48,6 +55,7 @@ export function CartaoHistoria({
   return (
     <Link
       to={historia.rota}
+      state={{ origem: pathname }}
       viewTransition
       onClick={() => {
         setAbrindo(true);
