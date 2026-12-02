@@ -10,7 +10,7 @@ export const rodape: ConteudoRodape = {
   alvo: "rodape",
   logoUfpe: {
     arquivo: logoUfpe,
-    alt: "Brasão da Universidade Federal de Pernambuco (UFPE).",
+    alt: "Brasão da UFPE.",
     ...creditoEquipe,
     acervo: "Universidade Federal de Pernambuco (UFPE)",
   },
