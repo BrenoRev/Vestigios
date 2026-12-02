@@ -1,3 +1,4 @@
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoHistoria } from "../components/ui/CartaoHistoria";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
@@ -30,6 +31,7 @@ export function TeatroOFuturoDoValdemar() {
       id="o-futuro-do-valdemar"
       className="relative overflow-hidden bg-cimento-900"
     >
+      <BarraProgresso />
       <FaixaCabecalhoTeatro
         fundo={cabecalho.fundo}
         className="top-0 h-54.75 md:h-66.75 lg:h-92.75"

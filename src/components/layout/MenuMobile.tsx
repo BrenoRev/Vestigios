@@ -20,7 +20,7 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
     () => conteudo.itens.map((item) => item.alvo),
     [conteudo],
   );
-  const { atual, indiceForaDaTela } = useProgressoLeitura(
+  const { atual, indiceForaDaTela, fracao } = useProgressoLeitura(
     alvos,
     ID_INDICE_LATERAL,
   );
@@ -74,6 +74,16 @@ export function MenuMobile({ conteudo }: MenuMobileProps) {
         >
           <span className="font-bold">{atual + 1}</span>
           <span>{"/" + String(conteudo.itens.length)}</span>
+          {/* Progresso dentro do capítulo, sem frame no Figma (ADR-023, adendo das transições); scaleX, e não largura, pelo orçamento de performance. */}
+          <span
+            aria-hidden
+            className="absolute top-full left-0 mt-1 h-1 w-full overflow-hidden rounded-raio-cheio bg-laranja-400"
+          >
+            <motion.span
+              className="block size-full origin-left bg-terra-900"
+              style={{ scaleX: fracao }}
+            />
+          </span>
         </button>
       )}
       <AnimatePresence>

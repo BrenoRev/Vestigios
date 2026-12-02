@@ -1,3 +1,4 @@
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
@@ -42,6 +43,7 @@ export function TeatroPorTrasDasCortinas() {
       id="por-tras-das-cortinas"
       className="relative overflow-hidden bg-ruina-100"
     >
+      <BarraProgresso />
       <FaixaCabecalhoTeatro
         fundo={cabecalho.fundo}
         className="top-0.25 h-66.25 md:h-60.5 lg:top-0 lg:h-81.25"

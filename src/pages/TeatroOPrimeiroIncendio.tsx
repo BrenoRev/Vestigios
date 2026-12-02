@@ -1,3 +1,4 @@
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
@@ -25,6 +26,7 @@ export function TeatroOPrimeiroIncendio() {
       id="o-primeiro-incendio"
       className="relative overflow-hidden bg-fundo-incendio"
     >
+      <BarraProgresso />
       <FaixaCabecalhoTeatro
         fundo={cabecalho.fundo}
         className="top-0 h-54.75 md:h-66.75 lg:h-92.75"

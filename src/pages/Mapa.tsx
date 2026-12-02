@@ -1,4 +1,5 @@
 import { domAnimation, LazyMotion } from "motion/react";
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { MapaDosDados } from "../components/sections/MapaDosDados";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { cabecalhoMapa, textosMapa } from "../content/mapa";
@@ -15,6 +16,7 @@ const serie = gerarIndicadoresMock(base);
 export function Mapa() {
   return (
     <div className="min-h-dvh bg-rio-700 text-pagina">
+      <BarraProgresso />
       <main>
         <div className="mx-auto max-w-5xl px-5.5 pt-5.5 md:px-12 md:pt-12 lg:px-13 lg:pt-13">
           <CabecalhoHistoria

@@ -1,3 +1,4 @@
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
@@ -33,6 +34,7 @@ export function TeatroDoApogeuARuina() {
       id="do-apogeu-a-ruina"
       className="relative overflow-hidden bg-cimento-900"
     >
+      <BarraProgresso />
       <FaixaCabecalhoTeatro
         fundo={cabecalho.fundo}
         className="top-0 h-54.75 md:h-66.75 lg:h-92.75"

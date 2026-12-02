@@ -1,3 +1,4 @@
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { Texto } from "../components/ui/Texto";
@@ -31,6 +32,7 @@ export function CasaraoDaVarzea() {
 
   return (
     <div className="bg-fundo-historia">
+      <BarraProgresso />
       <main className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-12 md:p-12 lg:gap-11.5 lg:p-13">
         <CabecalhoHistoria
           conteudo={cabecalho}

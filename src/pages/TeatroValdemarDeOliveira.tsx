@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import {
   CartaoCapituloTeatro,
@@ -98,6 +99,7 @@ export function TeatroValdemarDeOliveira() {
       id="teatro-valdemar-de-oliveira"
       className="overflow-hidden bg-fundo-teatro"
     >
+      <BarraProgresso />
       <main className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-11.25 md:p-12 lg:gap-14 lg:p-13">
         <div className="flex flex-col">
           <CabecalhoHistoria
