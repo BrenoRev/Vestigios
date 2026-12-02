@@ -35,8 +35,8 @@ interface CapituloGuiaProps {
   classeCorpo: string;
   /** No Mobile, o botão aberto fica no fim do corpo (capítulos 1 a 3); nos outros, continua no título. */
   botaoNoMobile?: boolean;
-  /** Recebe o botão do Mobile, para a seção o pôr onde o frame o põe. */
-  children: (botaoMobile: ReactNode) => ReactNode;
+  /** Recebe o botão do Mobile, para a seção o pôr onde o frame o põe, e se o capítulo está aberto. */
+  children: (botaoMobile: ReactNode, aberto: boolean) => ReactNode;
 }
 
 export function CapituloGuia({
@@ -154,7 +154,7 @@ export function CapituloGuia({
           hidden={!aberto}
           className={`flex flex-col transition-opacity duration-350 ease-acordeao focus:outline-none starting:opacity-0 ${classeCorpo}`}
         >
-          {children(botaoMobile)}
+          {children(botaoMobile, aberto)}
         </div>
       </div>
     </article>
