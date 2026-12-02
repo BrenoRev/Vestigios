@@ -41,6 +41,8 @@ Pegue a primeira unidade `[ ]` da fila e marque `[~]`.
 
 ### 4. Verificar no Chrome (obrigatório antes de seguir)
 
+Siga a skill `verificar-no-chrome` ao fechar cada unidade (comparação com o Figma, `scripts/varrer-rotas.mjs` e `scripts/auditar-hover.mjs`). Antes de criar componente, token ou animação, passe pela seção "Antes de criar algo novo" do `CLAUDE.md`; movimento só entra com o Figma ou um adendo aprovado (skill `movimento`). Commits sem atribuição de IA.
+
 Para cada breakpoint, com o seletor da seção (dê um `id` estável à `<section>`):
 
 ```bash

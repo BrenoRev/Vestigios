@@ -1,11 +1,13 @@
 ---
 name: implementar-secao
-description: Fases 3 e 4 do Vestígios. Constrói layout base, componente de interface ou seção da reportagem a partir de um frame do Figma, fiel ao protótipo, com conteúdo vindo de src/content e dentro do orçamento de performance e acessibilidade. Use quando pedirem "implementa a seção X", "monta o header/footer/grid", "constrói o componente do frame", "fase 3", "fase 4" ou passarem um link ou node-id do Figma para virar código.
+description: Fases 3 e 4 do Vestígios. Constrói layout base, componente de interface ou seção da reportagem a partir de um frame do Figma, fiel ao protótipo, com conteúdo vindo de src/content e dentro do orçamento de performance e acessibilidade. Use quando pedirem "implementa a seção X", "constrói o componente do frame", "fase 3", "fase 4" ou passarem um link ou node-id do Figma para virar código.
 ---
 
 # Implementar seção ou componente a partir do Figma
 
 ## Antes de começar
+
+0. Procure no catálogo de componentes do `DESIGN_SYSTEM.md` e passe pela seção "Antes de criar algo novo" do `CLAUDE.md`. Página nova segue a skill `nova-pagina`; animação, a skill `movimento`.
 
 1. Leia `CLAUDE.md`, `.memory/agent_state.md`, `DESIGN_SYSTEM.md` e `.memory/figma_specs.md`.
 2. Os tokens da Fase 2 precisam existir em `src/styles/tokens.css`. Se não existirem, pare e use `extrair-design-tokens`.
@@ -48,11 +50,11 @@ Componente recebe tudo por props. Pasta nova, dependência nova ou tipo de conte
 - **Seção pesada:** `React.lazy` + `Suspense`.
 - **Mapas e gráficos:** a técnica ainda não foi decidida. Pare e use `registrar-decisao` com as opções do CLAUDE.md. Todo gráfico precisa de alternativa em texto ou tabela.
 - **Acessibilidade:** HTML semântico, ordem de títulos, `alt` descritivo vindo de `src/content`, navegação por teclado.
-- **Comentários:** só o porquê (seção Comentários no código do CLAUDE.md).
+- **Comentários:** só o porquê técnico, sem ADR, IA, processo nem nó do Figma (seção Comentários no código do CLAUDE.md).
 
 ## Verificação
 
-1. `npm run verificar` e `npm run format:check`.
+1. `npm run verificar` e `npm run format:check`, e depois a skill `verificar-no-chrome`.
 2. Compare com o frame em cada breakpoint com o app rodando (`npm run dev`): `node scripts/comparar-tela.mjs --url http://localhost:5173/<rota> --largura <360|768|1024> --seletor "#<id>" --ref "figma/prototipo/<arquivo>.png" --saida figma/comparacoes/<nome>` gera o painel Figma | site | diferença. Repita com `--reduzido` para movimento reduzido.
 3. Peça os agentes `revisor-fidelidade` (tela contra o frame) e `revisor-tecnico` (stack, tokens, performance, acessibilidade).
 4. Feche com `entregar-tarefa`.
