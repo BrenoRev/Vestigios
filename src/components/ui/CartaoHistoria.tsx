@@ -11,7 +11,7 @@ export interface MedidasCartaoHistoria {
 const MEDIDAS_CAPITULO: MedidasCartaoHistoria = {
   cartao: "h-37.75 w-53.75 gap-4.5 lg:h-38.75 lg:w-63.25 lg:gap-5.5",
   titulo:
-    "h-12.25 text-20 group-hover:text-branco md:text-rio-700 md:group-hover:text-branco lg:text-28 lg:text-titulo-historia lg:group-hover:text-30 lg:group-hover:text-branco",
+    "h-12.25 text-20 group-hover:text-branco md:text-rio-700 md:group-hover:text-branco lg:text-28 lg:text-titulo-historia lg:group-hover:scale-107 lg:group-hover:text-branco",
   botao:
     "group-hover:border-branco group-hover:bg-botao-historia group-hover:text-noite-100 md:w-43.5 md:border-transparent md:bg-botao-historia md:text-noite-100 md:group-hover:border-branco lg:w-auto lg:text-16",
 };
@@ -26,7 +26,9 @@ interface CartaoHistoriaProps {
   medidas?: MedidasCartaoHistoria;
 }
 
-// O Figma troca a variante inteira no hover (sem transição): fundo azul, título branco e maior, botão com borda branca.
+// O Figma troca a variante inteira no hover: fundo azul, título branco e maior (28 → 30 px), botão com
+// borda branca. O aumento do título vira `scale` (30/28 ≈ 107%): mudar o corpo da fonte quebrava o título
+// em mais linhas e o jogava por baixo do botão.
 export function CartaoHistoria({
   historia,
   botao,
@@ -40,7 +42,7 @@ export function CartaoHistoria({
       className={`group flex shrink-0 flex-col items-center justify-center rounded-raio-2 bg-branco/67 p-5 shadow-elevado hover:bg-botao-historia focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rio-700 ${medidas.cartao}`}
     >
       <span
-        className={`text-center font-newsreader leading-none font-semibold whitespace-pre-line ${medidas.titulo} ${classeTitulo}`}
+        className={`text-center font-newsreader leading-none font-semibold whitespace-pre-line transition-transform duration-300 ease-out-cubic ${medidas.titulo} ${classeTitulo}`}
       >
         {historia.titulo}
       </span>

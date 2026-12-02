@@ -70,7 +70,7 @@ export function ListaBairros({
                   onClick={() => {
                     onVerNoMapa(item.nome);
                   }}
-                  className="min-h-11 cursor-pointer text-left font-newsreader text-20 leading-none font-semibold underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque md:text-24"
+                  className="min-h-11 cursor-pointer text-left font-newsreader text-20 leading-none font-semibold underline decoration-1 underline-offset-4 hover:text-ferrugem-600 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque md:text-24"
                 >
                   {item.nome}
                 </button>

@@ -17,7 +17,7 @@ const TITULO =
 const MEDIDAS_CARTAO = {
   cartao: "w-54.75 gap-5 md:h-38.75 md:w-63.25 md:gap-5.5",
   titulo:
-    "text-20 group-hover:text-22 group-hover:text-branco md:h-12.25 md:text-28 md:group-hover:text-30",
+    "text-20 transition-transform duration-300 ease-out-cubic group-hover:scale-110 group-hover:text-branco md:h-12.25 md:text-28 md:group-hover:scale-107",
   botao: "group-hover:border-branco md:text-16",
 };
 

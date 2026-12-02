@@ -3,6 +3,16 @@
 @import "./tokens.css";
 
 /* Cobre só animações CSS; as do Motion são reduzidas pelo MotionConfig em App.tsx. */
+/* O preflight do Tailwind v4 deixa botões com o cursor padrão; aqui todo clicável mostra a mão. */
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -16,6 +26,12 @@
 
 @utility borda-1-5 {
   border-width: 1.5px;
+}
+
+/* Hover dos botões com contorno: o Figma passa a borda de 1,5 para 2 px. A sombra interna de 0,5 px
+   dá a mesma espessura visual sem mudar o tamanho da caixa (mudar a borda empurrava o layout). */
+@utility borda-hover-2 {
+  box-shadow: inset 0 0 0 0.5px currentColor;
 }
 
 @utility largura-1-5 {

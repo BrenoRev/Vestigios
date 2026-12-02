@@ -6,7 +6,7 @@ import { EspacoReservado } from "./EspacoReservado";
  * "B-claro": instância Tema=B do rodapé com as cores trocadas para areia/100 e terra/900.
  * "A-icone": variante "Tema=A + icon".
  * Hover do Figma (Estado=Hover), igual em todos os temas: rótulo em SemiBold e sublinhado; nos temas
- * com contorno (A, F) a borda vai a 2px; nos cheios (B a E) o fundo escurece. Sem ação, não há hover.
+ * com contorno (A, F) a borda engrossa para 2px (sombra interna, ver `borda-hover-2`); nos cheios (B a E) o fundo escurece. Sem ação, não há hover.
  */
 type Tema = "A" | "A-icone" | "B" | "B-claro" | "C" | "D" | "E" | "F";
 
@@ -40,11 +40,11 @@ const ESTILOS: Record<Tema, { base: string; hover?: string; borda?: string }> =
   {
     A: {
       base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
-      borda: "hover:border-2",
+      borda: "hover:borda-hover-2",
     },
     "A-icone": {
       base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
-      borda: "hover:border-2",
+      borda: "hover:borda-hover-2",
     },
     B: { base: "bg-ferrugem-600 text-areia-100", hover: "bg-botao-b-hover" },
     "B-claro": { base: "bg-areia-100 text-terra-900" },
@@ -56,7 +56,7 @@ const ESTILOS: Record<Tema, { base: string; hover?: string; borda?: string }> =
     E: { base: "bg-laranja-400 text-noite-900", hover: "bg-botao-e-hover" },
     F: {
       base: "borda-1-5 border-branco text-branco backdrop-blur-botao",
-      borda: "hover:border-2",
+      borda: "hover:borda-hover-2",
     },
   };
 
@@ -79,10 +79,19 @@ export function Botao({
           className={`absolute inset-0 rounded-raio-12 opacity-0 transition-opacity duration-300 ease-out-cubic group-hover:opacity-100 ${hover}`}
         />
       ) : null}
-      <span
-        className={`relative ${interativo ? "group-hover:font-semibold group-hover:underline" : ""}`}
-      >
-        {rotulo}
+      {/* A cópia invisível em SemiBold reserva a largura do hover: sem ela, o botão cresce e empurra o que está ao lado. */}
+      <span className="relative inline-grid justify-items-center text-center">
+        <span
+          aria-hidden
+          className="invisible col-start-1 row-start-1 font-semibold"
+        >
+          {rotulo}
+        </span>
+        <span
+          className={`col-start-1 row-start-1 ${interativo ? "group-hover:font-semibold group-hover:underline" : ""}`}
+        >
+          {rotulo}
+        </span>
       </span>
       {icone ? (
         <EspacoReservado pendencia={icone} className="size-7.5 shrink-0" />
