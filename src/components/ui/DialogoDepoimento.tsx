@@ -50,7 +50,9 @@ export function DialogoDepoimento({
       onClose={aoFechar}
       className="m-auto max-h-dvh w-80 overscroll-contain rounded-raio-14 bg-cartao-teatro p-0 text-ruina-600 backdrop:bg-transparent md:w-149 lg:w-222"
     >
-      <div className="relative flex flex-col items-center gap-6 px-4.5 py-5.5 md:p-7 lg:flex-row lg:items-stretch lg:justify-center lg:px-13 lg:py-9.25">
+      {/* Quem rola é o próprio <dialog>, quando o depoimento passa da altura da tela (Mobile): presa ao topo dele, a
+          faixa mantém o fechar à vista durante a leitura. Tem altura zero para não mover o conteúdo. */}
+      <div className="sticky top-0 z-10 h-0">
         <button
           type="button"
           onClick={aoFechar}
@@ -62,7 +64,9 @@ export function DialogoDepoimento({
             <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 -rotate-45 rounded-raio-1 bg-fechar-traco lg:h-0.75" />
           </span>
         </button>
+      </div>
 
+      <div className="flex flex-col items-center gap-6 px-4.5 py-5.5 md:p-7 lg:flex-row lg:items-stretch lg:justify-center lg:px-13 lg:py-9.25">
         <div className="flex w-full flex-col items-start gap-5 lg:w-74.75 lg:shrink-0">
           <EspacoReservado
             pendencia={depoimento.foto}

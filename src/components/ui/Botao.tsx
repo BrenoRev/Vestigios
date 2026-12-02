@@ -24,6 +24,8 @@ type BotaoProps = {
   icone?: Pendente;
   /** Com `rota`: troca de página pela View Transitions API (ADR-023, adendo das transições de página). */
   transicaoDePagina?: boolean;
+  /** Id do texto que diferencia botões de mesmo rótulo na página (o título do cartão, por exemplo), lido como descrição. */
+  idDescricao?: string;
 } & (
   | { alvo: string; rota?: never; onClick?: never; expandido?: never }
   | { rota: string; alvo?: never; onClick?: never; expandido?: never }
@@ -38,29 +40,55 @@ const TAMANHOS = {
   "tablet-desktop": "px-3.5 py-2 text-16 md:px-6 md:py-3 md:text-22",
 };
 
-const ESTILOS: Record<Tema, { base: string; hover?: string; borda?: string }> =
-  {
-    A: {
-      base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
-      borda: "hover:borda-hover-2",
-    },
-    "A-icone": {
-      base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
-      borda: "hover:borda-hover-2",
-    },
-    B: { base: "bg-ferrugem-600 text-areia-100", hover: "bg-botao-b-hover" },
-    "B-claro": { base: "bg-areia-100 text-terra-900" },
-    C: {
-      base: "borda-1-5 border-noite-100 bg-noite-900 text-noite-100",
-      hover: "bg-botao-c-hover",
-    },
-    D: { base: "bg-ferrugem-700 text-branco", hover: "bg-botao-d-hover" },
-    E: { base: "bg-laranja-400 text-noite-900", hover: "bg-botao-e-hover" },
-    F: {
-      base: "borda-1-5 border-branco text-branco backdrop-blur-botao",
-      borda: "hover:borda-hover-2",
-    },
-  };
+/**
+ * `foco`: o anel fica fora do botão, sobre o fundo de quem o usa; a cor segue esse fundo, e não o texto do
+ * botão, para passar de 3:1 (WCAG 1.4.11). Escura nos temas usados sobre fundo claro; clara no B-claro
+ * (Rodapé), no E (`rio-700`) e no F (foto escurecida dos cartões do Teatro).
+ */
+const ESTILOS: Record<
+  Tema,
+  { base: string; foco: string; hover?: string; borda?: string }
+> = {
+  A: {
+    base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
+    foco: "focus-visible:outline-terra-900",
+    borda: "hover:borda-hover-2",
+  },
+  "A-icone": {
+    base: "borda-1-5 border-terra-900 text-terra-900 backdrop-blur-botao",
+    foco: "focus-visible:outline-terra-900",
+    borda: "hover:borda-hover-2",
+  },
+  B: {
+    base: "bg-ferrugem-600 text-areia-100",
+    foco: "focus-visible:outline-terra-900",
+    hover: "bg-botao-b-hover",
+  },
+  "B-claro": {
+    base: "bg-areia-100 text-terra-900",
+    foco: "focus-visible:outline-areia-100",
+  },
+  C: {
+    base: "borda-1-5 border-noite-100 bg-noite-900 text-noite-100",
+    foco: "focus-visible:outline-noite-900",
+    hover: "bg-botao-c-hover",
+  },
+  D: {
+    base: "bg-ferrugem-700 text-branco",
+    foco: "focus-visible:outline-terra-900",
+    hover: "bg-botao-d-hover",
+  },
+  E: {
+    base: "bg-laranja-400 text-noite-900",
+    foco: "focus-visible:outline-branco",
+    hover: "bg-botao-e-hover",
+  },
+  F: {
+    base: "borda-1-5 border-branco text-branco backdrop-blur-botao",
+    foco: "focus-visible:outline-branco",
+    borda: "hover:borda-hover-2",
+  },
+};
 
 export function Botao({
   rotulo,
@@ -69,12 +97,13 @@ export function Botao({
   classeTamanho,
   icone,
   transicaoDePagina = false,
+  idDescricao,
   ...acao
 }: BotaoProps) {
   const { pathname } = useLocation();
-  const { base, hover, borda } = ESTILOS[tema];
+  const { base, foco, hover, borda } = ESTILOS[tema];
   const interativo = Boolean(acao.onClick ?? acao.rota ?? acao.alvo);
-  const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${classeTamanho ?? TAMANHOS[tamanho]} ${base} ${interativo ? (borda ?? "") : ""}`;
+  const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 ${foco} ${classeTamanho ?? TAMANHOS[tamanho]} ${base} ${interativo ? (borda ?? "") : ""}`;
   const conteudo = (
     <>
       {hover && interativo ? (
@@ -109,6 +138,7 @@ export function Botao({
         type="button"
         onClick={acao.onClick}
         aria-expanded={acao.expandido}
+        aria-describedby={idDescricao}
         className={classes}
       >
         {conteudo}
@@ -122,6 +152,7 @@ export function Botao({
         // A seta do `CabecalhoHistoria` lê a origem para voltar no histórico, ao ponto onde o leitor estava.
         state={{ origem: pathname }}
         viewTransition={transicaoDePagina}
+        aria-describedby={idDescricao}
         className={classes}
       >
         {conteudo}
@@ -130,7 +161,11 @@ export function Botao({
 
   if (acao.alvo)
     return (
-      <a href={`#${acao.alvo}`} className={classes}>
+      <a
+        href={`#${acao.alvo}`}
+        aria-describedby={idDescricao}
+        className={classes}
+      >
         {conteudo}
       </a>
     );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { DepoimentoTeatro } from "../../types/historias";
 import { Botao } from "./Botao";
 import { DialogoDepoimento } from "./DialogoDepoimento";
@@ -25,6 +25,7 @@ export function CartaoDepoimento({
   classeBotao = "px-3.5 py-2 text-14 md:text-16 lg:text-14",
 }: CartaoDepoimentoProps) {
   const [aberto, setAberto] = useState(false);
+  const idNome = useId();
 
   return (
     <article
@@ -36,6 +37,7 @@ export function CartaoDepoimento({
       />
       <div className="flex w-full flex-col">
         <h3
+          id={idNome}
           className={`h-5.5 font-newsreader leading-none font-semibold ${classeNome}`}
         >
           {depoimento.nome}
@@ -53,6 +55,7 @@ export function CartaoDepoimento({
         rotulo={rotuloBotao}
         tema="A-icone"
         classeTamanho={classeBotao}
+        idDescricao={idNome}
         onClick={() => {
           setAberto(true);
         }}
