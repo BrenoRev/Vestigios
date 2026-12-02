@@ -1,6 +1,6 @@
 /*
  * Gera src/dados/mapa-dados.json: os indicadores dos 94 bairros, as vistorias
- * da Defesa Civil por rua e as licenças da Prefeitura por lote, com os pontos
+ * da Defesa Civil e as licenças da Prefeitura por rua, com os pontos
  * já projetados no viewBox de src/dados/mapa-base.json.
  *
  * Entradas, saídas do pipeline do grupo (repositório à parte, com README e
@@ -10,8 +10,11 @@
  * - data/processed/imoveis.csv, de src/fase2_imoveis.py: "Registro de
  *   atendimentos da Defesa Civil" 2020 a 2024 e "Licenciamento Urbanístico",
  *   ambos de dados.recife.pe.gov.br, geocodificados.
+ * - outputs/licencas_ruas.csv, de src/fase2_licencas_por_rua.py: o meio do
+ *   logradouro de cada lote licenciado, na base de logradouros da Prefeitura.
+ *   O lote em si não é publicado: com o nome da rua, ele identifica o imóvel.
  *
- * Uso: node scripts/gerar-dados-mapa.mjs caminho/bairros_recife.csv caminho/imoveis.csv
+ * Uso: node scripts/gerar-dados-mapa.mjs caminho/bairros_recife.csv caminho/imoveis.csv caminho/licencas_ruas.csv
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -39,12 +42,27 @@ const TIPOS_DE_VIA = {
   PCA: "Praça",
   PC: "Praça",
   PRACA: "Praça",
+  PRC: "Praça",
   CAIS: "Cais",
+  C: "Cais",
   LG: "Largo",
+};
+// Títulos e cargos abreviados no meio do nome ("AV GOV AGAMENON MAGALHAES").
+const ABREVIACOES = {
+  GOV: "Governador",
+  ENG: "Engenheiro",
+  VIG: "Vigario",
+  DR: "Doutor",
+  GEN: "General",
+  PROF: "Professor",
+  MAL: "Marechal",
+  PRES: "Presidente",
+  PE: "Padre",
 };
 const MINUSCULAS = new Set(["da", "das", "de", "do", "dos", "e"]);
 
-const [origemBairros, origemImoveis] = process.argv.slice(2);
+const [origemBairros, origemImoveis, origemRuasLicencas] =
+  process.argv.slice(2);
 if (!origemBairros || !origemImoveis) {
   console.error("Informe bairros_recife.csv e imoveis.csv.");
   process.exit(1);
@@ -204,7 +222,11 @@ function logradouro(endereco) {
     .replace(/^(\S+)\s/, (tudo, tipo) => {
       const nome = TIPOS_DE_VIA[tipo.toUpperCase().replace(".", "")];
       return nome ? `${nome} ` : tudo;
-    });
+    })
+    .replace(
+      /\b([A-Z]+)\.?(?=\s)/gi,
+      (tudo, palavra) => ABREVIACOES[palavra.toUpperCase()] ?? tudo,
+    );
   return titulo(limpo);
 }
 
@@ -257,8 +279,14 @@ const vistorias = [...ruas.values()]
   .sort((a, b) => b.total - a.total || a.rua.localeCompare(b.rua))
   .map((rua, i) => ({ id: `vistoria-${String(i + 1)}`, ...rua }));
 
+const pontoDaRua = new Map(
+  lerCsv(origemRuasLicencas)
+    .filter((l) => l.rua_lat !== "")
+    .map((l) => [l.chave_imovel, { lat: l.rua_lat, lon: l.rua_lon }]),
+);
+
 const lotes = new Map();
-for (const l of comLocal.filter((i) =>
+for (const l of imoveis.filter((i) =>
   ["em_obra", "reformado"].includes(i.status),
 )) {
   const assunto = /assunto: ([^;]+);/.exec(l.observacao)?.[1] ?? "";
@@ -267,21 +295,46 @@ for (const l of comLocal.filter((i) =>
   const atual = lotes.get(l.chave_imovel) ?? {
     rua: logradouro(l.endereco),
     bairro: l.bairro,
-    ...projetar(Number(l.lat), Number(l.lon)),
+    ponto: pontoDaRua.get(l.chave_imovel),
     processos: [],
   };
   atual.processos.push({ tipo, data: l.data_fonte, situacao: l.status });
   lotes.set(l.chave_imovel, atual);
 }
-const licencas = [...lotes.values()].map(({ processos, ...lote }, i) => {
-  const ordenados = processos.sort((a, b) => a.data.localeCompare(b.data));
-  return {
-    id: `licenca-${String(i + 1)}`,
-    ...lote,
-    situacao: ordenados.at(-1).situacao,
-    processos: ordenados.map(({ tipo, data }) => ({ tipo, data })),
+
+// Cada lote entra na situação do seu processo mais recente; os lotes da mesma
+// rua e situação viram um ponto só, no meio da rua.
+const ruasLicenciadas = new Map();
+let lotesSemRua = 0;
+for (const lote of lotes.values()) {
+  if (!lote.ponto) {
+    lotesSemRua++;
+    continue;
+  }
+  const processos = lote.processos.sort((a, b) => a.data.localeCompare(b.data));
+  const situacao = processos.at(-1).situacao;
+  const chave = `${lote.bairro}|${lote.ponto.lat}|${lote.ponto.lon}|${situacao}`;
+  const atual = ruasLicenciadas.get(chave) ?? {
+    nomes: [],
+    bairro: lote.bairro,
+    ...projetar(Number(lote.ponto.lat), Number(lote.ponto.lon)),
+    situacao,
+    lotes: 0,
+    processos: [],
   };
-});
+  atual.nomes.push(lote.rua);
+  atual.lotes++;
+  atual.processos.push(...processos.map(({ tipo, data }) => ({ tipo, data })));
+  ruasLicenciadas.set(chave, atual);
+}
+const licencas = [...ruasLicenciadas.values()]
+  .map(({ nomes, processos, ...rua }) => ({
+    rua: nomeMaisComum(nomes),
+    ...rua,
+    processos: processos.sort((a, b) => a.data.localeCompare(b.data)),
+  }))
+  .sort((a, b) => b.lotes - a.lotes || a.rua.localeCompare(b.rua))
+  .map((rua, i) => ({ id: `licenca-${String(i + 1)}`, ...rua }));
 
 const periodo = (datas) => {
   const ordenadas = datas.filter(Boolean).sort();
@@ -306,7 +359,7 @@ const destino = new URL("../src/dados/mapa-dados.json", import.meta.url);
 writeFileSync(destino, `${JSON.stringify(saida)}\n`);
 const semLocal = imoveis.length - comLocal.length;
 console.log(
-  `${String(Object.keys(bairros).length)} bairros; ${String(vistorias.length)} ruas com ${String(vistorias.reduce((s, v) => s + v.total, 0))} vistorias; ${String(licencas.length)} lotes com ${String(licencas.reduce((s, l) => s + l.processos.length, 0))} processos; ${String(semLocal)} registros sem local ficaram de fora; ${(JSON.stringify(saida).length / 1024).toFixed(0)} KB.`,
+  `${String(Object.keys(bairros).length)} bairros; ${String(vistorias.length)} ruas com ${String(vistorias.reduce((s, v) => s + v.total, 0))} vistorias; ${String(licencas.length)} pontos de licença com ${String(licencas.reduce((s, l) => s + l.lotes, 0))} lotes e ${String(licencas.reduce((s, l) => s + l.processos.length, 0))} processos (${String(lotesSemRua)} lotes sem rua); ${String(semLocal)} registros sem local ficaram de fora; ${(JSON.stringify(saida).length / 1024).toFixed(0)} KB.`,
 );
 console.log("Quebras de vagos (Jenks):", saida.quebras.vagos);
 console.log("Períodos:", saida.periodos);
