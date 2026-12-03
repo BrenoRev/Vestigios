@@ -9,15 +9,13 @@ interface GuiaTombamentoProps {
   capitulo: IdentificacaoCapitulo;
 }
 
-// As três últimas mudanças têm a linha do título com 44px mesmo quando ele cabe numa linha; na quinta, o texto encosta nela.
-const LINHA_DOS_EFEITOS = ["gap-2", "gap-2", "gap-2", "gap-2", "gap-0"];
-const TITULO_DOS_EFEITOS = ["", "", "min-h-11", "min-h-11", "min-h-11"];
+// A segunda e a terceira mudanças têm a linha do título com 44px mesmo quando ele cabe numa linha; na terceira, o texto encosta nela.
+const LINHA_DOS_EFEITOS = ["gap-2", "gap-2", "gap-0"];
+const TITULO_DOS_EFEITOS = ["", "min-h-11", "min-h-11"];
 
 // Peso, recuo e largura variam entre os itens de propósito; no Desktop o texto passa da coluna de 380px.
 const TEXTO_DOS_EFEITOS = [
-  "font-medium lg:w-105 lg:pl-13",
-  "font-medium lg:w-96.75 lg:pl-11.5",
-  "font-medium lg:w-103.5 lg:pl-11.5",
+  "font-medium",
   "font-medium lg:w-99.75 lg:pl-11.5",
   "font-normal lg:w-105 lg:pl-13",
 ];
@@ -47,24 +45,35 @@ export function GuiaTombamento({ conteudo, capitulo }: GuiaTombamentoProps) {
             {mudancas.efeitos.map((efeito, indice) => (
               <li
                 key={indice}
-                className={`flex flex-col lg:w-95 ${LINHA_DOS_EFEITOS[indice] ?? ""} ${indice === 4 ? "lg:-mt-3.75" : ""}`}
+                className={`flex flex-col lg:w-95 ${LINHA_DOS_EFEITOS[indice] ?? ""} ${indice === 2 ? "lg:-mt-3.75" : ""}`}
               >
+                {/* Sem título, o texto vai ao lado do ícone, no lugar dele. */}
                 <div
-                  className={`flex items-center gap-4 ${TITULO_DOS_EFEITOS[indice] ?? ""}`}
+                  className={`flex gap-4 ${efeito.titulo ? `items-center ${TITULO_DOS_EFEITOS[indice] ?? ""}` : "items-start"}`}
                 >
                   <Icone
                     src={efeito.icone}
                     className="size-6.25 shrink-0 text-tinta-600 md:size-7.5"
                   />
-                  <h5 className="font-ibm-plex-mono text-18 leading-none font-semibold tracking-texto text-ferrugem-600 md:text-22">
-                    <Texto valor={efeito.titulo} />
-                  </h5>
+                  {efeito.titulo ? (
+                    <h5 className="font-ibm-plex-mono text-18 leading-none font-semibold tracking-texto text-ferrugem-600 md:text-22">
+                      <Texto valor={efeito.titulo} />
+                    </h5>
+                  ) : (
+                    <p
+                      className={`font-public-sans text-16 leading-normal tracking-texto text-tinta-600 ${TEXTO_DOS_EFEITOS[indice] ?? ""}`}
+                    >
+                      <Texto valor={efeito.texto} />
+                    </p>
+                  )}
                 </div>
-                <p
-                  className={`font-public-sans text-16 leading-normal tracking-texto whitespace-pre-line text-tinta-600 md:pl-15 lg:whitespace-normal ${TEXTO_DOS_EFEITOS[indice] ?? ""}`}
-                >
-                  <Texto valor={efeito.texto} />
-                </p>
+                {efeito.titulo ? (
+                  <p
+                    className={`font-public-sans text-16 leading-normal tracking-texto whitespace-pre-line text-tinta-600 md:pl-15 lg:whitespace-normal ${TEXTO_DOS_EFEITOS[indice] ?? ""}`}
+                  >
+                    <Texto valor={efeito.texto} />
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>

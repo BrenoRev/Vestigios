@@ -1,8 +1,10 @@
 import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
+import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { igrejaSaoJoseDoRibamar } from "../content/igreja-sao-jose-do-ribamar";
+import type { Imagem } from "../types/content";
 
 const TITULO_BASE =
   "font-newsreader leading-none font-semibold whitespace-pre-line";
@@ -17,6 +19,25 @@ const TEXTO = `${TEXTO_BASE} text-pagina`;
 const TAMANHO_TEXTO = "text-16 leading-5.75 md:text-18 md:leading-6.5";
 
 // Ordem e textos dos blocos seguem o Tablet e o Desktop em todos os tamanhos; a seção `movimento`, que o desenho repete nesses tamanhos, entra uma vez.
+interface FotoProps {
+  imagem: Imagem;
+  sizes: string;
+  className: string;
+}
+
+// A moldura tem as medidas do frame e não tem tamanho próprio: a foto não estica a linha nem o texto ao lado.
+function Foto({ imagem, sizes, className }: FotoProps) {
+  return (
+    <div className={`relative ${className}`}>
+      <ImagemResponsiva
+        imagem={imagem}
+        sizes={sizes}
+        className="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  );
+}
+
 export function IgrejaSaoJoseDoRibamar() {
   const {
     cabecalho,
@@ -54,8 +75,9 @@ export function IgrejaSaoJoseDoRibamar() {
               <Texto valor={origem.texto} />
             </p>
           </div>
-          <EspacoReservado
-            pendencia={origem.imagem}
+          <Foto
+            imagem={origem.imagem}
+            sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
             className="h-62.5 md:h-auto md:flex-1 lg:h-116.5 lg:w-86.5 lg:flex-none"
           />
         </section>
@@ -69,16 +91,18 @@ export function IgrejaSaoJoseDoRibamar() {
               <Texto valor={significado.texto} />
             </p>
           </div>
-          <EspacoReservado
-            pendencia={significado.imagem}
+          <Foto
+            imagem={significado.imagem}
+            sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
             className="h-73.25 md:h-auto md:w-52.5 md:shrink-0 lg:h-90.5 lg:w-86.5"
           />
         </section>
 
         <section className="flex flex-col gap-10 md:flex-row lg:items-start lg:justify-between lg:gap-0">
           {/* No Mobile a foto passa 2px da coluna de propósito; a margem negativa evita a largura fixa, que vazaria da tela abaixo de 360px. */}
-          <EspacoReservado
-            pendencia={irmandade.imagem}
+          <Foto
+            imagem={irmandade.imagem}
+            sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
             className="order-2 -mr-0.5 h-50 md:order-none md:mr-0 md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-155.75 lg:w-86.5 lg:self-auto"
           />
           <div className="flex flex-col gap-5.5 md:flex-1 lg:w-134 lg:flex-none">
@@ -125,8 +149,9 @@ export function IgrejaSaoJoseDoRibamar() {
               <Texto valor={fachada.texto} />
             </p>
           </div>
-          <EspacoReservado
-            pendencia={fachada.imagem}
+          <Foto
+            imagem={fachada.imagem}
+            sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
             className="h-52 md:h-auto md:flex-1 lg:h-93.5 lg:w-86.5 lg:flex-none"
           />
         </section>
@@ -146,8 +171,9 @@ export function IgrejaSaoJoseDoRibamar() {
                     <p className={`${TEXTO} ${TAMANHO_TEXTO}`}>
                       <Texto valor={parte} />
                     </p>
-                    <EspacoReservado
-                      pendencia={rota.imagens[indice] ?? rota.imagens[0]}
+                    <Foto
+                      imagem={rota.imagens[indice] ?? rota.imagens[0]}
+                      sizes="316px"
                       className="h-41 md:hidden"
                     />
                   </div>
@@ -155,16 +181,19 @@ export function IgrejaSaoJoseDoRibamar() {
               </div>
             </div>
             <div className="hidden md:flex md:flex-1 md:flex-col md:justify-end md:gap-3.5 lg:w-86.5 lg:flex-none lg:gap-5">
-              <EspacoReservado
-                pendencia={rota.imagens[0]}
+              <Foto
+                imagem={rota.imagens[0]}
+                sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
                 className="md:h-63 lg:h-50.25"
               />
-              <EspacoReservado
-                pendencia={rota.imagens[1]}
+              <Foto
+                imagem={rota.imagens[1]}
+                sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
                 className="md:h-63 lg:h-53.5"
               />
-              <EspacoReservado
-                pendencia={rota.imagens[2]}
+              <Foto
+                imagem={rota.imagens[2]}
+                sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
                 className="md:h-67 lg:h-53.5"
               />
             </div>
@@ -184,12 +213,14 @@ export function IgrejaSaoJoseDoRibamar() {
                 </p>
               </div>
               <div className="flex flex-col md:w-52.5 md:gap-11.25 lg:w-86.5 lg:gap-5">
-                <EspacoReservado
-                  pendencia={cotidiano.imagens[0]}
+                <Foto
+                  imagem={cotidiano.imagens[0]}
+                  sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
                   className="h-41 md:h-82 lg:h-66.25"
                 />
-                <EspacoReservado
-                  pendencia={cotidiano.imagens[1]}
+                <Foto
+                  imagem={cotidiano.imagens[1]}
+                  sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
                   className="hidden md:block md:h-82 lg:h-70.25"
                 />
               </div>
@@ -243,8 +274,9 @@ export function IgrejaSaoJoseDoRibamar() {
                 >
                   <Texto valor={importancia.texto} />
                 </p>
-                <EspacoReservado
-                  pendencia={importancia.imagem}
+                <Foto
+                  imagem={importancia.imagem}
+                  sizes="(min-width: 64rem) 365px, (min-width: 48rem) 336px, 316px"
                   className="h-41 md:h-auto md:w-87 md:shrink-0 lg:h-83 lg:w-91.25 lg:self-start"
                 />
               </div>
@@ -271,8 +303,9 @@ export function IgrejaSaoJoseDoRibamar() {
                 >
                   <Texto valor={degraus.texto} />
                 </p>
-                <EspacoReservado
-                  pendencia={degraus.imagem}
+                <Foto
+                  imagem={degraus.imagem}
+                  sizes="(min-width: 64rem) 365px, (min-width: 48rem) 336px, 316px"
                   className="h-41 md:h-auto md:w-87 md:shrink-0 lg:w-91.25"
                 />
               </div>
@@ -286,8 +319,9 @@ export function IgrejaSaoJoseDoRibamar() {
             <p className={`${TEXTO} ${TAMANHO_TEXTO}`}>
               <Texto valor={futuro.texto} />
             </p>
-            <EspacoReservado
-              pendencia={futuro.imagem}
+            <Foto
+              imagem={futuro.imagem}
+              sizes="(min-width: 64rem) 920px, (min-width: 48rem) 672px, 316px"
               className="h-66.25 lg:h-108.25"
             />
           </div>

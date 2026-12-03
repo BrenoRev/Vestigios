@@ -21,11 +21,11 @@ export interface IdentificacaoCapitulo {
 interface CapituloGuiaProps {
   capitulo: IdentificacaoCapitulo;
   cabecalho: Cabecalho;
-  /** Os capítulos 1 e 5 usam Public Sans Regular no parágrafo; os demais, Medium. */
+  /** Public Sans Regular no parágrafo, em vez de Medium. */
   introducaoLeve?: boolean;
   /** Largura e quebras do parágrafo de abertura em cada breakpoint. */
   classeIntroducao?: string;
-  /** No Mobile, só o 6/6 mostra o total ("6/6") no marcador. */
+  /** No Mobile, só o último capítulo mostra o total ("2/2") no marcador. */
   totalNoMobile?: boolean;
   /** Espaço entre o marcador e o conteúdo no Mobile, que muda de capítulo a capítulo. */
   classeLinha: string;
@@ -33,7 +33,7 @@ interface CapituloGuiaProps {
   classeConteudo: string;
   /** Espaço entre os blocos do corpo. */
   classeCorpo: string;
-  /** No Mobile, o botão aberto fica no fim do corpo (capítulos 1 a 3); nos outros, continua no título. */
+  /** No Mobile, o botão aberto fica no fim do corpo; sem isso, continua no título. */
   botaoNoMobile?: boolean;
   /** Recebe o botão do Mobile, para a seção decidir onde pô-lo, e se o capítulo está aberto. */
   children: (botaoMobile: ReactNode, aberto: boolean) => ReactNode;

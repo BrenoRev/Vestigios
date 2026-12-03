@@ -1,9 +1,7 @@
 import { useId, useState } from "react";
-import { ehPendente } from "../../content/pendente";
 import type { DepoimentoTeatro } from "../../types/historias";
 import { Botao } from "./Botao";
 import { DialogoDepoimento } from "./DialogoDepoimento";
-import { EspacoReservado } from "./EspacoReservado";
 import { ImagemResponsiva } from "./ImagemResponsiva";
 import { Texto } from "./Texto";
 
@@ -34,18 +32,13 @@ export function CartaoDepoimento({
     <article
       className={`flex min-h-106.5 w-64 shrink-0 flex-col items-center justify-center gap-4.5 rounded-raio-2 p-5 text-center text-ruina-600 shadow-elevado ${classeCartao}`}
     >
-      {ehPendente(depoimento.foto) ? (
-        <EspacoReservado
-          pendencia={depoimento.foto}
-          className="h-48.75 w-57 shrink-0 rounded-raio-2"
-        />
-      ) : (
+      {depoimento.foto ? (
         <ImagemResponsiva
           imagem={depoimento.foto}
           sizes="228px"
           className="h-48.75 w-57 shrink-0 rounded-raio-2 object-cover"
         />
-      )}
+      ) : null}
       <div className="flex w-full flex-col">
         <h3
           id={idNome}

@@ -2,16 +2,16 @@ import fotoBetania from "../assets/images/depoimento-betania.webp?responsiva";
 import fotoCaio from "../assets/images/depoimento-caio.webp?responsiva";
 import fotoJorge from "../assets/images/depoimento-jorge.webp?responsiva";
 import fotoLivia from "../assets/images/depoimento-livia.webp?responsiva";
+import fotoVitorino from "../assets/images/depoimento-vitorino.webp?responsiva";
 import fotoLorena from "../assets/images/depoimento-lorena.webp?responsiva";
 import type { DepoimentoTeatro } from "../types/historias";
-import { creditoFotoEntrevistado } from "./creditos";
-import { pendente } from "./pendente";
+import { creditoFotoEntrevistado, licencaSemRegistro } from "./creditos";
 import { italico } from "./texto";
 
 /**
  * Entrevistas do documento "ENTREVISTAS - VALDEMAR DE OLIVEIRA", transcritas como estão (grafia e pontuação
- * do original; só a quebra de linha do PDF foi desfeita). Quem tem foto vem primeiro; Vitorino, Marcos e
- * Brenda esperam a foto.
+ * do original; só a quebra de linha do PDF foi desfeita). Quem tem foto vem primeiro; Vitorino, Marcos Alves e
+ * Brenda não terão foto. Marcos Portela, por último, vem do texto que o Jornalismo enviou à parte.
  */
 export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
   {
@@ -441,9 +441,13 @@ export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
     papel: "Atriz e estudante de Teatro",
     chamada:
       "“A minha ideia daquele teatro era a de um teatro em deterioração.”",
-    foto: pendente(
-      "retrato de Vitorino no cartão e no depoimento (foto ainda não recebida), Jornalismo",
-    ),
+    foto: {
+      arquivo: fotoVitorino,
+      alt: "Retrato de Vitorino.",
+      credito: "Manoa Vitorino (acervo pessoal)",
+      licenca: licencaSemRegistro,
+      acervo: "Acervo pessoal de Manoa Vitorino",
+    },
     blocos: [
       {
         texto: [
@@ -536,9 +540,6 @@ export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
     papel: "Professor e artista",
     chamada:
       '"O Valdemar foi o primeiro teatro em que entrei, ainda criança..."',
-    foto: pendente(
-      "retrato de Marcos Alves no cartão e no depoimento (foto ainda não recebida), Jornalismo",
-    ),
     blocos: [
       {
         texto: [
@@ -625,9 +626,6 @@ export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
     nome: "Brenda",
     papel: "Jornalista",
     chamada: "“Quando a gente perde um pajé, perde uma biblioteca inteira.”",
-    foto: pendente(
-      "retrato de Brenda no cartão e no depoimento (foto ainda não recebida), Jornalismo",
-    ),
     blocos: [
       {
         texto: [
@@ -725,6 +723,21 @@ export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
       {
         texto:
           "Eu cheguei a ir aos escombros de lá e fiquei olhando, olhando, olhando, e lembrando. Foi muito forte para mim, porque é uma tristeza imensa ver um lugar que eu frequentava quando era criança destruído pela ganância, pela especulação imobiliária. Acho que as pessoas precisam relembrar isso.",
+      },
+    ],
+  },
+  {
+    nome: "Marcos Portela",
+    papel: "Artista e fotógrafo",
+    chamada: "“um misto de vulnerabilidade extrema e poder absoluto”",
+    blocos: [
+      {
+        texto:
+          "A experiência de Marcos resume uma das dimensões mais importantes do Valdemar: A de ser, ao mesmo tempo, lugar de espetáculo e de aprendizado.\n\nPara Marcos, pisar naquele palco significava atravessar uma fronteira, uma “transição abrupta entre o mundo real e a realidade da cena”.\n\nEm 1988, foi convidado por Rogério Costa e Geninha da Rosa Borges para participar do espetáculo “Massacre”, sem imaginar que permaneceria por tanto tempo no grupo, de onde saiu em 2016.\n\nNesse período, passou a participar não apenas como ator da companhia, mas também como diretor de um espetáculo escrito por Valdemar de Oliveira, com adaptação de Fernando de Oliveira. De 2001 a 2017, também ministrou o curso de Formação de Ator e também foi administrador do teatro.",
+      },
+      {
+        citacao: true,
+        texto: "“um misto de vulnerabilidade extrema e poder absoluto”",
       },
     ],
   },

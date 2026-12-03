@@ -100,6 +100,7 @@ export function TeatroOPrimeiroIncendio() {
           <div className="flex flex-col gap-5.5 md:flex-row md:gap-18.75 lg:justify-between lg:gap-0">
             <FotoComLegenda
               foto={mobilizacao.foto}
+              sizes="(min-width: 64rem) 510px, (min-width: 48rem) 336px, 316px"
               className="w-77.75 max-w-full gap-3.5 lg:w-127.5"
               classeImagem="h-50.5 md:h-70.75 lg:h-63.75"
             />
@@ -133,6 +134,7 @@ export function TeatroOPrimeiroIncendio() {
             </p>
             <FotoComLegenda
               foto={retorno.foto}
+              sizes="311px"
               className="w-77.75 max-w-full gap-3.5"
               classeImagem="h-50.5 md:h-90.25 lg:h-70.75"
               classeLegenda="self-start md:self-end"

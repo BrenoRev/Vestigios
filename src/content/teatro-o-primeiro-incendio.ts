@@ -1,10 +1,12 @@
+import fotoIncendioMobilizacao from "../assets/images/foto-teatro-incendio-mobilizacao.jpg?responsiva";
+import fotoIncendioRetorno from "../assets/images/foto-teatro-incendio-retorno.jpg?responsiva";
 import fundoCabecalhoDesktop from "../assets/images/teatro-incendio-cabecalho-desktop.webp?responsiva";
 import fundoCabecalhoMobile from "../assets/images/teatro-incendio-cabecalho-mobile.webp?responsiva";
 import fundoCabecalhoTablet from "../assets/images/teatro-incendio-cabecalho-tablet.webp?responsiva";
 import fundoProximoDesktop from "../assets/images/teatro-incendio-proximo-desktop.webp?responsiva";
 import fundoProximoTablet from "../assets/images/teatro-incendio-proximo-tablet.webp?responsiva";
 import type { ConteudoOPrimeiroIncendio } from "../types/historias";
-import { creditoEquipe } from "./creditos";
+import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
 import { capituloApogeu, legendaDoFigma } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
@@ -56,9 +58,13 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
     texto:
       "Com o incêndio e o teatro fechado por tempo indeterminado, o itinerário artístico do espaço foi realocado ao Teatro do Derby, núcleo integrado ao Quartel da Polícia Militar de Pernambuco. \n\nJorge Souza lembra da urgência de retomar a rotina de aulas e espetáculos, em que a classe artística pernambucana iniciou uma mobilização para a restauração do teatro em frangalhos. \n\nEle relata a repercussão do caso, refletindo como a comunidade teatral reagiu à tragédia.",
     foto: {
-      imagem: foto(
-        'foto de "A mobilização pela reconstrução" (510 × 255 no Desktop)',
-      ),
+      imagem: {
+        arquivo: fotoIncendioMobilizacao,
+        alt: "Multidão reunida na rua ao lado de uma Kombi.",
+        credito: "Walli Fontenele/Folha de Pernambuco",
+        licenca: licencaSemRegistro,
+        acervo: "Folha de Pernambuco",
+      },
       legenda: legendaDoFigma,
     },
     citacao:
@@ -86,9 +92,13 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
       ".",
     ],
     foto: {
-      imagem: foto(
-        'foto de "O retorno aos palcos e à memória recifense" (311 × 283 no Desktop)',
-      ),
+      imagem: {
+        arquivo: fotoIncendioRetorno,
+        alt: "Plateia de poltronas vermelhas diante do palco.",
+        credito: "Rômulo Chico/Diario de Pernambuco",
+        licenca: licencaSemRegistro,
+        acervo: "Diario de Pernambuco",
+      },
       legenda: legendaDoFigma,
     },
   },

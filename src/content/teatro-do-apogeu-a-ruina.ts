@@ -1,8 +1,12 @@
+import fotoApogeuFechado from "../assets/images/foto-teatro-apogeu-fechado.jpg?responsiva";
+import fotoApogeuArrombamentos from "../assets/images/foto-teatro-apogeu-arrombamentos.jpg?responsiva";
+import fotoApogeuSegundoIncendio from "../assets/images/foto-teatro-apogeu-segundo-incendio.jpg?responsiva";
+import fotoApogeuDepoimento from "../assets/images/foto-teatro-apogeu-depoimento.jpg?responsiva";
 import fundoCabecalhoDesktop from "../assets/images/teatro-apogeu-cabecalho-desktop.webp?responsiva";
 import fundoCabecalhoMobile from "../assets/images/teatro-apogeu-cabecalho-mobile.webp?responsiva";
 import fundoCabecalhoTablet from "../assets/images/teatro-apogeu-cabecalho-tablet.webp?responsiva";
 import type { ConteudoDoApogeuARuina } from "../types/historias";
-import { creditoEquipe } from "./creditos";
+import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
 import { capituloFuturo, legendaDoFigma } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
@@ -18,8 +22,8 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     conteudo: {
       rotuloRetornar: "Voltar para a página do Teatro Valdemar de Oliveira",
       caminho: "... / ... / Teatro Valdemar de Oliveira ",
-      atual: "/ Do apogéu à ruina: o desmonte do teatro",
-      titulo: "Do apogéu à ruina:",
+      atual: "/ Do apogeu à ruína: o desmonte do teatro",
+      titulo: "Do apogeu à ruína:",
       subtitulo: "O desmonte do teatro",
     },
     fundo: {
@@ -41,9 +45,13 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     texto:
       "Sem poder receber o público de maneira apropriada, o teatro fechou suas portas em 2015, alegando um processo de revitalização. Após cumprir com as exigências, o Valdemar de Oliveira reabre as portas, seguindo seu calendário normalmente. Cinco anos após essa pequena intervenção, a casa de espetáculos encara mais uma bronca: a pandemia de Covid-19, em março de 2020. \n\nCom alertas restringindo aglomerações em locais fechados, o teatro não vê outra saída e fecha suas portas novamente. Ao longo da tensa quarentena que o mundo atravessava, o Valdemar de Oliveira tentou se proteger de mais descuidos - o que não foi possível.",
     foto: {
-      imagem: foto(
-        'foto de "Fechado para revitalização, interrompido pela pandemia" (446 × 326)',
-      ),
+      imagem: {
+        arquivo: fotoApogeuFechado,
+        alt: "Faixa pelo tombamento e restauro do teatro presa à grade da entrada.",
+        credito: "Júnior Soares/Folha de Pernambuco",
+        licenca: licencaSemRegistro,
+        acervo: "Folha de Pernambuco",
+      },
       legenda: legendaDoFigma,
     },
   },
@@ -52,9 +60,13 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     texto:
       "Segundo a Folha de Pernambuco, em 2023 – quando o teatro completava três anos do encerramento de suas atividades –, o espaço se tornava alvo de frequentes arrombamentos, roubos e depredações de todo o tipo. \n\nAlém de acumular mais problemas estruturais, o Valdemar de Oliveira sofreu desfalques na fiação, inteiramente furtada, lidando também com a destruição de bens como bebedouros, ventiladores e importantes troféus.",
     foto: {
-      imagem: foto(
-        'foto de "Arrombamentos, furtos e depredação" (311 × 289 no Desktop)',
-      ),
+      imagem: {
+        arquivo: fotoApogeuArrombamentos,
+        alt: "Poltronas destruídas e entulho no interior do teatro.",
+        credito: "Júnior Soares/Folha de Pernambuco",
+        licenca: licencaSemRegistro,
+        acervo: "Folha de Pernambuco",
+      },
       legenda: legendaDoFigma,
     },
   },
@@ -73,7 +85,13 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
       "\n\nO portal G1, vinculado a Rede Globo, noticiou que o fogo atingiu várias cadeiras próximas ao palco, assim como alguns entulhos espalhados nas dependências do espaço. \n\nO Corpo de Bombeiros, que chegou ao local às cinco da manhã, não encontrou dificuldades para conter as chamas. A corporação afirmou desconhecer a origem do fogo. Os militares comunicaram também que o teatro, sem mais telhas por conta das chamas, servia de abrigo a moradores de rua. Não houveram feridos.",
     ],
     foto: {
-      imagem: foto('foto sob "O segundo incêndio" (920 × 490 no Desktop)'),
+      imagem: {
+        arquivo: fotoApogeuSegundoIncendio,
+        alt: "Fogo e fumaça sobre o teatro, visto do alto.",
+        credito: "Redes sociais (reprodução)",
+        licenca: licencaSemRegistro,
+        acervo: "Redes sociais",
+      },
       legenda: legendaDoFigma,
     },
   },
@@ -96,9 +114,13 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
       negrito("Jorge de Souza"),
       " não consegue conter a indignação sobre seu estado atual. \n\n“Agora, o quadro é de total abandono e falta de interesse”, reflete o dramaturgo.",
     ],
-    imagem: foto(
-      "foto ao lado do depoimento de Jorge de Souza (275 × 253 no Desktop, 316 × 195 no Mobile)",
-    ),
+    imagem: {
+      arquivo: fotoApogeuDepoimento,
+      alt: "Fachada do teatro pichada, com a faixa pelo tombamento na grade.",
+      credito: "Júnior Soares/Folha de Pernambuco",
+      licenca: licencaSemRegistro,
+      acervo: "Folha de Pernambuco",
+    },
   },
   proximo: capituloFuturo,
 };

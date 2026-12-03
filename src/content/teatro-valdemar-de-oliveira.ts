@@ -1,3 +1,4 @@
+import fotoTeatroAbertura from "../assets/images/foto-teatro-abertura.jpg?responsiva";
 import fundoApogeuDesktop from "../assets/images/teatro-cartao-apogeu-desktop.webp?responsiva";
 import fundoApogeuMobile from "../assets/images/teatro-cartao-apogeu-mobile.webp?responsiva";
 import fundoApogeuTablet from "../assets/images/teatro-cartao-apogeu-tablet.webp?responsiva";
@@ -9,7 +10,7 @@ import fundoIncendioTablet from "../assets/images/teatro-cartao-incendio-tablet.
 import ilustracaoTeatro from "../assets/images/ilustracao-teatro-em-traco.webp?responsiva";
 import papelRasgadoVozes from "../assets/textures/papel-rasgado-vozes-teatro.webp?responsiva";
 import type { CapituloTeatro, ConteudoTeatro } from "../types/historias";
-import { creditoEquipe } from "./creditos";
+import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
 import { depoimentosTeatro } from "./teatro-entrevistas";
 import { italico, negrito } from "./texto";
@@ -99,9 +100,13 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
       negrito("abandono, precariedade e o esvaziamento"),
       " de um espaço que, durante décadas, foi parte da formação cultural do Recife.",
     ],
-    imagem: pendente(
-      "foto ao lado do texto de abertura do Teatro (quadriculado no Figma: 541 × 514 no Desktop); o Design pediu: fotografia do Teatro Valdemar, Design",
-    ),
+    imagem: {
+      arquivo: fotoTeatroAbertura,
+      alt: "Fachada do Teatro Valdemar de Oliveira, com a coluna vermelha e cartazes de espetáculos.",
+      credito: "Marcos Portela (acervo pessoal)",
+      licenca: licencaSemRegistro,
+      acervo: "Acervo pessoal de Marcos Portela",
+    },
     legenda: legendaDoFigma,
     faixa: pendente(
       "ilustração em faixa sob a foto de abertura do Teatro (quadriculado no Figma: 362 × 68 no Desktop); o Design pediu: ruínas, Design",

@@ -3,7 +3,6 @@ import logoVestigios from "../assets/images/logo-vestigios-rodape.webp?responsiv
 import predioEmTraco from "../assets/textures/predio-em-traco-rodape.webp?responsiva";
 import type { ConteudoRodape } from "../types/pagina-inicial";
 import { creditoEquipe } from "./creditos";
-import { pendente } from "./pendente";
 
 /** Os nomes vêm dos créditos do README: o protótipo só traz nomes de modelo. */
 export const rodape: ConteudoRodape = {
@@ -20,7 +19,7 @@ export const rodape: ConteudoRodape = {
     ...creditoEquipe,
   },
   apresentacao:
-    "O vestigios é um projeto desenvolvido no âmbito da disciplina Narrativas Inovadoras, da Universidade Federal de Pernambuco (UFPE), durante o semestre letivo 2026.2.\n\nA atividade reúne estudantes dos cursos de Design, Jornalismo e Computação do Campus Recife em uma experiência interdisciplinar de criação, pesquisa e experimentação narrativa, explorando diferentes linguagens e perspectivas para contar histórias sobre a cidade.",
+    "Vestígios é um projeto desenvolvido no âmbito da disciplina Narrativas Inovadoras com Dados, da Universidade Federal de Pernambuco (UFPE), durante o semestre letivo 2026.2.\n\nA atividade reúne estudantes dos cursos de Design, Jornalismo e Computação do Campus Recife em uma experiência interdisciplinar de criação, pesquisa e experimentação narrativa, explorando diferentes linguagens e perspectivas para contar histórias sobre a cidade.",
   textura: { arquivo: predioEmTraco, alt: "", ...creditoEquipe },
   docente: {
     titulo: "Equipe Docente",
@@ -61,13 +60,12 @@ export const rodape: ConteudoRodape = {
       },
     ],
   },
-  emails: pendente(
-    "e-mails da equipe docente e discente para o rodapé (o Figma mostra nome.nome@ufpe.com.br como modelo sob cada nome), responsável",
-  ),
   contribuicao: {
     titulo: "Contribua com a memória da cidade",
     descricao:
       "Conhece um imóvel histórico em situação de abandono? Compartilhe sua história conosco.",
     botao: "Enviar contribuição por email",
+    emails: ["contato.raissamachado@gmail.com"],
+    rotuloFechar: "Fechar a lista de e-mails",
   },
 };

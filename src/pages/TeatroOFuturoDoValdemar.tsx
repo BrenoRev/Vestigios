@@ -7,6 +7,7 @@ import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { teatroOFuturoDoValdemar } from "../content/teatro-o-futuro-do-valdemar";
 import { destinoCapituloTeatro } from "../content/teatro-valdemar-de-oliveira";
+import type { Imagem } from "../types/content";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px, 29px em 20px, 35px em 24px).
 const TEXTO =
@@ -21,6 +22,25 @@ const MEDIDAS_CARTAO = {
     "text-20 transition-transform duration-300 ease-out-cubic group-hover:scale-110 group-hover:text-branco md:h-12.25 md:text-28 md:group-hover:scale-107",
   botao: "group-hover:border-branco md:text-16",
 };
+
+interface FotoProps {
+  imagem: Imagem;
+  sizes: string;
+  className: string;
+}
+
+// A moldura tem as medidas do frame e não tem tamanho próprio: a foto não estica a linha nem o texto ao lado.
+function Foto({ imagem, sizes, className }: FotoProps) {
+  return (
+    <div className={`relative ${className}`}>
+      <ImagemResponsiva
+        imagem={imagem}
+        sizes={sizes}
+        className="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  );
+}
 
 export function TeatroOFuturoDoValdemar() {
   const { cabecalho, alem, reconstrucao, ressurgir, outras } =
@@ -65,8 +85,9 @@ export function TeatroOFuturoDoValdemar() {
               >
                 {alem.titulo}
               </h2>
-              <EspacoReservado
-                pendencia={alem.imagem}
+              <Foto
+                imagem={alem.imagem}
+                sizes="(min-width: 64rem) 442px, (min-width: 48rem) 336px, 316px"
                 className="h-47.5 md:hidden"
               />
             </div>
@@ -74,8 +95,9 @@ export function TeatroOFuturoDoValdemar() {
               <Texto valor={alem.texto} />
             </p>
           </div>
-          <EspacoReservado
-            pendencia={alem.imagem}
+          <Foto
+            imagem={alem.imagem}
+            sizes="(min-width: 64rem) 442px, (min-width: 48rem) 336px, 316px"
             className="hidden md:block md:h-61 md:flex-1 lg:h-auto"
           />
         </section>
@@ -91,8 +113,9 @@ export function TeatroOFuturoDoValdemar() {
             >
               {reconstrucao.titulo}
             </h2>
-            <EspacoReservado
-              pendencia={reconstrucao.imagem}
+            <Foto
+              imagem={reconstrucao.imagem}
+              sizes="(min-width: 64rem) 772px, (min-width: 48rem) 672px, 316px"
               className="h-41 w-full md:h-66.75 lg:h-74.25 lg:w-193"
             />
             <p className={`self-stretch text-center ${TEXTO}`}>
@@ -129,8 +152,9 @@ export function TeatroOFuturoDoValdemar() {
               <Texto valor={ressurgir.texto} />
             </p>
           </div>
-          <EspacoReservado
-            pendencia={ressurgir.imagem}
+          <Foto
+            imagem={ressurgir.imagem}
+            sizes="(min-width: 64rem) 390px, (min-width: 48rem) 336px, 316px"
             className="h-47.75 md:h-auto md:w-62.25 md:shrink-0 lg:w-97.5"
           />
         </section>

@@ -1,14 +1,10 @@
 import type { ConteudoGuia } from "../../types/pagina-inicial";
 import { Revelar } from "../ui/Revelar";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
-import { GuiaDeterioracao } from "./GuiaDeterioracao";
-import { GuiaDuracao } from "./GuiaDuracao";
-import { GuiaPanorama } from "./GuiaPanorama";
-import { GuiaPrediosHistoricos } from "./GuiaPrediosHistoricos";
 import { GuiaProtecao } from "./GuiaProtecao";
 import { GuiaTombamento } from "./GuiaTombamento";
 
-const TOTAL_DE_CAPITULOS = 6;
+const TOTAL_DE_CAPITULOS = 2;
 
 interface GuiaDeLeituraProps {
   conteudo: ConteudoGuia;
@@ -45,18 +41,8 @@ export function GuiaDeLeitura({ conteudo }: GuiaDeLeituraProps) {
         </p>
       </header>
       <div className="flex flex-col gap-9.25">
-        <GuiaPrediosHistoricos
-          conteudo={conteudo.prediosHistoricos}
-          capitulo={capitulo(1)}
-        />
-        <GuiaDeterioracao
-          conteudo={conteudo.deterioracao}
-          capitulo={capitulo(2)}
-        />
-        <GuiaTombamento conteudo={conteudo.tombamento} capitulo={capitulo(3)} />
-        <GuiaProtecao conteudo={conteudo.protecao} capitulo={capitulo(4)} />
-        <GuiaDuracao conteudo={conteudo.duracao} capitulo={capitulo(5)} />
-        <GuiaPanorama conteudo={conteudo.panorama} capitulo={capitulo(6)} />
+        <GuiaTombamento conteudo={conteudo.tombamento} capitulo={capitulo(1)} />
+        <GuiaProtecao conteudo={conteudo.protecao} capitulo={capitulo(2)} />
       </div>
     </section>
   );

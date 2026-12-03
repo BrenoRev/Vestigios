@@ -11,6 +11,7 @@ import { PendenciaApuracao } from "../ui/PendenciaApuracao";
 import { Revelar } from "../ui/Revelar";
 import { RotuloCapitulo } from "../ui/RotuloCapitulo";
 import { Texto } from "../ui/Texto";
+import type { Imagem } from "../../types/content";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px).
 const TEXTO =
@@ -71,6 +72,25 @@ interface TeatroValdemarDeOliveiraProps {
   conteudo: ConteudoTeatro;
 }
 
+interface FotoProps {
+  imagem: Imagem;
+  sizes: string;
+  className: string;
+}
+
+// A moldura tem as medidas do frame e não tem tamanho próprio: a foto não estica a linha nem o texto ao lado.
+function Foto({ imagem, sizes, className }: FotoProps) {
+  return (
+    <div className={`relative ${className}`}>
+      <ImagemResponsiva
+        imagem={imagem}
+        sizes={sizes}
+        className="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  );
+}
+
 export function TeatroValdemarDeOliveira({
   conteudo,
 }: TeatroValdemarDeOliveiraProps) {
@@ -129,8 +149,9 @@ export function TeatroValdemarDeOliveira({
               <Texto valor={abertura.texto} />
             </p>
             <div className="flex flex-col gap-3.25 md:flex-1 lg:w-135.25 lg:flex-none">
-              <EspacoReservado
-                pendencia={abertura.imagem}
+              <Foto
+                imagem={abertura.imagem}
+                sizes="(min-width: 64rem) 541px, (min-width: 48rem) 336px, 316px"
                 className="h-78.75 md:h-128.5"
               />
               <PendenciaApuracao

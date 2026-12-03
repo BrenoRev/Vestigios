@@ -1,8 +1,10 @@
 import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
+import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { casaraoDaVarzea } from "../content/casarao-da-varzea";
+import type { Imagem } from "../types/content";
 
 const TITULO_BASE =
   "font-newsreader leading-none font-semibold whitespace-pre-line";
@@ -14,6 +16,25 @@ const TITULO_SECAO =
 const TEXTO_BASE = "font-public-sans tracking-texto whitespace-pre-line";
 const TEXTO = `${TEXTO_BASE} text-pagina`;
 const TAMANHO_TEXTO = "text-16 leading-5.75 md:text-18 md:leading-6.5";
+
+interface FotoProps {
+  imagem: Imagem;
+  sizes: string;
+  className: string;
+}
+
+// A moldura tem as medidas do frame e não tem tamanho próprio: a foto não estica a linha nem o texto ao lado.
+function Foto({ imagem, sizes, className }: FotoProps) {
+  return (
+    <div className={`relative ${className}`}>
+      <ImagemResponsiva
+        imagem={imagem}
+        sizes={sizes}
+        className="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  );
+}
 
 export function CasaraoDaVarzea() {
   const {
@@ -49,8 +70,9 @@ export function CasaraoDaVarzea() {
               <Texto valor={villa.texto} />
             </p>
           </div>
-          <EspacoReservado
-            pendencia={villa.imagem}
+          <Foto
+            imagem={villa.imagem}
+            sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
             className="h-62.5 md:h-auto md:flex-1 lg:h-95.5 lg:w-86.5 lg:flex-none"
           />
         </section>
@@ -72,8 +94,9 @@ export function CasaraoDaVarzea() {
         </div>
 
         <section className="flex flex-col gap-7 md:flex-row md:gap-10 lg:items-start lg:justify-between lg:gap-0">
-          <EspacoReservado
-            pendencia={incendio.imagem}
+          <Foto
+            imagem={incendio.imagem}
+            sizes="(min-width: 64rem) 346px, (min-width: 48rem) 210px, 316px"
             className="order-2 h-29.25 md:order-none md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-100.5 lg:w-86.5 lg:self-auto"
           />
           <div className="flex flex-col gap-5.5 md:flex-1 lg:w-134 lg:flex-none">
@@ -86,8 +109,9 @@ export function CasaraoDaVarzea() {
 
         <section className="flex flex-col gap-10 md:flex-row lg:items-start lg:justify-between lg:gap-0">
           {/* No Mobile a imagem passa 2px da coluna de propósito, com margem negativa pelo mesmo motivo das fotos acima. */}
-          <EspacoReservado
-            pendencia={ilusao.imagem}
+          <Foto
+            imagem={ilusao.imagem}
+            sizes="(min-width: 64rem) 346px, (min-width: 48rem) 210px, 318px"
             className="order-2 -mr-0.5 h-50 md:order-none md:mr-0 md:h-auto md:w-52.5 md:shrink-0 md:self-stretch lg:h-155.75 lg:w-86.5 lg:self-auto"
           />
           <div className="flex flex-col gap-5.5 md:flex-1 lg:w-134 lg:flex-none">
@@ -110,8 +134,9 @@ export function CasaraoDaVarzea() {
                 pendencia={movimento.galeria[0]}
                 className="hidden w-27.5 shrink-0 md:block"
               />
-              <EspacoReservado
-                pendencia={movimento.galeria[1]}
+              <Foto
+                imagem={movimento.galeria[1]}
+                sizes="(min-width: 64rem) 628px, (min-width: 48rem) 372px, 210px"
                 className="w-52.5 shrink-0 md:w-93 lg:w-157"
               />
               <EspacoReservado
@@ -140,8 +165,9 @@ export function CasaraoDaVarzea() {
               <Texto valor={marcas.texto} />
             </p>
           </div>
-          <EspacoReservado
-            pendencia={marcas.imagem}
+          <Foto
+            imagem={marcas.imagem}
+            sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
             className="h-52 md:h-auto md:flex-1 lg:h-93.5 lg:w-86.5 lg:flex-none"
           />
         </section>
@@ -190,8 +216,9 @@ export function CasaraoDaVarzea() {
                 pendencia={mercado.imagens[0]}
                 className="h-41 md:h-58 lg:h-70.5"
               />
-              <EspacoReservado
-                pendencia={mercado.imagens[1]}
+              <Foto
+                imagem={mercado.imagens[1]}
+                sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
                 className="h-41 md:h-61.5 lg:h-75"
               />
             </div>
@@ -234,8 +261,9 @@ export function CasaraoDaVarzea() {
               </p>
             </div>
             <div className="flex flex-col gap-5 md:flex-1 md:justify-between lg:w-86.5 lg:flex-none lg:self-stretch">
-              <EspacoReservado
-                pendencia={futuro.imagens[0]}
+              <Foto
+                imagem={futuro.imagens[0]}
+                sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
                 className="h-41 md:h-110.75 lg:h-86.75"
               />
               <EspacoReservado

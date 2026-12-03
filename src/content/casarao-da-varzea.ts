@@ -1,4 +1,12 @@
+import fotoCasaraoVilla from "../assets/images/foto-casarao-villa.jpg?responsiva";
+import fotoCasaraoIncendio from "../assets/images/foto-casarao-incendio.jpg?responsiva";
+import fotoCasaraoIlusao from "../assets/images/foto-casarao-ilusao.jpg?responsiva";
+import fotoCasaraoMovimento from "../assets/images/foto-casarao-movimento.jpg?responsiva";
+import fotoCasaraoMarcas from "../assets/images/foto-casarao-marcas.jpg?responsiva";
+import fotoCasaraoMercado from "../assets/images/foto-casarao-mercado.jpg?responsiva";
+import fotoCasaraoFuturo from "../assets/images/foto-casarao-futuro.jpg?responsiva";
 import type { ConteudoCasarao } from "../types/historias";
+import { licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
 import { negrito } from "./texto";
 
@@ -23,9 +31,13 @@ export const casaraoDaVarzea: ConteudoCasarao = {
       "\n\nConhecido como Casarão da Várzea, o imóvel teve diversas funções ao longo de sua história, ",
       negrito("como residencial, hospital e, até mesmo, ocupação política."),
     ],
-    imagem: pendente(
-      'foto de "Villa Therezinha: um século de transformações" na página do Casarão da Várzea (quadriculado no Figma: 346 × 382 no Desktop); o Design pediu: fotografia do casarão, Design',
-    ),
+    imagem: {
+      arquivo: fotoCasaraoVilla,
+      alt: "Fotografia antiga em preto e branco do casarão de dois andares, cercado por um muro baixo.",
+      credito: "Recife de Antigamente (Facebook)",
+      licenca: licencaSemRegistro,
+      acervo: "Recife de Antigamente",
+    },
   },
   magitot: {
     texto: [
@@ -46,17 +58,25 @@ export const casaraoDaVarzea: ConteudoCasarao = {
     titulo: "Do incêndio ao abandono",
     texto:
       "Depois de anos em situação de abandono, o casarão sofreu um incêndio que comprometeu parte de sua estrutura em 1992.\n\nA tragédia não só colaborou ainda mais com a degradação do espaço, mas também comoveu diversas pessoas a se mobilizarem pela proteção do patrimônio.\n\nMais tarde, a associação de moradores do bairro decidiu abrigar uma família no local, resolvendo tanto seus problemas de moradia, como a falta de cuidado com o ambiente. Mesmo assim, após 21 anos residindo no anexo do local, a família foi retirada pela Prefeitura após a desapropriação do imóvel, e o casarão se afundou ainda mais em ruínas.",
-    imagem: pendente(
-      'foto de "Do incêndio ao abandono" na página do Casarão da Várzea (quadriculado no Figma: 346 × 402 no Desktop), Design',
-    ),
+    imagem: {
+      arquivo: fotoCasaraoIncendio,
+      alt: "Fachada do casarão em ruínas, vista de dentro dos escombros.",
+      credito: "Jailton Jr./JC Imagem",
+      licenca: licencaSemRegistro,
+      acervo: "JC Imagem",
+    },
   },
   ilusao: {
     titulo: "Primeira ilusão de restauração",
     texto:
       "Em 21 de maio de 2015, a edificação passou a ser reconhecida como um Imóvel Especial de Preservação (IEP), uma classificação que protege espaços importantes para a história, arquitetura e cultura de Recife.\n\nSua singularidade arquitetônica, memórias da saúde, da política e da comunidade, e sua referência territorial foram pontos essenciais para essa constatação, o que impôs à Prefeitura do Recife, proprietária do imóvel, responsabilidades por sua preservação.\n\nAlém disso, o imóvel também chegou a ser incluído no Setor de Preservação Ambiental (SPA), da Zona Especial de Preservação Histórico-Cultural da Praça da Várzea (ZEPH-07), conforme o Plano Diretor do Município do Recife (Lei nº 17.511/2008).\n\nApós o reconhecimento, um fio de esperança surgiu na população dos arredores ao pensar na possível restauração do local, mas não aconteceu como o esperado. Em setembro de 2016, a Prefeitura do Recife interditou o imóvel ao apresentar uma proposta de intervenção relacionada à feira livre do bairro, o que instigou uma mobilização popular contra a decisão.",
-    imagem: pendente(
-      'foto de "Primeira ilusão de restauração" na página do Casarão da Várzea (quadriculado no Figma: 346 × 623 no Desktop), Design',
-    ),
+    imagem: {
+      arquivo: fotoCasaraoIlusao,
+      alt: "Fachada do casarão, com escadaria, janelas em arco e portas fechadas com tábuas.",
+      credito: "Arquivo/Diario de Pernambuco",
+      licenca: licencaSemRegistro,
+      acervo: "Diario de Pernambuco",
+    },
   },
   movimento: {
     titulo: "Movimento Salve o Casarão da Várzea",
@@ -64,9 +84,13 @@ export const casaraoDaVarzea: ConteudoCasarao = {
       pendente(
         "ilustração de esquerda da galeria do Movimento Salve o Casarão da Várzea (só Tablet e Desktop) na página do Casarão da Várzea (quadriculado no Figma: 110 × 315 no Desktop), Design",
       ),
-      pendente(
-        "foto de centro da galeria do Movimento Salve o Casarão da Várzea na página do Casarão da Várzea (quadriculado no Figma: 628 × 315 no Desktop), Design",
-      ),
+      {
+        arquivo: fotoCasaraoMovimento,
+        alt: "Grupo de pessoas reunidas diante do casarão.",
+        credito: "Movimento Salve o Casarão da Várzea (divulgação)",
+        licenca: licencaSemRegistro,
+        acervo: "Movimento Salve o Casarão da Várzea",
+      },
       pendente(
         "ilustração de direita da galeria do Movimento Salve o Casarão da Várzea na página do Casarão da Várzea (quadriculado no Figma: 110 × 315 no Desktop), Design",
       ),
@@ -81,9 +105,13 @@ export const casaraoDaVarzea: ConteudoCasarao = {
     titulo: "As marcas da deterioração",
     texto:
       "Há décadas, o local enfrenta as marcas da deterioração que foram agravadas pelo incêndio e pela ausência de intervenções para conservação.\n\nEntre os principais problemas detectados no casarão estão a degradação das portas, janelas, vigas e telhado; o acúmulo de lixo; a crescente vegetação; a falta de manutenção; e o problema de segurança estrutural do espaço.\n\nO movimento procura reverter essa situação de negligência com o imóvel, considerando até mesmo o risco à saúde pública por se tornar foco do Aedes Aegypti.",
-    imagem: pendente(
-      'foto de "As marcas da deterioração" na página do Casarão da Várzea (quadriculado no Figma: 346 × 374 no Desktop), Design',
-    ),
+    imagem: {
+      arquivo: fotoCasaraoMarcas,
+      alt: "O casarão com andaimes e tapumes vermelhos, entre árvores.",
+      credito: "Antonio W. Fernandes da Silva",
+      licenca: licencaSemRegistro,
+      acervo: "Antonio W. Fernandes da Silva",
+    },
   },
   decisao: {
     titulo: "Uma decisão judicial sem restauração",
@@ -105,9 +133,13 @@ export const casaraoDaVarzea: ConteudoCasarao = {
         pendente(
           'ilustração de cima de "Um Mercado Público Cultural para a Várzea" na página do Casarão da Várzea (quadriculado no Figma: 346 × 282 no Desktop), Design',
         ),
-        pendente(
-          'foto de baixo de "Um Mercado Público Cultural para a Várzea" na página do Casarão da Várzea (quadriculado no Figma: 346 × 300 no Desktop), Design',
-        ),
+        {
+          arquivo: fotoCasaraoMercado,
+          alt: "O casarão ao fundo de uma praça, com barracas de comércio à frente.",
+          credito: "Jailton Jr./JC Imagem",
+          licenca: licencaSemRegistro,
+          acervo: "JC Imagem",
+        },
       ],
     },
     estudos: {
@@ -125,9 +157,13 @@ export const casaraoDaVarzea: ConteudoCasarao = {
     texto:
       "Por mais que o projeto esteja seguindo, a preocupação da população com o cumprimento da revitalização é justificável.\n\nEm tempos anteriores, a Prefeitura teve diversas oportunidades para valorizar e resgatar este patrimônio tão importante para a história e memória do bairro da Várzea.\n\nNão só o casarão, mas outras edificações necessárias para manter Recife como um organismo vivo, como o Teatro Valdemar de Oliveira, sofrem com esse longo processo de deterioração.\n\nO esperado para esses espaços é que se criem, cada vez mais, políticas públicas para restaurá-los e preservá-los.\n\nO Casarão da Várzea representa uma disputa entre abandono, preservação patrimonial e direito à memória.\n\nEle está inserido em um ambiente marcado por manifestações culturais, comércios populares e iniciativas comunitárias, que aguardam por respostas do que vai ser feito com o espaço no futuro.\n\nProteger e preservar o casarão significa valorizar a identidade e a memória de um território que, anos atrás, já fez parte da memória coletiva e do ecossistema vivo que era o Recife.",
     imagens: [
-      pendente(
-        'foto de cima de "O que esperar do futuro do Casarão?" na página do Casarão da Várzea (quadriculado no Figma: 346 × 347 no Desktop), Design',
-      ),
+      {
+        arquivo: fotoCasaraoFuturo,
+        alt: "Fachada do casarão vista de baixo, com vegetação à frente.",
+        credito: "Hélia Scheppa/JC Imagem",
+        licenca: licencaSemRegistro,
+        acervo: "JC Imagem",
+      },
       pendente(
         'ilustração de baixo de "O que esperar do futuro do Casarão?" na página do Casarão da Várzea (quadriculado no Figma: 346 × 369 no Desktop); o Design pediu: porta-retrato com a foto do casarão, Design',
       ),
