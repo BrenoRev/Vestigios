@@ -86,6 +86,8 @@ export const textosMapa: Provisorio<TextosMapa> = provisorio(
     },
     legendaPontos: "Marcadores",
     verRanking: "Os cinco bairros de maior valor",
+    verFontes: "Fontes e metodologia",
+    verLegenda: "Legenda",
     legendaCirculos: "Área do círculo proporcional ao número de vistorias",
     bairrosNaClasse: "bairros",
     semDado: "Sem dado",

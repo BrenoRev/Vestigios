@@ -77,8 +77,14 @@ const CAIXA_PAINEL =
 const PAINEL = `absolute z-10 ${CAIXA_PAINEL}`;
 const TEXTO_CARTAO = "text-15 leading-texto";
 // A folga de 4px em volta deixa o anel de foco aparecer dentro da área que rola.
+// 6px acima e abaixo no Mobile: a linha rola, e a área de toque de 44px dos botões de 32px não pode ser cortada.
 const LINHA_CONTROLES =
-  "-mx-espaco-1 flex gap-espaco-2 overflow-x-auto px-espaco-1 py-espaco-1 md:flex-wrap";
+  "-mx-espaco-1 flex gap-espaco-3 overflow-x-auto px-espaco-1 py-1.5 md:gap-espaco-2 md:py-espaco-1 md:flex-wrap";
+// Botões de 32px no Mobile, com a área de toque de 44px no `after`; a partir do md, o tamanho do Figma.
+const FILTRO_COMPACTO =
+  "relative inline-flex h-8 items-center px-espaco-3 text-14 after:absolute after:-inset-1.5 md:h-auto md:min-h-11 md:px-espaco-4 md:py-espaco-3 md:text-15 md:leading-mapa-corpo md:after:hidden";
+const BOTAO_COMPACTO =
+  "h-8 min-h-8 px-3 text-14 after:absolute after:-inset-1.5 md:h-auto md:min-h-11 md:px-3.5 md:py-2 md:text-16 md:after:hidden";
 const NOTA = "font-ibm-plex-mono text-12 leading-apuracao text-texto-suave";
 // O Mac aproxima com ⌘ + rolagem (a pinça do trackpad chega assim); o iPad com teclado também.
 const MAC = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -143,6 +149,10 @@ export function MapaDosDados({
   const idTitulo = useId();
   const idRanking = useId();
   const [rankingAberto, setRankingAberto] = useState(false);
+  const idFontes = useId();
+  const [fontesAbertas, setFontesAbertas] = useState(false);
+  const idLegenda = useId();
+  const [legendaAberta, setLegendaAberta] = useState(false);
 
   const controle = useVistaMapa({
     lado: base.lado,
@@ -439,15 +449,30 @@ export function MapaDosDados({
         <p className="max-w-2xl font-public-sans text-14 leading-texto tracking-texto md:text-16">
           {textos.dicaGestos}
         </p>
-        <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
-          {textos.regraCodificacao}
-        </p>
-        <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
-          {textos.metodologia(periodoVistorias, periodoLicencas)}
-        </p>
-        <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
-          {textos.fontes}
-        </p>
+        <div className="md:hidden">
+          <BotaoRecolher
+            rotulo={textos.verFontes}
+            aberto={fontesAbertas}
+            controla={idFontes}
+            onAlternar={() => {
+              setFontesAbertas(!fontesAbertas);
+            }}
+          />
+        </div>
+        <div
+          id={idFontes}
+          className={`${fontesAbertas ? "flex" : "hidden"} flex-col gap-espaco-4 md:flex`}
+        >
+          <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
+            {textos.regraCodificacao}
+          </p>
+          <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
+            {textos.metodologia(periodoVistorias, periodoLicencas)}
+          </p>
+          <p className="max-w-2xl font-ibm-plex-mono text-12 leading-apuracao md:text-14">
+            {textos.fontes}
+          </p>
+        </div>
       </Container>
       {/* Painéis e mapa ficam claros: as rampas do coroplético foram validadas sobre o branco. */}
       <div data-tema="c" className="h-dvh w-full text-texto">
@@ -506,6 +531,7 @@ export function MapaDosDados({
                 {INDICADORES.map((id) => (
                   <div key={id} className="shrink-0">
                     <Filtro
+                      classeTamanho={FILTRO_COMPACTO}
                       rotulo={textos.indicadores[id].nome}
                       estado={id === indicadorId ? "ativo" : "inativo"}
                       onAlternar={() => {
@@ -516,11 +542,12 @@ export function MapaDosDados({
                 ))}
               </div>
             </fieldset>
-            <fieldset className="mt-espaco-1 min-w-0">
+            <fieldset className="min-w-0 md:mt-espaco-1">
               <legend className="sr-only">{textos.camadas.rotulo}</legend>
               <div className={`${LINHA_CONTROLES} items-center`}>
                 <div className="shrink-0">
                   <Filtro
+                    classeTamanho={FILTRO_COMPACTO}
                     rotulo={textos.camadas.vistorias}
                     rotuloAcessivel={textos.camadas.rotuloVistorias}
                     estado={mostrarVistorias ? "ativo" : "inativo"}
@@ -535,6 +562,7 @@ export function MapaDosDados({
                 </div>
                 <div className="shrink-0">
                   <Filtro
+                    classeTamanho={FILTRO_COMPACTO}
                     rotulo={textos.camadas.licencas}
                     rotuloAcessivel={textos.camadas.rotuloLicencas}
                     estado={mostrarLicencas ? "ativo" : "inativo"}
@@ -551,13 +579,15 @@ export function MapaDosDados({
                   <Botao
                     rotulo={textos.verCentro}
                     tema="A"
-                    tamanho="tablet"
+                    classeTamanho={BOTAO_COMPACTO}
                     onClick={verCentro}
                   />
                 </div>
               </div>
             </fieldset>
-            <p className={`mt-espaco-2 ${NOTA}`}>{textos.recorte}</p>
+            <p className={`mt-espaco-2 hidden md:block ${NOTA}`}>
+              {textos.recorte}
+            </p>
           </div>
 
           {/* No Mobile, a moldura termina antes da coluna dos botões de zoom (44px e duas margens de 12px): a 320px a
@@ -569,84 +599,97 @@ export function MapaDosDados({
             <div
               className={`${CAIXA_PAINEL} pointer-events-auto w-fit max-w-full`}
             >
-              <p className="font-newsreader text-20 leading-none font-semibold">
-                {textoIndicador.nome}
-              </p>
-              <p className={`mt-espaco-1 ${NOTA}`}>
-                {textoIndicador.referencia}
-              </p>
-              <div className="mt-espaco-2">
-                <LegendaIndicador
-                  titulo={textoIndicador.classificacao}
-                  sufixoQuantidade={textos.bairrosNaClasse}
-                  total={base.bairros.length}
-                  classes={[
-                    ...classesLegenda,
-                    ...(semDado > 0
-                      ? [
-                          {
-                            rotulo: textos.semDado,
-                            classe: "bg-superficie border border-borda",
-                            quantidade: semDado,
-                          },
-                        ]
-                      : []),
-                  ]}
-                />
-              </div>
-              {/* Forma e cor dos marcadores (WCAG 1.4.1): a legenda fica também no Mobile. */}
-              <div className="mt-espaco-2 text-14 leading-apuracao md:mt-espaco-3">
-                <p className="sr-only text-texto-suave md:not-sr-only">
-                  {textos.legendaPontos}
+              <div className="flex items-center justify-between gap-espaco-3">
+                <p className="font-newsreader text-20 leading-none font-semibold">
+                  {textoIndicador.nome}
                 </p>
-                {/* No Mobile a lista quebra na largura que a legenda já tem, em vez de alargar o painel. */}
-                <div className="contain-inline-size md:mt-espaco-1 md:contain-none">
-                  <LegendaSituacao itens={itensLegenda} />
+                <div className="-my-espaco-2 md:hidden">
+                  <BotaoRecolher
+                    rotulo={textos.verLegenda}
+                    aberto={legendaAberta}
+                    controla={idLegenda}
+                    onAlternar={() => {
+                      setLegendaAberta(!legendaAberta);
+                    }}
+                  />
                 </div>
-                {mostrarVistorias && (
-                  <p className="mt-espaco-1 font-public-sans text-12 leading-texto text-texto-suave md:hidden">
-                    {textos.legendaCirculos}
+              </div>
+              {/* No Mobile a legenda começa recolhida, para o mapa aparecer; a partir do md fica sempre aberta. */}
+              <div
+                id={idLegenda}
+                className={legendaAberta ? "" : "hidden md:block"}
+              >
+                <p className={`mt-espaco-1 ${NOTA}`}>
+                  {textoIndicador.referencia}
+                </p>
+                <p className={`mt-espaco-1 md:hidden ${NOTA}`}>
+                  {textos.recorte}
+                </p>
+                <div className="mt-espaco-2">
+                  <LegendaIndicador
+                    titulo={textoIndicador.classificacao}
+                    sufixoQuantidade={textos.bairrosNaClasse}
+                    total={base.bairros.length}
+                    classes={[
+                      ...classesLegenda,
+                      ...(semDado > 0
+                        ? [
+                            {
+                              rotulo: textos.semDado,
+                              classe: "bg-superficie border border-borda",
+                              quantidade: semDado,
+                            },
+                          ]
+                        : []),
+                    ]}
+                  />
+                </div>
+                {/* Forma e cor dos marcadores (WCAG 1.4.1): a legenda fica também no Mobile. */}
+                <div className="mt-espaco-2 text-14 leading-apuracao md:mt-espaco-3">
+                  <p className="sr-only text-texto-suave md:not-sr-only">
+                    {textos.legendaPontos}
                   </p>
-                )}
-                {mostrarVistorias && (
-                  <div className="mt-espaco-2 hidden md:block">
-                    <LegendaIndicador
-                      titulo={textos.legendaCirculos}
-                      sufixoQuantidade={textos.bairrosNaClasse}
-                      total={0}
-                      circulos={circulosLegenda}
-                      raioMaximoPx={DIAMETRO_MAXIMO_PX / 2}
+                  {/* No Mobile a lista quebra na largura que a legenda já tem, em vez de alargar o painel. */}
+                  <div className="contain-inline-size md:mt-espaco-1 md:contain-none">
+                    <LegendaSituacao itens={itensLegenda} />
+                  </div>
+                  {mostrarVistorias && (
+                    <p className="mt-espaco-1 font-public-sans text-12 leading-texto text-texto-suave md:hidden">
+                      {textos.legendaCirculos}
+                    </p>
+                  )}
+                  {mostrarVistorias && (
+                    <div className="mt-espaco-2 hidden md:block">
+                      <LegendaIndicador
+                        titulo={textos.legendaCirculos}
+                        sufixoQuantidade={textos.bairrosNaClasse}
+                        total={0}
+                        circulos={circulosLegenda}
+                        raioMaximoPx={DIAMETRO_MAXIMO_PX / 2}
+                      />
+                    </div>
+                  )}
+                </div>
+                {/* Abaixo do lg o ranking não cabe como painel próprio: fica recolhido na legenda, para o leitor de
+                  tela e o teclado chegarem aos valores sem o mapa. */}
+                <div className="mt-espaco-2 lg:hidden">
+                  <BotaoRecolher
+                    rotulo={textos.verRanking}
+                    aberto={rankingAberto}
+                    controla={idRanking}
+                    onAlternar={() => {
+                      setRankingAberto(!rankingAberto);
+                    }}
+                  />
+                  <div id={idRanking} hidden={!rankingAberto}>
+                    <RankingBairros
+                      titulo={textoIndicador.ranking}
+                      itens={ranking}
+                      selecionado={bairroSelecionado}
+                      onSelecionar={selecionarBairro}
+                      onRealcar={setBairroRealcado}
                     />
                   </div>
-                )}
-              </div>
-              {/* Abaixo do lg o ranking não cabe como painel próprio: fica recolhido na legenda, para o leitor de
-                  tela e o teclado chegarem aos valores sem o mapa. */}
-              <div className="mt-espaco-2 lg:hidden">
-                <button
-                  type="button"
-                  aria-expanded={rankingAberto}
-                  aria-controls={idRanking}
-                  onClick={() => {
-                    setRankingAberto(!rankingAberto);
-                  }}
-                  className="flex min-h-11 items-center gap-espaco-2 font-public-sans text-14 leading-apuracao font-semibold text-texto decoration-from-font hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destaque"
-                >
-                  <CaretDownIcon
-                    aria-hidden
-                    size={14}
-                    className={rankingAberto ? "rotate-180" : ""}
-                  />
-                  {textos.verRanking}
-                </button>
-                <div id={idRanking} hidden={!rankingAberto}>
-                  <RankingBairros
-                    titulo={textoIndicador.ranking}
-                    itens={ranking}
-                    selecionado={bairroSelecionado}
-                    onSelecionar={selecionarBairro}
-                    onRealcar={setBairroRealcado}
-                  />
                 </div>
               </div>
             </div>
@@ -668,6 +711,36 @@ export function MapaDosDados({
         </MapaInterativo>
       </div>
     </section>
+  );
+}
+
+/** Mostra e esconde um bloco (`aria-expanded` e `aria-controls`), sem animação. */
+function BotaoRecolher({
+  rotulo,
+  aberto,
+  controla,
+  onAlternar,
+}: {
+  rotulo: string;
+  aberto: boolean;
+  controla: string;
+  onAlternar: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={aberto}
+      aria-controls={controla}
+      onClick={onAlternar}
+      className="flex min-h-11 items-center gap-espaco-2 font-public-sans text-14 leading-apuracao font-semibold decoration-from-font hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+    >
+      <CaretDownIcon
+        aria-hidden
+        size={14}
+        className={aberto ? "rotate-180" : ""}
+      />
+      {rotulo}
+    </button>
   );
 }
 

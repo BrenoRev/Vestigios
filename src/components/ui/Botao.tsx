@@ -102,7 +102,9 @@ export function Botao({
   const { pathname } = useLocation();
   const { base, foco, hover, borda } = ESTILOS[tema];
   const interativo = Boolean(acao.onClick ?? acao.rota ?? acao.alvo);
-  const classes = `group relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 ${foco} ${classeTamanho ?? TAMANHOS[tamanho]} ${base} ${interativo ? (borda ?? "") : ""}`;
+  // O mínimo de 44px só sai quando quem chama traz a própria altura (área de toque feita com `after:`).
+  const alturaMinima = classeTamanho?.includes("min-h-") ? "" : "min-h-11";
+  const classes = `group relative inline-flex ${alturaMinima} items-center justify-center gap-2.5 rounded-raio-12 font-work-sans leading-normal font-medium focus-visible:outline-2 focus-visible:outline-offset-2 ${foco} ${classeTamanho ?? TAMANHOS[tamanho]} ${base} ${interativo ? (borda ?? "") : ""}`;
   const conteudo = (
     <>
       {hover && interativo ? (

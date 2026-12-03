@@ -149,6 +149,9 @@ export interface TextosMapa {
   legendaPontos: string;
   /** Botão que abre o ranking abaixo do Desktop. */
   verRanking: string;
+  /** Botões que abrem, no Mobile, as fontes acima do mapa e a legenda. */
+  verFontes: string;
+  verLegenda: string;
   legendaCirculos: string;
   bairrosNaClasse: string;
   semDado: string;
