@@ -1,7 +1,4 @@
-import { useState } from "react";
 import type { ConteudoRodape } from "../../types/pagina-inicial";
-import { Botao } from "../ui/Botao";
-import { DialogoContribuicao } from "../ui/DialogoContribuicao";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
 
 interface RodapeProps {
@@ -13,8 +10,7 @@ const TITULO_EQUIPE =
 const NOME = "font-public-sans text-16 leading-5.75 font-bold tracking-texto";
 
 export function Rodape({ conteudo }: RodapeProps) {
-  const { docente, discente, contribuicao } = conteudo;
-  const [dialogoAberto, setDialogoAberto] = useState(false);
+  const { docente, discente } = conteudo;
 
   return (
     <footer id={conteudo.alvo} className="bg-fundo-hero">
@@ -80,35 +76,6 @@ export function Rodape({ conteudo }: RodapeProps) {
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="mx-auto flex w-full flex-col items-center gap-5 rounded-raio-20 bg-superficie-rodape/41 px-6 py-8 text-center text-areia-100 lg:w-169.5 lg:px-8">
-            <div className="flex flex-col gap-3">
-              <h2 className="font-public-sans text-28 leading-8.75 font-bold tracking-texto">
-                {contribuicao.titulo}
-              </h2>
-              <p className="font-public-sans text-18 leading-6.75 font-normal">
-                {contribuicao.descricao}
-              </p>
-            </div>
-            <Botao
-              rotulo={contribuicao.botao}
-              tema="B-claro"
-              tamanho="tablet"
-              onClick={() => {
-                setDialogoAberto(true);
-              }}
-            />
-            <DialogoContribuicao
-              titulo={contribuicao.titulo}
-              descricao={contribuicao.descricao}
-              emails={contribuicao.emails}
-              aberto={dialogoAberto}
-              aoFechar={() => {
-                setDialogoAberto(false);
-              }}
-              rotuloFechar={contribuicao.rotuloFechar}
-            />
           </div>
         </div>
       </div>

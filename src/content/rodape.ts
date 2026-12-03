@@ -60,12 +60,4 @@ export const rodape: ConteudoRodape = {
       },
     ],
   },
-  contribuicao: {
-    titulo: "Contribua com a memória da cidade",
-    descricao:
-      "Conhece um imóvel histórico em situação de abandono? Compartilhe sua história conosco.",
-    botao: "Enviar contribuição por email",
-    emails: ["contato.raissamachado@gmail.com"],
-    rotuloFechar: "Fechar a lista de e-mails",
-  },
 };

@@ -257,12 +257,4 @@ export interface ConteudoRodape {
   textura: Imagem;
   docente: { titulo: string; pessoas: readonly string[] };
   discente: { titulo: string; cursos: readonly CursoRodape[] };
-  contribuicao: {
-    titulo: string;
-    descricao: string;
-    botao: string;
-    /** Endereços listados no diálogo que o botão abre. */
-    emails: readonly string[];
-    rotuloFechar: string;
-  };
 }

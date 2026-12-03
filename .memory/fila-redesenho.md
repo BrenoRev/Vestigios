@@ -131,7 +131,6 @@ A Igreja do Ribamar repete a seção "Do movimento ao sumiço" no Desktop: imple
 - **Fotos do Drive (ADR-027):** 40 fotos entraram sem licença registrada, com o crédito tirado do nome do arquivo. As legendas das fotos das subpáginas do Teatro continuam com o "Lorem ipsum set" do Figma. A foto da plateia vermelha (Rômulo Chico/DP) tem só 300 px e fica ampliada em "O retorno aos palcos". O Figma de 2026-12-03 mostra legendas de crédito sob as fotos do capítulo 6, e elas ainda não estão no site.
 - **Grafia do Figma em aberto (não aplicada):** "Ricardo Pacheco" × "Rodrigo Pacheco" no Ribamar (o Figma usa os dois); "Manoa" (nome do arquivo no Drive) × "Maona" (legenda do Figma) Vitorino; rodapé com "A atividade reúne" × "reuniu"; "Jorge Souza" × "Jorge de Souza" em "O primeiro incêndio" (o Figma usa os dois).
 - **Para o Design validar:**
-  - Diálogo de e-mails do rodapé (`DialogoContribuicao`), no estilo do `DialogoDepoimento`.
   - Panorama do capítulo 3 abaixo do bloco azul.
   - Primeiro efeito do tombamento sem título, com o texto ao lado do ícone.
   - Texturas do capítulo 3, do 5 e do rodapé na coluna de 1024 px; o fundo vai de borda a borda acima de 1024 px.

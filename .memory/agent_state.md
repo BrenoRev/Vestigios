@@ -40,7 +40,7 @@
   - Item 6: 40 fotos do Drive com encaixe escolhido pelo responsável (ADR-027).
   - Itens 7 a 9: Agradecimentos e textos novos.
   - Item 10: seis grafias do Figma aplicadas.
-  - Item 11: diálogo de e-mails do rodapé.
+  - Item 11: o diálogo de e-mails foi feito e depois retirado junto com a caixa "Contribua com a memória da cidade" (pedido do responsável, 2026-12-03).
   - Notas e "Para o Design validar" estão em `.memory/fila-redesenho.md`.
   - Pendências: 58 `pendente` e 4 `provisorio` antes; 23 `pendente` e 7 `provisorio` depois.
   - Verificado: `verificar`, `format:check` e `varrer-rotas` de 320 a 1280 px, com fonte de 20 px e com movimento reduzido, sem achados. A auditoria de hover foi dispensada pelo responsável.
