@@ -1,4 +1,3 @@
-import fotoTeatroHero from "../assets/images/foto-teatro-hero.jpg?responsiva";
 import iconeAutorizacao from "../assets/images/icone-autorizacao.svg";
 import iconeIndenizacao from "../assets/images/icone-indenizacao.svg";
 import iconeProtecao from "../assets/images/icone-protecao-do-imovel.svg";
@@ -51,13 +50,9 @@ import { pendente, provisorio } from "./pendente";
 import { negrito, sublinhado } from "./texto";
 
 export const hero: ConteudoHero = {
-  fundo: {
-    arquivo: fotoTeatroHero,
-    alt: "",
-    credito: "Luna Markman/G1",
-    licenca: licencaSemRegistro,
-    acervo: "G1",
-  },
+  fundo: pendente(
+    "foto de fundo do Hero: fachada do Teatro Valdemar de Oliveira (quadriculado no Figma), com crédito e licença; Design",
+  ),
   titulo: ["Recife:", "uma alma perdida", "em meio a destroços"],
   subtitulo:
     "Conheça as histórias, os dados e o futuro de uma cidade que resiste",

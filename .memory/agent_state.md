@@ -37,7 +37,7 @@
 
 - **Ajustes de dezembro (branch `fix/ajustes-dezembro`, 2026-12-03):** os 11 itens do pedido do responsável estão feitos no código. Não há push nem PR, porque falta autorização.
   - Itens 1 a 5: fundos de borda a borda, papel rasgado parcial removido, foto opcional nos depoimentos, Marcos Portela de volta e capítulo 5 refeito pelo Figma de 2026-12-03 (papel diagonal, quatro ilustrações, três cartões).
-  - Item 6: 41 fotos do Drive com encaixe escolhido pelo responsável (ADR-027).
+  - Item 6: 40 fotos do Drive com encaixe escolhido pelo responsável (ADR-027).
   - Itens 7 a 9: Agradecimentos e textos novos.
   - Item 10: seis grafias do Figma aplicadas.
   - Item 11: diálogo de e-mails do rodapé.
