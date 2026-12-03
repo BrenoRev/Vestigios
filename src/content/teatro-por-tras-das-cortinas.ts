@@ -13,7 +13,7 @@ import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
 import {
   capituloIncendio,
-  legendaDoFigma,
+  legendaFotoTeatro,
 } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
 
@@ -51,7 +51,7 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
         licenca: licencaSemRegistro,
         acervo: "Tripadvisor",
       },
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   influencia:
@@ -70,7 +70,7 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
         licenca: licencaSemRegistro,
         acervo: "O Abelhudo",
       },
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   coletivo: {
@@ -85,7 +85,7 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
         licenca: licencaSemRegistro,
         acervo: "Acervo pessoal de Manoa Vitorino",
       },
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   camarins: {
@@ -121,7 +121,7 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
           licenca: licencaSemRegistro,
           acervo: "Tripadvisor",
         },
-        legenda: legendaDoFigma,
+        legenda: legendaFotoTeatro,
       },
     },
   },
@@ -136,7 +136,7 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       imagem: foto(
         'foto de "O aprendizado que acontecia nos bastidores" (311 × 435 no Desktop)',
       ),
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   magia: {

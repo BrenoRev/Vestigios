@@ -8,7 +8,10 @@ import fundoProximoTablet from "../assets/images/teatro-incendio-proximo-tablet.
 import type { ConteudoOPrimeiroIncendio } from "../types/historias";
 import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
-import { capituloApogeu, legendaDoFigma } from "./teatro-valdemar-de-oliveira";
+import {
+  capituloApogeu,
+  legendaFotoTeatro,
+} from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
 
 const foto = (descricao: string) =>
@@ -65,7 +68,7 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
         licenca: licencaSemRegistro,
         acervo: "Folha de Pernambuco",
       },
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
     citacao:
       "“Houve uma campanha muito bonita por parte de atrizes, atores e diretores, estimulando, pela TV, o apoio irrestrito da sociedade em geral à recuperação do Valdemar. \n\nO respaldo do elenco da época, do próprio TAP, a meu ver, foi fundamental para o renascimento do teatro”",
@@ -99,7 +102,7 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
         licenca: licencaSemRegistro,
         acervo: "Diario de Pernambuco",
       },
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   cinderela: {

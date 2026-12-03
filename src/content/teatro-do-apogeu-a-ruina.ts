@@ -8,7 +8,10 @@ import fundoCabecalhoTablet from "../assets/images/teatro-apogeu-cabecalho-table
 import type { ConteudoDoApogeuARuina } from "../types/historias";
 import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
-import { capituloFuturo, legendaDoFigma } from "./teatro-valdemar-de-oliveira";
+import {
+  capituloFuturo,
+  legendaFotoTeatro,
+} from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
 
 const foto = (descricao: string) =>
@@ -52,7 +55,7 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
         licenca: licencaSemRegistro,
         acervo: "Folha de Pernambuco",
       },
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   arrombamentos: {
@@ -67,7 +70,7 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
         licenca: licencaSemRegistro,
         acervo: "Folha de Pernambuco",
       },
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   entrevista: [
@@ -92,7 +95,7 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
         licenca: licencaSemRegistro,
         acervo: "Redes sociais",
       },
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   abandono: {
