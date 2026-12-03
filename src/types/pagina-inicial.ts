@@ -77,13 +77,19 @@ export interface Historia {
   rota: string;
 }
 
-export interface ConteudoTresHistorias {
+/** Cartão do "Leia também": título, uma linha de abertura e o botão. */
+export interface HistoriaLeiaTambem {
+  titulo: string;
+  teaser: Texto;
+  rota: string;
+}
+
+export interface ConteudoLeiaTambem {
   alvo: string;
   rotulo: string;
   titulo: string;
-  texto: string;
   botao: string;
-  historias: readonly Historia[];
+  historias: readonly HistoriaLeiaTambem[];
   rachaduras: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
 }
 
@@ -135,6 +141,8 @@ export interface ConteudoFuturo {
   moradia: BlocoFuturo;
   semExpulsar: BlocoFuturo;
   recife: BlocoFuturo & { poste: Imagem };
+  /** Fecho do capítulo, que retoma o Valdemar com a fala de Jorge. */
+  fecho: { texto: Texto; autor: Texto };
 }
 
 export interface Cabecalho {

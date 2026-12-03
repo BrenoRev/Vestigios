@@ -6,7 +6,7 @@ import { negrito } from "./texto";
 export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
   cabecalho: {
     rotuloRetornar: "Voltar para a página principal",
-    caminho: "Vestigios / 04 Três histórias uma mesma cidade /",
+    caminho: "Vestigios / 04 Outras histórias desta cidade /",
     atual: " Igreja São José do Ribamar",
     atualRegularSoNoDesktop: true,
     titulo: "Um templo abandonado:",

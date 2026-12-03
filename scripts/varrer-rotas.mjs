@@ -29,7 +29,6 @@ const ROTAS = [
   "/",
   "/historias/casarao-da-varzea",
   "/historias/igreja-sao-jose-do-ribamar",
-  "/historias/teatro-valdemar-de-oliveira",
   "/historias/teatro-valdemar-de-oliveira/por-tras-das-cortinas",
   "/historias/teatro-valdemar-de-oliveira/o-primeiro-incendio",
   "/historias/teatro-valdemar-de-oliveira/do-apogeu-a-ruina",

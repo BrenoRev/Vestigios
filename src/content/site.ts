@@ -6,7 +6,6 @@ export const site = {
     inicio: "Vestígios",
     casaraoDaVarzea: "Casarão da Várzea · Vestígios",
     igrejaSaoJoseDoRibamar: "Igreja São José do Ribamar · Vestígios",
-    teatroValdemarDeOliveira: "Teatro Valdemar de Oliveira · Vestígios",
     porTrasDasCortinas:
       "Por trás das cortinas · Teatro Valdemar de Oliveira · Vestígios",
     oPrimeiroIncendio:

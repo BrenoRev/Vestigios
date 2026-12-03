@@ -1,4 +1,4 @@
-import type { Imagem, Pendente, TextoRico } from "./content";
+import type { Imagem, OuPendente, Pendente, Texto, TextoRico } from "./content";
 import type { Historia } from "./pagina-inicial";
 
 export interface ConteudoCabecalhoHistoria {
@@ -98,15 +98,24 @@ export interface ConteudoRibamar {
 }
 
 export interface DepoimentoTeatro {
+  /** Nome curto, que cabe numa linha do cartão. */
   nome: string;
-  papel: string;
+  /** Nome inteiro no depoimento aberto, quando o do cartão é abreviado. */
+  nomeCompleto?: string;
+  papel: Texto;
   /** Trecho do cartão, que abre o depoimento completo. */
   chamada: string;
-  foto: Pendente;
-  /** Legenda da foto, mostrada em `PendenciaApuracao`. */
-  legendaFoto: string;
-  /** Parágrafos em Public Sans e citações em itálico, na ordem de leitura. */
-  blocos: readonly { citacao?: boolean; texto: TextoRico }[];
+  /** Retrato quadrado; `Pendente` enquanto a foto não chega. */
+  foto: OuPendente<Imagem>;
+  /** Legenda da foto, mostrada em `PendenciaApuracao`; sem ela, a foto vai sem legenda. */
+  legendaFoto?: string;
+  /** Apresentação, perguntas, respostas e citações em itálico, na ordem de leitura. */
+  blocos: readonly {
+    citacao?: boolean;
+    /** Pergunta da entrevista, em destaque sobre a resposta. */
+    pergunta?: boolean;
+    texto: TextoRico;
+  }[];
 }
 
 export interface CapituloTeatro {
@@ -120,9 +129,19 @@ export interface CapituloTeatro {
   fundo: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
 }
 
+/** Abertura do capítulo 4 da página principal, que é o Teatro. */
+export interface CabecalhoCapituloTeatro {
+  /** Id da seção, destino do índice, do Hero e da seta das subpáginas. */
+  alvo: string;
+  rotulo: string;
+  titulo: string;
+  subtitulo: string;
+  texto: string;
+}
+
 export interface ConteudoTeatro {
-  cabecalho: ConteudoCabecalhoHistoria;
-  /** Citação do Tablet e do Mobile sob o título (o Desktop a recorta). */
+  capitulo: CabecalhoCapituloTeatro;
+  /** Frase de abertura do capítulo, sob o título. */
   destaque: string;
   destaqueImagem: Pendente;
   abertura: {

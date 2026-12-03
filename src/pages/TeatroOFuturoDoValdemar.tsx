@@ -6,7 +6,7 @@ import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
 import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { teatroOFuturoDoValdemar } from "../content/teatro-o-futuro-do-valdemar";
-import { rotaTeatro } from "../content/teatro-valdemar-de-oliveira";
+import { destinoCapituloTeatro } from "../content/teatro-valdemar-de-oliveira";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px, 29px em 20px, 35px em 24px).
 const TEXTO =
@@ -43,7 +43,7 @@ export function TeatroOFuturoDoValdemar() {
       >
         <CabecalhoHistoria
           conteudo={cabecalho.conteudo}
-          destino={rotaTeatro}
+          destino={destinoCapituloTeatro}
           classeCor="text-ruina-100 lg:text-branco"
           classePosicaoX="-left-1.75 md:-left-3.5 lg:-left-1"
           classeRetornar="top-0.25 md:-top-3.25 lg:top-5.5"

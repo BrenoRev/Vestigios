@@ -11,12 +11,17 @@ import papelRasgadoVozes from "../assets/textures/papel-rasgado-vozes-teatro.web
 import type { CapituloTeatro, ConteudoTeatro } from "../types/historias";
 import { creditoEquipe } from "./creditos";
 import { pendente } from "./pendente";
+import { depoimentosTeatro } from "./teatro-entrevistas";
 import { italico, negrito } from "./texto";
 
 // Texto de modelo das legendas de foto do Teatro, mantido como está no original; o check-conteudo o aponta.
 export const legendaDoFigma = "Lorem ipsum set";
 
+/** Base das rotas das quatro subpáginas; o capítulo em si mora na página principal. */
 export const rotaTeatro = "/historias/teatro-valdemar-de-oliveira";
+
+/** Destino da seta das subpáginas e do endereço antigo do capítulo: o capítulo 4 da página principal. */
+export const destinoCapituloTeatro = "/#teatro-valdemar-de-oliveira";
 
 export const capituloCortinas: CapituloTeatro = {
   titulo: "Por trás das cortinas",
@@ -74,13 +79,13 @@ export const capituloFuturo: CapituloTeatro = {
 
 /** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroValdemarDeOliveira: ConteudoTeatro = {
-  cabecalho: {
-    rotuloRetornar: "Voltar para a página principal",
-    caminho: "Vestigios / 04 Três histórias uma mesma cidade /",
-    caminhoMobile: "Vestigios / 04 Três histórias... / \n",
-    atual: " Teatro Valdemar de Oliveira",
-    titulo: "Valdemar de Oliveira:",
-    subtitulo: " o teatro que o fogo não apagou",
+  capitulo: {
+    alvo: "teatro-valdemar-de-oliveira",
+    rotulo: "Capítulo 4:",
+    titulo: "Teatro Valdemar de Oliveira:",
+    subtitulo: "o teatro que o fogo não apagou",
+    texto:
+      "Conheça a trajetória do Teatro Valdemar de Oliveira e reconheça o que ela revela sobre a memória e o futuro da cidade.",
   },
   destaque: "“quase todos pisaram no palco do Valdemar”",
   destaqueImagem: pendente(
@@ -127,90 +132,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
     papel: { arquivo: papelRasgadoVozes, alt: "", ...creditoEquipe },
     rotuloBotao: "Conheça sua história",
     rotuloFechar: "Fechar o depoimento",
-    depoimentos: [
-      {
-        nome: "Marcos Alves",
-        papel: "Professor e artista",
-        chamada:
-          '"O Valdemar foi o primeiro teatro em que entrei, ainda criança..."',
-        foto: pendente(
-          "retrato de Marcos Alves no cartão e no depoimento (quadriculado no Figma: 228 × 195 no cartão, 299 × 495 no depoimento do Desktop), Design",
-        ),
-        legendaFoto: legendaDoFigma,
-        blocos: [
-          {
-            texto: [
-              "Marcos conheceu o Valdemar ainda criança, nos anos 1990, quando ia ao espaço para assistir a espetáculos infantis. \n\nAnos depois, voltou ao mesmo lugar em outra posição: como artista. Fez um curso no teatro, integrou um grupo em que, segundo ele,",
-              italico(" “quase todos pisaram no palco do Valdemar”"),
-              " e chegou a ser premiado em um festival de esquetes realizado ali.",
-            ],
-          },
-          {
-            citacao: true,
-            texto:
-              "“O Valdemar foi o primeiro teatro em que entrei, ainda criança, para assistir a espetáculos infantis. \n\nEntão, quando subia no palco (já adulto), me sentia sendo um daqueles a que um dia eu assisti, meio como se o tempo parasse e eu juntasse tudo”",
-          },
-        ],
-      },
-      {
-        nome: "Marcos Portela",
-        papel: "Artista e fotógrafo",
-        chamada:
-          '"Subir no palco do Valdemar foi uma experiência avassaladora..."',
-        foto: pendente(
-          "retrato de Marcos Portela no cartão e no depoimento (quadriculado no Figma: 228 × 195 no cartão, 299 × 767 no depoimento do Desktop), Design",
-        ),
-        legendaFoto: legendaDoFigma,
-        blocos: [
-          {
-            texto:
-              "A lembrança mais marcante veio justamente na primeira vez em que esteve no palco.",
-          },
-          {
-            citacao: true,
-            texto:
-              "“Foi na minha primeira vez no palco, eu abrindo o espetáculo, vindo da plateia. Foi louco.”",
-          },
-          {
-            texto:
-              "A experiência de Marcos resume uma das dimensões mais importantes do Valdemar: A de ser, ao mesmo tempo, lugar de espetáculo e de aprendizado. \n\nPara Marcos, pisar naquele palco significava atravessar uma fronteira, uma “transição abrupta entre o mundo real e a realidade da cena”.\n\nEm 1988, foi convidado por Rogério Costa e Geninha da Rosa Borges para participar do espetáculo “Massacre”, sem imaginar que permaneceria por tanto tempo no grupo, de onde saiu em 2016. \n\nNesse período, passou a participar não apenas como ator da companhia, mas também como diretor de um espetáculo escrito por Valdemar de Oliveira, com adaptação de Fernando de Oliveira. De 2001 a 2017, também ministrou o curso de Formação de Ator e também foi administrador do teatro.",
-          },
-          {
-            citacao: true,
-            texto: "“um misto de vulnerabilidade extrema e poder absoluto”",
-          },
-        ],
-      },
-      {
-        nome: "Lívia Souza",
-        papel: "Artista",
-        chamada: "Uma relação com o \nteatro que começou na adolescência.",
-        foto: pendente(
-          "retrato de Lívia Souza no cartão e no depoimento (quadriculado no Figma: 228 × 195 no cartão, 299 × 738 no depoimento do Desktop), Design",
-        ),
-        legendaFoto: legendaDoFigma,
-        blocos: [
-          {
-            texto:
-              "Lívia começou a fazer teatro aos 14 anos, na escola, e voltou às artes cênicas por meio do curso noturno do Valdemar de Oliveira, com o diretor Marcos Portela. \n\nO curso terminava com uma peça com ingressos vendidos, sendo a primeira peça dela em um palco de teatro. Ela trabalha na Boa Vista e, ainda hoje, mantém sua relação com o Centro do Recife, região que também representa, para ela, uma cultura viva.",
-          },
-          {
-            citacao: true,
-            texto:
-              "“Sempre foi um patrimônio mesmo, que eu sempre admirei. Já tinha visto a peça lá quando era pequena, inclusive, lembro muito bem de ter assistido a ‘A Pequena Sereia’ lá, e é um marco para mim”",
-          },
-          {
-            texto:
-              "Para aqueles que lidam com a arte, a existência desses espaços de formação faz falta. É essencial poder voltar, sentir o palco, a emoção, os aplausos. Fazer um curso de teatro dentro de um espaço próprio também proporciona outra experiência: você vive o ambiente enquanto aprende.",
-          },
-          {
-            citacao: true,
-            texto:
-              "“O teatro ensina muito esse fazer coletivo, do prestar atenção no outro para que você possa existir com o outro em cena”",
-          },
-        ],
-      },
-    ],
+    depoimentos: depoimentosTeatro,
   },
   trajetoria: {
     titulo: "Uma trajetória de palco e cidade",
