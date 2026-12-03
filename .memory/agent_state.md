@@ -39,6 +39,7 @@
   - Conferido: `npm run verificar`; `varrer-rotas.mjs` com 45 páginas sem problema (normal, `--reduzido` e `--fonte 20`); cartões abertos sem erro em 320, 360 e 1024. A auditoria de hover foi interrompida pelo responsável e não rodou.
   - **Risco conhecido (a11y):** o SVG é `aria-hidden` e não há lista abaixo do mapa; o leitor de tela só tem os marcadores focáveis, o cartão e o ranking. O ranking só aparece no Desktop, então no Mobile não há como ler o valor de um bairro sem tocar no mapa.
   - Sem uso depois da troca: `ui/GraficoSerie.tsx`, `ui/AbaPredio.tsx` e os tokens só do protótipo (`leading-mapa-ficha` e outros da lista da unidade 15).
+  - Celular: fontes e legenda recolhíveis, controles com 32 px de altura abaixo de 768 px (item 16 do adendo).
   - Etapa 2 (camada C) não começou.
   - Revisores editorial, técnico e de usabilidade rodaram; correções nos itens 13 e 14 do adendo. Por decisão do responsável, as licenças passaram a ser agregadas por rua (o lote não é publicado) e o ranking ficou recolhido na legenda abaixo de 1024 px. Os outros 89 bairros só são alcançáveis pelo mapa (risco conhecido).
   - Achados de usabilidade sem correção: foco cai no `body` ao voltar de uma história aberta pelo cartão; marcador com foco pode ficar sob os painéis; sem setas para mover o mapa pelo teclado; até 190 paradas de Tab na ordem dos dados; aviso de gesto com `role="status"` montado junto do texto.
