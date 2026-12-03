@@ -10,8 +10,8 @@ import { italico } from "./texto";
 
 /**
  * Entrevistas do documento "ENTREVISTAS - VALDEMAR DE OLIVEIRA", transcritas como estão (grafia e pontuação
- * do original; só a quebra de linha do PDF foi desfeita). Quem tem foto vem primeiro; Vitorino, Marcos Alves e
- * Brenda não terão foto. Marcos Portela, por último, vem do texto que o Jornalismo enviou à parte.
+ * do original; só a quebra de linha do PDF foi desfeita). Quem tem foto vem primeiro; Marcos Alves e Brenda
+ * ficam sem foto. Marcos Portela, por último, vem do texto que o Jornalismo enviou à parte.
  */
 export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
   {
