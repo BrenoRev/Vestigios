@@ -98,7 +98,7 @@ export interface HistoriaNoMapa {
   id: string;
   nome: string;
   rota: string;
-  /** Ponto no meio do logradouro, pela base de trechos de logradouro da Prefeitura. */
+  /** Ponto do prédio: o meio do logradouro citado na história ou uma coordenada com fonte. */
   localizacao: OuPendente<{
     logradouro: string;
     latitude: number;

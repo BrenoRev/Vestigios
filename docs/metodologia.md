@@ -62,7 +62,7 @@ Escrito por Computação a partir do pipeline de dados do grupo (repositório à
 - **Licenciamento parcial.** Só processos 100% digitais; obras em papel, antigas ou irregulares não aparecem. Alvará é autorização e não prova que a obra aconteceu. Os nomes de rua vêm da fonte, sem acento; o script escreve por extenso o tipo de via abreviado e ajusta as maiúsculas.
 - **Números pequenos.** Santo Antônio tem 447 moradores e 324 domicílios particulares: os +56,8% de 2010 a 2022 são +162 pessoas, e os 22,2% de vagos são 72 domicílios. Por isso o cartão mostra os números absolutos.
 - **Atribuição de 2010.** Em cinco bairros a população de 2010 muda mais de 5% se contada pelo nome de bairro que o IBGE usava em 2010 em vez do ponto interno: Caçote (−15%), Tejipió (−10%), Coqueiral (+9%), Brasília Teimosa (−6%) e Areias (+5%). Nesses bairros a variação depende da atribuição.
-- **Prédios das histórias.** O marcador fica no meio do logradouro citado na história (base de logradouros da Prefeitura), não no lote. A Igreja São José do Ribamar fica sem marcador até o Jornalismo registrar o logradouro.
+- **Prédios das histórias.** O marcador fica no meio do logradouro citado na história (base de logradouros da Prefeitura), não no lote. A Igreja São José do Ribamar usa a coordenada informada pelo responsável (`coordenada-ribamar-2026`), na esquina da Rua São José do Ribamar com a Rua Coração de Maria, no bairro São José; o Jornalismo confirma a origem.
 
 ### Tratamento
 

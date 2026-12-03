@@ -1,7 +1,7 @@
 import type { ConteudoCabecalhoHistoria } from "../types/historias";
 import type { Provisorio } from "../types/content";
 import type { HistoriaNoMapa, TextosMapa } from "../types/mapa";
-import { pendente, provisorio } from "./pendente";
+import { provisorio } from "./pendente";
 
 /*
  * Rótulos do mapa. Os números vêm de src/dados/mapa-dados.json; as fontes de
@@ -158,8 +158,9 @@ export const bairrosCentro: readonly string[] = [
 ];
 
 /**
- * O logradouro vem do texto da história; o ponto, do meio desse logradouro na
- * base de trechos de logradouro da Prefeitura (2023).
+ * Teatro e Casarão: o logradouro vem do texto da história, e o ponto é o meio
+ * desse logradouro na base de trechos de logradouro da Prefeitura (2023).
+ * Igreja do Ribamar: a coordenada registrada em docs/fontes.md.
  */
 export const historiasNoMapa: readonly HistoriaNoMapa[] = [
   {
@@ -188,9 +189,12 @@ export const historiasNoMapa: readonly HistoriaNoMapa[] = [
     id: "igreja-sao-jose-do-ribamar",
     nome: "Igreja São José do Ribamar",
     rota: "/historias/igreja-sao-jose-do-ribamar",
-    localizacao: pendente(
-      "logradouro da Igreja São José do Ribamar, com fonte registrada em docs/fontes.md, para o marcador do mapa; Jornalismo",
-    ),
-    fonteIds: [],
+    localizacao: {
+      logradouro:
+        "esquina da Rua São José do Ribamar com a Rua Coração de Maria, São José",
+      latitude: -8.0706944,
+      longitude: -34.8791944,
+    },
+    fonteIds: ["coordenada-ribamar-2026", "pcr-logradouros-2023"],
   },
 ];
