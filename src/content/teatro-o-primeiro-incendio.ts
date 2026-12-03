@@ -1,8 +1,5 @@
 import fotoIncendioMobilizacao from "../assets/images/foto-teatro-incendio-mobilizacao.jpg?responsiva";
 import fotoIncendioRetorno from "../assets/images/foto-teatro-incendio-retorno.jpg?responsiva";
-import fundoCabecalhoDesktop from "../assets/images/teatro-incendio-cabecalho-desktop.webp?responsiva";
-import fundoCabecalhoMobile from "../assets/images/teatro-incendio-cabecalho-mobile.webp?responsiva";
-import fundoCabecalhoTablet from "../assets/images/teatro-incendio-cabecalho-tablet.webp?responsiva";
 import fundoProximoDesktop from "../assets/images/teatro-incendio-proximo-desktop.webp?responsiva";
 import fundoProximoTablet from "../assets/images/teatro-incendio-proximo-tablet.webp?responsiva";
 import type { ConteudoOPrimeiroIncendio } from "../types/historias";
@@ -28,11 +25,6 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
       atual: " O primeiro incêndio: um teatro renascendo das cinzas",
       titulo: "O primeiro incêndio",
       subtitulo: "Um teatro renascendo das cinzas",
-    },
-    fundo: {
-      mobile: { arquivo: fundoCabecalhoMobile, alt: "", ...creditoEquipe },
-      tablet: { arquivo: fundoCabecalhoTablet, alt: "", ...creditoEquipe },
-      desktop: { arquivo: fundoCabecalhoDesktop, alt: "", ...creditoEquipe },
     },
   },
   noite: {

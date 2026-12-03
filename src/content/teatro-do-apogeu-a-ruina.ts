@@ -2,11 +2,8 @@ import fotoApogeuFechado from "../assets/images/foto-teatro-apogeu-fechado.jpg?r
 import fotoApogeuArrombamentos from "../assets/images/foto-teatro-apogeu-arrombamentos.jpg?responsiva";
 import fotoApogeuSegundoIncendio from "../assets/images/foto-teatro-apogeu-segundo-incendio.jpg?responsiva";
 import fotoApogeuDepoimento from "../assets/images/foto-teatro-apogeu-depoimento.jpg?responsiva";
-import fundoCabecalhoDesktop from "../assets/images/teatro-apogeu-cabecalho-desktop.webp?responsiva";
-import fundoCabecalhoMobile from "../assets/images/teatro-apogeu-cabecalho-mobile.webp?responsiva";
-import fundoCabecalhoTablet from "../assets/images/teatro-apogeu-cabecalho-tablet.webp?responsiva";
 import type { ConteudoDoApogeuARuina } from "../types/historias";
-import { creditoEquipe, licencaSemRegistro } from "./creditos";
+import { licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
 import {
   capituloFuturo,
@@ -28,11 +25,6 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
       atual: "/ Do apogeu à ruína: o desmonte do teatro",
       titulo: "Do apogeu à ruína:",
       subtitulo: "O desmonte do teatro",
-    },
-    fundo: {
-      mobile: { arquivo: fundoCabecalhoMobile, alt: "", ...creditoEquipe },
-      tablet: { arquivo: fundoCabecalhoTablet, alt: "", ...creditoEquipe },
-      desktop: { arquivo: fundoCabecalhoDesktop, alt: "", ...creditoEquipe },
     },
   },
   sinais: {

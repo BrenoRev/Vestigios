@@ -1,9 +1,6 @@
 import fotoFuturoAlem from "../assets/images/foto-teatro-futuro-alem.jpg?responsiva";
 import fotoFuturoReconstrucao from "../assets/images/foto-teatro-futuro-reconstrucao.jpg?responsiva";
 import fotoFuturoRessurgir from "../assets/images/foto-teatro-futuro-ressurgir.jpg?responsiva";
-import fundoCabecalhoDesktop from "../assets/images/teatro-futuro-cabecalho-desktop.webp?responsiva";
-import fundoCabecalhoMobile from "../assets/images/teatro-futuro-cabecalho-mobile.webp?responsiva";
-import fundoCabecalhoTablet from "../assets/images/teatro-futuro-cabecalho-tablet.webp?responsiva";
 import papelDesktop from "../assets/textures/papel-rasgado-outras-historias-desktop.webp?responsiva";
 import papelMobile from "../assets/textures/papel-rasgado-outras-historias-mobile.webp?responsiva";
 import papelTablet from "../assets/textures/papel-rasgado-outras-historias-tablet.webp?responsiva";
@@ -25,11 +22,6 @@ export const teatroOFuturoDoValdemar: ConteudoOFuturoDoValdemar = {
       atual: "/ O futuro do Valdemar: Uma história que ainda não terminou",
       titulo: "O futuro do Valdemar",
       subtitulo: "Uma história que ainda não terminou",
-    },
-    fundo: {
-      mobile: { arquivo: fundoCabecalhoMobile, alt: "", ...creditoEquipe },
-      tablet: { arquivo: fundoCabecalhoTablet, alt: "", ...creditoEquipe },
-      desktop: { arquivo: fundoCabecalhoDesktop, alt: "", ...creditoEquipe },
     },
   },
   alem: {

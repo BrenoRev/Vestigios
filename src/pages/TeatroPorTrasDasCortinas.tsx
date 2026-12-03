@@ -64,10 +64,7 @@ export function TeatroPorTrasDasCortinas() {
       className="relative overflow-hidden bg-ruina-100"
     >
       <BarraProgresso />
-      <FaixaCabecalhoTeatro
-        fundo={cabecalho.fundo}
-        className="top-0.25 h-66.25 md:h-60.5 lg:top-0 lg:h-81.25"
-      />
+      <FaixaCabecalhoTeatro className="top-0.25 h-66.25 md:h-60.5 lg:top-0 lg:h-81.25" />
 
       <main
         id="conteudo"

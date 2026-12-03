@@ -27,10 +27,7 @@ export function TeatroOPrimeiroIncendio() {
       className="relative overflow-hidden bg-fundo-incendio"
     >
       <BarraProgresso />
-      <FaixaCabecalhoTeatro
-        fundo={cabecalho.fundo}
-        className="top-0 h-54.75 md:h-66.75 lg:h-92.75"
-      />
+      <FaixaCabecalhoTeatro className="top-0 h-54.75 md:h-66.75 lg:h-92.75" />
 
       <main
         id="conteudo"

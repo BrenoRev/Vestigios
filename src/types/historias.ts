@@ -185,10 +185,9 @@ export interface FotoLegendada {
   legenda: string;
 }
 
-/** Cabeçalho das subpáginas do Teatro: trilha, título e a foto da faixa, uma por breakpoint. */
+/** Cabeçalho das subpáginas do Teatro: trilha e título. */
 export interface CabecalhoSubpaginaTeatro {
   conteudo: ConteudoCabecalhoHistoria;
-  fundo: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
 }
 
 export interface ConteudoPorTrasDasCortinas {

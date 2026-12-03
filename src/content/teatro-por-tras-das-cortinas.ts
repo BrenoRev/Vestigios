@@ -3,9 +3,6 @@ import fotoCortinasTradicao from "../assets/images/foto-teatro-cortinas-tradicao
 import fotoCortinasColetivo from "../assets/images/foto-teatro-cortinas-coletivo.jpg?responsiva";
 import fotoCortinasPassagem from "../assets/images/foto-teatro-cortinas-passagem.jpg?responsiva";
 import fotoCortinasLembranca from "../assets/images/foto-teatro-cortinas-lembranca.jpg?responsiva";
-import fundoCabecalhoDesktop from "../assets/images/teatro-cortinas-cabecalho-desktop.webp?responsiva";
-import fundoCabecalhoMobile from "../assets/images/teatro-cortinas-cabecalho-mobile.webp?responsiva";
-import fundoCabecalhoTablet from "../assets/images/teatro-cortinas-cabecalho-tablet.webp?responsiva";
 import fundoProximoMobile from "../assets/images/teatro-cortinas-proximo-mobile.webp?responsiva";
 import fundoProximoTablet from "../assets/images/teatro-cortinas-proximo-tablet.webp?responsiva";
 import type { ConteudoPorTrasDasCortinas } from "../types/historias";
@@ -31,11 +28,6 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       atual: "/ Por trás das cortinas",
       titulo: "Por trás das cortinas ",
       subtitulo: "Uma família para além dos palcos",
-    },
-    fundo: {
-      mobile: { arquivo: fundoCabecalhoMobile, alt: "", ...creditoEquipe },
-      tablet: { arquivo: fundoCabecalhoTablet, alt: "", ...creditoEquipe },
-      desktop: { arquivo: fundoCabecalhoDesktop, alt: "", ...creditoEquipe },
     },
   },
   abertura: {

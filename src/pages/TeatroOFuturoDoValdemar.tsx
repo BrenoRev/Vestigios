@@ -52,10 +52,7 @@ export function TeatroOFuturoDoValdemar() {
       className="relative overflow-hidden bg-cimento-900"
     >
       <BarraProgresso />
-      <FaixaCabecalhoTeatro
-        fundo={cabecalho.fundo}
-        className="top-0 h-54.75 md:h-66.75 lg:h-92.75"
-      />
+      <FaixaCabecalhoTeatro className="top-0 h-54.75 md:h-66.75 lg:h-92.75" />
 
       <main
         id="conteudo"
