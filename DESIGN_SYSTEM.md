@@ -103,6 +103,15 @@ Situação dos prédios e pendências. Frame de origem: "Fundamentos" (`2:771`),
 
 Fundamentos diz que laranja e azul diferem também em luminosidade, então a leitura não depende só do matiz (seguro para daltonismo). As cores de dado foram pensadas para fundo escuro (tema B e A3); sobre fundos claros ficam abaixo de 3:1, exceto `dado/agua`, que é escura.
 
+**No `/mapa` (sem frame; ADR-021, adendo de 2026-12-02),** só com tokens existentes, conferidos com o validador da skill `dataviz`:
+
+| Uso                                                  | Classes, do menor para o maior valor                        |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| Domicílios vagos (sequencial)                        | `cobre/300` · `ferrugem/700` · `ferrugem/600` · `terra/900` |
+| Variação da população (divergente, zero como quebra) | `ferrugem/700` · `salmao/300` · `azul/400` · `azul/700`     |
+
+Marcadores (`COR_SITUACAO`): vistoria é círculo `dado/abandonado` com contorno `noite/900`; alvará é quadrado `branco` vazado; habite-se ou aceite-se é quadrado cheio `dado/reversao`; prédio das histórias é ponto `noite/900` com anel `branco`. A forma e o preenchimento são o segundo sinal além da cor.
+
 ### Cores literais nas telas
 
 Nas telas (Desktop, Tablet, Mobile e Navbar), 0 de 140 preenchimentos sólidos estão ligados a variáveis; os componentes (Botões, Filtro, Marcador, Selo) estão ligados na maior parte. Das 13 cores sólidas distintas das telas, 7 existem nos primitivos (`tinta/600`, `ferrugem/600`, `ruina/900`, `branco`, `terra/900`, `papel/100`, `areia/100`) e **6 não existem**: `#f8f8f8` (32 usos), `#474a4e` (24), `#6e695f` (9), `#6f3713` (8), `#f9f0e2` (3) e `#000000` (3). Todas viraram token em ADR-019, com nome pelo papel: ver a seção seguinte.

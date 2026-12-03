@@ -21,7 +21,9 @@
 ├── public/
 │   └── data/              # dados tratados e leves servidos ao site (JSON, GeoJSON)
 ├── scripts/
-│   └── check-conteudo.mjs # avisa de pendências e texto provisório; bloqueia a produção quando ligado (ADR-019)
+│   ├── check-conteudo.mjs # avisa de pendências e texto provisório; bloqueia a produção quando ligado (ADR-019)
+│   ├── gerar-mapa-base.mjs   # bairros e água do Recife projetados em SVG (ADR-021)
+│   └── gerar-dados-mapa.mjs  # indicadores e pontos do mapa a partir do pipeline do grupo (ADR-021)
 ├── src/
 │   ├── assets/
 │   │   ├── images/        # fotos; crédito e licença registrados em src/content
@@ -31,6 +33,7 @@
 │   │   ├── sections/      # seções da reportagem, uma por bloco do protótipo
 │   │   └── ui/            # componentes reutilizáveis do protótipo
 │   ├── content/           # textos, dados, fontes e créditos em TS tipado
+│   ├── dados/             # base e indicadores do mapa em JSON, gerados por scripts (ADR-021)
 │   ├── hooks/
 │   ├── pages/             # páginas conforme o protótipo
 │   ├── routes/
