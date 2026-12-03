@@ -1,8 +1,6 @@
 import { useEffect, useId, useRef } from "react";
-import { ehPendente } from "../../content/pendente";
 import { useTravarRolagem } from "../../hooks/useTravarRolagem";
 import type { DepoimentoTeatro } from "../../types/historias";
-import { EspacoReservado } from "./EspacoReservado";
 import { ImagemResponsiva } from "./ImagemResponsiva";
 import { PendenciaApuracao } from "./PendenciaApuracao";
 import { Texto } from "./Texto";
@@ -69,27 +67,22 @@ export function DialogoDepoimento({
       </div>
 
       <div className="flex flex-col items-center gap-6 px-4.5 py-5.5 md:p-7 lg:px-13 lg:py-9.25">
-        <div className="flex w-full flex-col items-center gap-5">
-          {/* Retrato quadrado e centralizado no topo, em todos os tamanhos de tela, antes do nome e do texto. */}
-          {ehPendente(depoimento.foto) ? (
-            <EspacoReservado
-              pendencia={depoimento.foto}
-              className="size-59.5 rounded-raio-2 md:size-72"
-            />
-          ) : (
+        {depoimento.foto ? (
+          <div className="flex w-full flex-col items-center gap-5">
+            {/* Retrato quadrado e centralizado no topo, em todos os tamanhos de tela, antes do nome e do texto. */}
             <ImagemResponsiva
               imagem={depoimento.foto}
               sizes="(min-width: 48rem) 288px, 238px"
               className="size-59.5 rounded-raio-2 object-cover md:size-72"
             />
-          )}
-          {depoimento.legendaFoto ? (
-            <PendenciaApuracao
-              texto={depoimento.legendaFoto}
-              classeTamanho="text-12 lg:text-14"
-            />
-          ) : null}
-        </div>
+            {depoimento.legendaFoto ? (
+              <PendenciaApuracao
+                texto={depoimento.legendaFoto}
+                classeTamanho="text-12 lg:text-14"
+              />
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="flex w-full flex-col gap-6.25">
           <div className="flex flex-col gap-1.25 md:gap-0">

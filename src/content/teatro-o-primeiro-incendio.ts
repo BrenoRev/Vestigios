@@ -1,12 +1,14 @@
-import fundoCabecalhoDesktop from "../assets/images/teatro-incendio-cabecalho-desktop.webp?responsiva";
-import fundoCabecalhoMobile from "../assets/images/teatro-incendio-cabecalho-mobile.webp?responsiva";
-import fundoCabecalhoTablet from "../assets/images/teatro-incendio-cabecalho-tablet.webp?responsiva";
+import fotoIncendioMobilizacao from "../assets/images/foto-teatro-incendio-mobilizacao.jpg?responsiva";
+import fotoIncendioRetorno from "../assets/images/foto-teatro-incendio-retorno.jpg?responsiva";
 import fundoProximoDesktop from "../assets/images/teatro-incendio-proximo-desktop.webp?responsiva";
 import fundoProximoTablet from "../assets/images/teatro-incendio-proximo-tablet.webp?responsiva";
 import type { ConteudoOPrimeiroIncendio } from "../types/historias";
-import { creditoEquipe } from "./creditos";
+import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
-import { capituloApogeu, legendaDoFigma } from "./teatro-valdemar-de-oliveira";
+import {
+  capituloApogeu,
+  legendaFotoTeatro,
+} from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
 
 const foto = (descricao: string) =>
@@ -23,11 +25,6 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
       atual: " O primeiro incêndio: um teatro renascendo das cinzas",
       titulo: "O primeiro incêndio",
       subtitulo: "Um teatro renascendo das cinzas",
-    },
-    fundo: {
-      mobile: { arquivo: fundoCabecalhoMobile, alt: "", ...creditoEquipe },
-      tablet: { arquivo: fundoCabecalhoTablet, alt: "", ...creditoEquipe },
-      desktop: { arquivo: fundoCabecalhoDesktop, alt: "", ...creditoEquipe },
     },
   },
   noite: {
@@ -56,10 +53,14 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
     texto:
       "Com o incêndio e o teatro fechado por tempo indeterminado, o itinerário artístico do espaço foi realocado ao Teatro do Derby, núcleo integrado ao Quartel da Polícia Militar de Pernambuco. \n\nJorge Souza lembra da urgência de retomar a rotina de aulas e espetáculos, em que a classe artística pernambucana iniciou uma mobilização para a restauração do teatro em frangalhos. \n\nEle relata a repercussão do caso, refletindo como a comunidade teatral reagiu à tragédia.",
     foto: {
-      imagem: foto(
-        'foto de "A mobilização pela reconstrução" (510 × 255 no Desktop)',
-      ),
-      legenda: legendaDoFigma,
+      imagem: {
+        arquivo: fotoIncendioMobilizacao,
+        alt: "Multidão reunida na rua ao lado de uma Kombi.",
+        credito: "Walli Fontenele/Folha de Pernambuco",
+        licenca: licencaSemRegistro,
+        acervo: "Folha de Pernambuco",
+      },
+      legenda: legendaFotoTeatro,
     },
     citacao:
       "“Houve uma campanha muito bonita por parte de atrizes, atores e diretores, estimulando, pela TV, o apoio irrestrito da sociedade em geral à recuperação do Valdemar. \n\nO respaldo do elenco da época, do próprio TAP, a meu ver, foi fundamental para o renascimento do teatro”",
@@ -86,10 +87,14 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
       ".",
     ],
     foto: {
-      imagem: foto(
-        'foto de "O retorno aos palcos e à memória recifense" (311 × 283 no Desktop)',
-      ),
-      legenda: legendaDoFigma,
+      imagem: {
+        arquivo: fotoIncendioRetorno,
+        alt: "Plateia de poltronas vermelhas diante do palco.",
+        credito: "Rômulo Chico/Diario de Pernambuco",
+        licenca: licencaSemRegistro,
+        acervo: "Diario de Pernambuco",
+      },
+      legenda: legendaFotoTeatro,
     },
   },
   cinderela: {

@@ -67,8 +67,8 @@ export interface ConteudoPorTrasDasRuinas {
   texto: string;
   botao: string;
   rotaBotao: string;
-  papel: Imagem;
   ilustracao: Imagem;
+  panorama: Panorama;
 }
 
 export interface Historia {
@@ -100,36 +100,41 @@ export interface Instrumento {
   nota?: string;
 }
 
+/** Uma imagem por breakpoint, quando o desenho muda de recorte ou de tamanho. */
+export interface ImagemPorTela {
+  mobile: Imagem;
+  tablet: Imagem;
+  desktop: Imagem;
+}
+
 export interface ConteudoQuemPodeMudar {
   alvo: string;
   rotulo: string;
   titulo: string;
   introducao: string;
-  papel: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
-  imagemAbertura: Pendente;
+  papel: ImagemPorTela;
+  ilustracaoAbertura: ImagemPorTela;
   responsabilidade: { titulo: string; texto: Texto };
   instrumentos: {
     titulo: string;
     texto: string;
     itens: readonly Instrumento[];
-    imagem: Pendente;
+    ilustracao: ImagemPorTela;
   };
   numeros: {
     titulo: string;
-    texto: string;
-    moeda: string;
-    valor: string;
+    texto: Texto;
     fala: Texto;
-    imagemFala: Pendente;
+    ilustracaoFala: ImagemPorTela;
     estimativa: Texto;
-    imagemEstimativa: Pendente;
+    ilustracaoEstimativa: ImagemPorTela;
   };
 }
 
 export interface BlocoFuturo {
   titulo: Texto;
   texto: Texto;
-  imagem: Pendente;
+  imagem: Imagem;
 }
 
 export interface ConteudoFuturo {
@@ -143,6 +148,14 @@ export interface ConteudoFuturo {
   recife: BlocoFuturo & { poste: Imagem };
   /** Fecho do capítulo, que retoma o Valdemar com a fala de Jorge. */
   fecho: { texto: Texto; autor: Texto };
+}
+
+/** Bloco de agradecimentos no fim da página inicial, antes do rodapé. */
+export interface ConteudoAgradecimentos {
+  alvo: string;
+  titulo: Texto;
+  /** Parágrafos separados por linha em branco. */
+  texto: Texto;
 }
 
 export interface Cabecalho {
@@ -172,6 +185,33 @@ export interface Instituicao {
   logo: Pendente;
 }
 
+export interface Panorama {
+  titulo: string;
+  protegidos: {
+    titulo: string;
+    estatisticas: readonly Estatistica[];
+    fonte: string;
+  };
+  foraDaConta: {
+    titulo: string;
+    estatisticas: readonly Estatistica[];
+    apuracao: string;
+  };
+  custo: {
+    titulo: string;
+    foto: Imagem;
+    texto: Texto;
+    apuracao: string;
+  };
+}
+
+/** Mudança do tombamento: o título é opcional quando o texto já abre com ela. */
+export interface EfeitoTombamento {
+  titulo?: Texto;
+  texto: Texto;
+  icone: string;
+}
+
 export interface ConteudoGuia {
   alvo: string;
   rotulo: string;
@@ -180,20 +220,11 @@ export interface ConteudoGuia {
   /** Nome acessível do botão que abre ou fecha cada capítulo do guia. */
   expandir: string;
   recolher: string;
-  prediosHistoricos: {
-    cabecalho: Cabecalho;
-    imagem: Pendente;
-    conceitos: readonly Conceito[];
-  };
-  deterioracao: {
-    cabecalho: Cabecalho;
-    sentidos: readonly (Conceito & { icone: string })[];
-  };
   tombamento: {
     cabecalho: Cabecalho;
     mudancas: {
       titulo: Texto;
-      efeitos: readonly (Conceito & { icone: string })[];
+      efeitos: readonly EfeitoTombamento[];
     };
     funcionamento: {
       titulo: Texto;
@@ -211,32 +242,6 @@ export interface ConteudoGuia {
     imagem: Pendente;
     impasse: Texto;
   };
-  duracao: {
-    cabecalho: Cabecalho;
-    estatisticas: readonly Estatistica[];
-    apuracao: string;
-  };
-  panorama: {
-    cabecalho: Cabecalho;
-    protegidos: {
-      titulo: string;
-      estatisticas: readonly Estatistica[];
-      observacao: Texto;
-    };
-    foraDaConta: {
-      titulo: string;
-      observacao: Texto;
-      estatisticas: readonly Estatistica[];
-      apuracao: string;
-    };
-    custo: {
-      titulo: string;
-      foto: Imagem;
-      /** No Desktop as quebras de linha são fixas; nos outros tamanhos o texto corre. */
-      texto: Texto;
-      apuracao: string;
-    };
-  };
 }
 
 export interface CursoRodape {
@@ -252,7 +257,4 @@ export interface ConteudoRodape {
   textura: Imagem;
   docente: { titulo: string; pessoas: readonly string[] };
   discente: { titulo: string; cursos: readonly CursoRodape[] };
-  /** Pendentes: o rodapé mostra só os nomes, sem o e-mail sob cada um. */
-  emails: Pendente;
-  contribuicao: { titulo: string; descricao: string; botao: string };
 }

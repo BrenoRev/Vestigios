@@ -1,7 +1,7 @@
 import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
-import { EspacoReservado } from "../components/ui/EspacoReservado";
+import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
 import { FotoComLegenda } from "../components/ui/FotoComLegenda";
 import { Texto } from "../components/ui/Texto";
@@ -10,6 +10,7 @@ import {
   destinoCapituloTeatro,
   teatroValdemarDeOliveira,
 } from "../content/teatro-valdemar-de-oliveira";
+import type { Imagem } from "../types/content";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px, 32px em 22px).
 const TEXTO_BASE =
@@ -23,6 +24,25 @@ const CARTAO_CITACAO =
   "flex flex-col items-center gap-4.5 rounded-raio-2 bg-branco/80 p-4 text-terra-900 shadow-elevado";
 const AUTOR =
   "self-stretch text-right font-ibm-plex-mono text-14 leading-5 tracking-texto whitespace-pre-line";
+
+interface FotoProps {
+  imagem: Imagem;
+  sizes: string;
+  className: string;
+}
+
+// A moldura tem as medidas do frame e não tem tamanho próprio: a foto não estica a linha nem o texto ao lado.
+function Foto({ imagem, sizes, className }: FotoProps) {
+  return (
+    <div className={`relative ${className}`}>
+      <ImagemResponsiva
+        imagem={imagem}
+        sizes={sizes}
+        className="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  );
+}
 
 export function TeatroPorTrasDasCortinas() {
   const {
@@ -44,10 +64,7 @@ export function TeatroPorTrasDasCortinas() {
       className="relative overflow-hidden bg-ruina-100"
     >
       <BarraProgresso />
-      <FaixaCabecalhoTeatro
-        fundo={cabecalho.fundo}
-        className="top-0.25 h-66.25 md:h-60.5 lg:top-0 lg:h-81.25"
-      />
+      <FaixaCabecalhoTeatro className="top-0.25 h-66.25 md:h-60.5 lg:top-0 lg:h-81.25" />
 
       <main
         id="conteudo"
@@ -76,6 +93,7 @@ export function TeatroPorTrasDasCortinas() {
           </p>
           <FotoComLegenda
             foto={abertura.foto}
+            sizes="(min-width: 64rem) 418px, 311px"
             className="w-77.75 max-w-full gap-3.5 lg:w-104.5"
             classeImagem="h-50.5 md:h-58.25 lg:h-45.25"
             classeTamanhoLegenda="text-12 lg:text-14"
@@ -90,6 +108,7 @@ export function TeatroPorTrasDasCortinas() {
           {/* No Mobile a foto passa 12px da coluna de propósito; a margem negativa evita a largura fixa, que vazaria da tela abaixo de 360px. */}
           <FotoComLegenda
             foto={tradicao.foto}
+            sizes="328px"
             className="-mr-3 gap-3.5 md:mr-0 md:w-82"
             classeImagem="h-67.25"
           />
@@ -112,6 +131,7 @@ export function TeatroPorTrasDasCortinas() {
           </div>
           <FotoComLegenda
             foto={coletivo.foto}
+            sizes="311px"
             className="w-77.75 max-w-full gap-5"
             classeImagem="h-57 md:h-85 lg:h-70.75"
             classeLegenda="self-end"
@@ -150,8 +170,9 @@ export function TeatroPorTrasDasCortinas() {
                 <Texto valor={passagem.texto} />
               </p>
             </div>
-            <EspacoReservado
-              pendencia={passagem.imagem}
+            <Foto
+              imagem={passagem.imagem}
+              sizes="(min-width: 64rem) 381px, (min-width: 48rem) 299px, 316px"
               className="order-first h-52.25 md:order-none md:h-104.5 md:w-74.75 md:shrink-0 lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-95.25"
             />
           </div>
@@ -159,6 +180,7 @@ export function TeatroPorTrasDasCortinas() {
           <div className="flex flex-col gap-4.75 md:flex-row md:items-center">
             <FotoComLegenda
               foto={passagem.lembranca.foto}
+              sizes="311px"
               className="w-77.75 max-w-full gap-3.5"
               classeImagem="h-72.75 md:h-87 lg:h-82"
             />
@@ -202,6 +224,7 @@ export function TeatroPorTrasDasCortinas() {
           </div>
           <FotoComLegenda
             foto={aprendizado.foto}
+            sizes="311px"
             className="w-77.75 max-w-full gap-5 self-end md:w-64 md:self-auto lg:w-77.75"
             classeImagem="h-108.75 md:h-116.75 lg:h-108.75"
             classeLegenda="self-end"

@@ -1,14 +1,16 @@
-import fundoCabecalhoDesktop from "../assets/images/teatro-cortinas-cabecalho-desktop.webp?responsiva";
-import fundoCabecalhoMobile from "../assets/images/teatro-cortinas-cabecalho-mobile.webp?responsiva";
-import fundoCabecalhoTablet from "../assets/images/teatro-cortinas-cabecalho-tablet.webp?responsiva";
+import fotoCortinasAbertura from "../assets/images/foto-teatro-cortinas-abertura.jpg?responsiva";
+import fotoCortinasTradicao from "../assets/images/foto-teatro-cortinas-tradicao.jpg?responsiva";
+import fotoCortinasColetivo from "../assets/images/foto-teatro-cortinas-coletivo.jpg?responsiva";
+import fotoCortinasPassagem from "../assets/images/foto-teatro-cortinas-passagem.jpg?responsiva";
+import fotoCortinasLembranca from "../assets/images/foto-teatro-cortinas-lembranca.jpg?responsiva";
 import fundoProximoMobile from "../assets/images/teatro-cortinas-proximo-mobile.webp?responsiva";
 import fundoProximoTablet from "../assets/images/teatro-cortinas-proximo-tablet.webp?responsiva";
 import type { ConteudoPorTrasDasCortinas } from "../types/historias";
-import { creditoEquipe } from "./creditos";
+import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
 import {
   capituloIncendio,
-  legendaDoFigma,
+  legendaFotoTeatro,
 } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
 
@@ -27,11 +29,6 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       titulo: "Por trás das cortinas ",
       subtitulo: "Uma família para além dos palcos",
     },
-    fundo: {
-      mobile: { arquivo: fundoCabecalhoMobile, alt: "", ...creditoEquipe },
-      tablet: { arquivo: fundoCabecalhoTablet, alt: "", ...creditoEquipe },
-      desktop: { arquivo: fundoCabecalhoDesktop, alt: "", ...creditoEquipe },
-    },
   },
   abertura: {
     texto:
@@ -39,8 +36,14 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
     textoMobile:
       "Nos palcos, havia vários nomes de peso, nacionais e internacionais, além de contar com uma equipe com dramaturgos famosos e produtores culturais. Mas, nos bastidores, existia uma relação afetiva e familiar entre o grupo, que tinha uma identidade própria, e encontrou no teatro um sentimento de pertencimento.",
     foto: {
-      imagem: foto("foto ao lado do texto de abertura (418 × 181 no Desktop)"),
-      legenda: legendaDoFigma,
+      imagem: {
+        arquivo: fotoCortinasAbertura,
+        alt: "Coral se apresenta no palco iluminado do teatro.",
+        credito: "Tripadvisor (reprodução)",
+        licenca: licencaSemRegistro,
+        acervo: "Tripadvisor",
+      },
+      legenda: legendaFotoTeatro,
     },
   },
   influencia:
@@ -52,8 +55,14 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       ".\n\nIsso criou uma dinâmica particular, porque o teatro não era só um espaço para trabalho, mas se tornou um ambiente de convivência para compartilhar conhecimento e ajudar na formação de laços afetivos. ",
     ],
     foto: {
-      imagem: foto('foto ao lado de "A tradição do comando…" (328 × 269)'),
-      legenda: legendaDoFigma,
+      imagem: {
+        arquivo: fotoCortinasTradicao,
+        alt: "Plateia assiste a um espetáculo infantil no palco do teatro.",
+        credito: "O Abelhudo (reprodução)",
+        licenca: licencaSemRegistro,
+        acervo: "O Abelhudo",
+      },
+      legenda: legendaFotoTeatro,
     },
   },
   coletivo: {
@@ -61,10 +70,14 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
     texto:
       "O teatro se compreendia como um trabalho coletivo; havia auxiliares de ponto, profissionais de luz, organização de elementos da cena e entre outros. \n\nTodos trabalhavam mutuamente para oferecer o melhor espetáculo da vida de quem os assistia. Quem estava na platéia assistia as performances e se deleitava com atuações, já quem estava na coxia, convivia entre aquelas pessoas que assumiam rostos diferentes ao subir no palco.",
     foto: {
-      imagem: foto(
-        'foto de "O trabalho coletivo e a convivência" (311 × 283 no Desktop)',
-      ),
-      legenda: legendaDoFigma,
+      imagem: {
+        arquivo: fotoCortinasColetivo,
+        alt: "Elenco de figurino reunido para uma foto.",
+        credito: "Manoa Vitorino (acervo pessoal)",
+        licenca: licencaSemRegistro,
+        acervo: "Acervo pessoal de Manoa Vitorino",
+      },
+      legenda: legendaFotoTeatro,
     },
   },
   camarins: {
@@ -80,19 +93,27 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
     titulo: "A passagem de uma geração \npara outra",
     texto:
       "Apesar disso, o contato afetivo não só ocorria fora dos palcos. O público era bastante participativo ao contemplar, aplaudir, elogiar e criticar as apresentações, e isso impactava na vida dos atores e em suas visões sobre a rotina teatral. \n\nTodas as críticas construtivas e elogios impactaram a vida profissional de diversos artistas, refletindo a importância do Valdemar como um dos maiores teatros tradicionais de Pernambuco. \n\nEssa convivência e sonho derivado de um aprendizado também passava para a próxima geração, dando continuidade a determinadas personagens ou montagens de cena. A passagem de bastão era significativa e feita com bastante respeito.",
-    imagem: foto(
-      'foto de "A passagem de uma geração para outra" (381 × 518 no Desktop, sem legenda)',
-    ),
+    imagem: {
+      arquivo: fotoCortinasPassagem,
+      alt: "Atriz em cena, de vestido e com um leque na mão.",
+      credito: "Manoa Vitorino (acervo pessoal)",
+      licenca: licencaSemRegistro,
+      acervo: "Acervo pessoal de Manoa Vitorino",
+    },
     lembranca: {
       texto:
         'Lorena Barlavento relembra quando atuou como Emília no “Sítio do Pica Pica do Pica Pau Amarelo", com um ato simbólico e respeitoso com sua história no teatro:',
       citacao:
         "“Houve um momento até emocionante para mim: a atriz que fez o papel da Emília quando eu era criança passou a fazer a Vovó. \n\nEstávamos atuando juntas”",
       foto: {
-        imagem: foto(
-          "foto ao lado da lembrança de Lorena Barlavento (311 × 328 no Desktop)",
-        ),
-        legenda: legendaDoFigma,
+        imagem: {
+          arquivo: fotoCortinasLembranca,
+          alt: "Personagens de uma peça infantil no palco.",
+          credito: "Tripadvisor (reprodução)",
+          licenca: licencaSemRegistro,
+          acervo: "Tripadvisor",
+        },
+        legenda: legendaFotoTeatro,
       },
     },
   },
@@ -107,7 +128,7 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       imagem: foto(
         'foto de "O aprendizado que acontecia nos bastidores" (311 × 435 no Desktop)',
       ),
-      legenda: legendaDoFigma,
+      legenda: legendaFotoTeatro,
     },
   },
   magia: {

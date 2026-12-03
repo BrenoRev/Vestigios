@@ -17,32 +17,32 @@ export interface ConteudoCabecalhoHistoria {
   subtitulo?: string;
 }
 
-export interface BlocoHistoria {
+export interface BlocoHistoria<TImagem extends Imagem | Pendente = Pendente> {
   titulo: string;
   /** Parágrafos separados por linha em branco. */
   texto: TextoRico;
-  imagem: Pendente;
+  imagem: TImagem;
 }
 
 export interface ConteudoCasarao {
   cabecalho: ConteudoCabecalhoHistoria;
-  villa: BlocoHistoria;
+  villa: BlocoHistoria<Imagem>;
   magitot: { texto: TextoRico; imagens: readonly [Pendente, Pendente] };
-  incendio: BlocoHistoria;
-  ilusao: BlocoHistoria;
+  incendio: BlocoHistoria<Imagem>;
+  ilusao: BlocoHistoria<Imagem>;
   movimento: {
     titulo: string;
     /** Esquerda (só Tablet e Desktop), centro e direita. */
-    galeria: readonly [Pendente, Pendente, Pendente];
+    galeria: readonly [Pendente, Imagem, Pendente];
     texto: TextoRico;
     imagem: Pendente;
   };
-  marcas: BlocoHistoria;
+  marcas: BlocoHistoria<Imagem>;
   decisao: BlocoHistoria & { proposta: TextoRico };
   revitalizacao: {
     titulo: string;
     mercado: Omit<BlocoHistoria, "imagem"> & {
-      imagens: readonly [Pendente, Pendente];
+      imagens: readonly [Pendente, Imagem];
     };
     estudos: BlocoHistoria;
   };
@@ -52,15 +52,15 @@ export interface ConteudoCasarao {
     /** Só no Tablet e no Desktop. */
     subtitulo: string;
     texto: TextoRico;
-    imagens: readonly [Pendente, Pendente];
+    imagens: readonly [Imagem, Pendente];
   };
 }
 
 export interface ConteudoRibamar {
   cabecalho: ConteudoCabecalhoHistoria;
-  origem: BlocoHistoria;
-  significado: BlocoHistoria;
-  irmandade: BlocoHistoria;
+  origem: BlocoHistoria<Imagem>;
+  significado: BlocoHistoria<Imagem>;
+  irmandade: BlocoHistoria<Imagem>;
   estrutura: {
     titulo: string;
     subtitulo: string;
@@ -68,33 +68,33 @@ export interface ConteudoRibamar {
     texto: TextoRico;
     imagem: Pendente;
   };
-  fachada: BlocoHistoria;
+  fachada: BlocoHistoria<Imagem>;
   rota: {
     titulo: string;
     subtitulo: string;
     /** O Mobile intercala uma imagem depois de cada parte; no Tablet e no Desktop as partes são parágrafos seguidos. */
     partes: readonly [TextoRico, TextoRico, TextoRico];
-    imagens: readonly [Pendente, Pendente, Pendente];
+    imagens: readonly [Imagem, Imagem, Imagem];
   };
   movimento: {
     titulo: string;
     cotidiano: Omit<BlocoHistoria, "imagem"> & {
       /** A segunda só aparece no Tablet e no Desktop. */
-      imagens: readonly [Pendente, Pendente];
+      imagens: readonly [Imagem, Imagem];
     };
     deterioracao: BlocoHistoria;
   };
   restauracao: {
     titulo: string;
     investimento: Omit<BlocoHistoria, "imagem">;
-    importancia: BlocoHistoria;
+    importancia: BlocoHistoria<Imagem>;
   };
   curiosa: {
     titulo: string;
     nome: Omit<BlocoHistoria, "imagem">;
-    degraus: BlocoHistoria;
+    degraus: BlocoHistoria<Imagem>;
   };
-  futuro: { titulo: string; texto: TextoRico; imagem: Pendente };
+  futuro: { titulo: string; texto: TextoRico; imagem: Imagem };
 }
 
 export interface DepoimentoTeatro {
@@ -105,8 +105,8 @@ export interface DepoimentoTeatro {
   papel: Texto;
   /** Trecho do cartão, que abre o depoimento completo. */
   chamada: string;
-  /** Retrato quadrado; `Pendente` enquanto a foto não chega. */
-  foto: OuPendente<Imagem>;
+  /** Retrato quadrado; sem ele, o cartão e o depoimento fecham o espaço da foto. */
+  foto?: Imagem;
   /** Legenda da foto, mostrada em `PendenciaApuracao`; sem ela, a foto vai sem legenda. */
   legendaFoto?: string;
   /** Apresentação, perguntas, respostas e citações em itálico, na ordem de leitura. */
@@ -146,7 +146,7 @@ export interface ConteudoTeatro {
   destaqueImagem: Pendente;
   abertura: {
     texto: TextoRico;
-    imagem: Pendente;
+    imagem: Imagem;
     /** Crédito da foto de abertura. */
     legenda: string;
     faixa: Pendente;
@@ -179,16 +179,15 @@ export interface ConteudoTeatro {
   };
 }
 
-/** Foto pendente com a legenda em `PendenciaApuracao` sob ela. */
+/** Foto, ou a vaga dela, com a legenda em `PendenciaApuracao` sob ela. */
 export interface FotoLegendada {
-  imagem: Pendente;
+  imagem: OuPendente<Imagem>;
   legenda: string;
 }
 
-/** Cabeçalho das subpáginas do Teatro: trilha, título e a foto da faixa, uma por breakpoint. */
+/** Cabeçalho das subpáginas do Teatro: trilha e título. */
 export interface CabecalhoSubpaginaTeatro {
   conteudo: ConteudoCabecalhoHistoria;
-  fundo: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
 }
 
 export interface ConteudoPorTrasDasCortinas {
@@ -206,7 +205,7 @@ export interface ConteudoPorTrasDasCortinas {
   passagem: {
     titulo: string;
     texto: TextoRico;
-    imagem: Pendente;
+    imagem: Imagem;
     lembranca: { texto: TextoRico; citacao: TextoRico; foto: FotoLegendada };
   };
   aprendizado: {
@@ -268,24 +267,24 @@ export interface ConteudoDoApogeuARuina {
     texto: TextoRico;
     citacao: string;
     depoimento: TextoRico;
-    imagem: Pendente;
+    imagem: Imagem;
   };
   proximo: CapituloTeatro;
 }
 
 export interface ConteudoOFuturoDoValdemar {
   cabecalho: CabecalhoSubpaginaTeatro;
-  alem: { titulo: string; texto: TextoRico; imagem: Pendente };
+  alem: { titulo: string; texto: TextoRico; imagem: Imagem };
   reconstrucao: {
     titulo: string;
-    imagem: Pendente;
+    imagem: Imagem;
     introducao: string;
     citacao: TextoRico;
     /** O Mobile só mostra a da direita. */
     imagemEsquerda: Pendente;
     imagemDireita: Pendente;
   };
-  ressurgir: { titulo: string; texto: TextoRico; imagem: Pendente };
+  ressurgir: { titulo: string; texto: TextoRico; imagem: Imagem };
   outras: {
     titulo: string;
     botao: string;

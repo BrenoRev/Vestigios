@@ -2,6 +2,7 @@ import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
 import { EspacoReservado } from "../components/ui/EspacoReservado";
+import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
 import { FotoComLegenda } from "../components/ui/FotoComLegenda";
 import { Texto } from "../components/ui/Texto";
@@ -10,12 +11,32 @@ import {
   destinoCapituloTeatro,
   teatroValdemarDeOliveira,
 } from "../content/teatro-valdemar-de-oliveira";
+import type { Imagem } from "../types/content";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px, 29px em 20px, 35px em 24px).
 const TEXTO =
   "font-public-sans text-16 leading-5.75 font-medium tracking-texto whitespace-pre-line text-ruina-100 md:text-18 md:leading-6.5";
 const TITULO =
   "font-newsreader text-28 leading-none font-semibold text-ruina-100 md:text-36 lg:text-40";
+
+interface FotoProps {
+  imagem: Imagem;
+  sizes: string;
+  className: string;
+}
+
+// A moldura tem as medidas do frame e não tem tamanho próprio: a foto não estica a linha nem o texto ao lado.
+function Foto({ imagem, sizes, className }: FotoProps) {
+  return (
+    <div className={`relative ${className}`}>
+      <ImagemResponsiva
+        imagem={imagem}
+        sizes={sizes}
+        className="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  );
+}
 
 export function TeatroDoApogeuARuina() {
   const {
@@ -35,10 +56,7 @@ export function TeatroDoApogeuARuina() {
       className="relative overflow-hidden bg-cimento-900"
     >
       <BarraProgresso />
-      <FaixaCabecalhoTeatro
-        fundo={cabecalho.fundo}
-        className="top-0 h-54.75 md:h-66.75 lg:h-92.75"
-      />
+      <FaixaCabecalhoTeatro className="top-0 h-54.75 md:h-66.75 lg:h-92.75" />
 
       <main
         id="conteudo"
@@ -85,6 +103,7 @@ export function TeatroDoApogeuARuina() {
             {/* No Tablet a legenda fica invisível de propósito: no desenho, a borda do conteúdo corta a foto e leva a legenda junto. */}
             <FotoComLegenda
               foto={fechado.foto}
+              sizes="(min-width: 64rem) 446px, (min-width: 48rem) 336px, 316px"
               className="w-full gap-3.5 md:w-65 lg:w-111.5"
               classeImagem="h-81.5"
               classeLegenda="self-end md:invisible lg:visible"
@@ -109,6 +128,7 @@ export function TeatroDoApogeuARuina() {
           </div>
           <FotoComLegenda
             foto={arrombamentos.foto}
+            sizes="311px"
             className="w-77.75 max-w-full gap-3.5 self-end md:self-auto"
             classeImagem="h-53 md:h-95.25 lg:h-72.25"
             classeLegenda="self-end"
@@ -133,6 +153,7 @@ export function TeatroDoApogeuARuina() {
 
         <FotoComLegenda
           foto={segundoIncendio.foto}
+          sizes="(min-width: 64rem) 920px, (min-width: 48rem) 672px, 316px"
           className="w-full items-center gap-3.5"
           classeImagem="h-60.5 md:h-122.5"
           classeLegenda="self-center"
@@ -159,8 +180,9 @@ export function TeatroDoApogeuARuina() {
               {abandono.citacao}
             </p>
             <div className="flex flex-col gap-5.75 md:flex-row">
-              <EspacoReservado
-                pendencia={abandono.imagem}
+              <Foto
+                imagem={abandono.imagem}
+                sizes="(min-width: 64rem) 275px, (min-width: 48rem) 336px, 316px"
                 className="order-last h-48.75 md:order-first md:h-63.25 md:w-68.75 md:shrink-0"
               />
               <p className={`md:w-92 ${TEXTO}`}>

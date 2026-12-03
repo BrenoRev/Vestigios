@@ -14,6 +14,7 @@ export function GuiaProtecao({ conteudo, capitulo }: GuiaProtecaoProps) {
     <CapituloGuia
       capitulo={capitulo}
       cabecalho={conteudo.cabecalho}
+      totalNoMobile
       classeIntroducao="lg:max-w-174.75"
       classeLinha="gap-3"
       classeConteudo="gap-4 md:gap-8"

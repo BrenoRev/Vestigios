@@ -1,3 +1,4 @@
+import fotoTeatroAbertura from "../assets/images/foto-teatro-abertura.jpg?responsiva";
 import fundoApogeuDesktop from "../assets/images/teatro-cartao-apogeu-desktop.webp?responsiva";
 import fundoApogeuMobile from "../assets/images/teatro-cartao-apogeu-mobile.webp?responsiva";
 import fundoApogeuTablet from "../assets/images/teatro-cartao-apogeu-tablet.webp?responsiva";
@@ -9,13 +10,13 @@ import fundoIncendioTablet from "../assets/images/teatro-cartao-incendio-tablet.
 import ilustracaoTeatro from "../assets/images/ilustracao-teatro-em-traco.webp?responsiva";
 import papelRasgadoVozes from "../assets/textures/papel-rasgado-vozes-teatro.webp?responsiva";
 import type { CapituloTeatro, ConteudoTeatro } from "../types/historias";
-import { creditoEquipe } from "./creditos";
+import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
 import { depoimentosTeatro } from "./teatro-entrevistas";
 import { italico, negrito } from "./texto";
 
-// Texto de modelo das legendas de foto do Teatro, mantido como está no original; o check-conteudo o aponta.
-export const legendaDoFigma = "Lorem ipsum set";
+/** Legenda única das fotos do Teatro, definida pelo responsável em 2026-12-03. */
+export const legendaFotoTeatro = "Acervo pessoal de entrevistados";
 
 /** Base das rotas das quatro subpáginas; o capítulo em si mora na página principal. */
 export const rotaTeatro = "/historias/teatro-valdemar-de-oliveira";
@@ -99,10 +100,14 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
       negrito("abandono, precariedade e o esvaziamento"),
       " de um espaço que, durante décadas, foi parte da formação cultural do Recife.",
     ],
-    imagem: pendente(
-      "foto ao lado do texto de abertura do Teatro (quadriculado no Figma: 541 × 514 no Desktop); o Design pediu: fotografia do Teatro Valdemar, Design",
-    ),
-    legenda: legendaDoFigma,
+    imagem: {
+      arquivo: fotoTeatroAbertura,
+      alt: "Fachada do Teatro Valdemar de Oliveira, com a coluna vermelha e cartazes de espetáculos.",
+      credito: "Marcos Portela (acervo pessoal)",
+      licenca: licencaSemRegistro,
+      acervo: "Acervo pessoal de Marcos Portela",
+    },
+    legenda: legendaFotoTeatro,
     faixa: pendente(
       "ilustração em faixa sob a foto de abertura do Teatro (quadriculado no Figma: 362 × 68 no Desktop); o Design pediu: ruínas, Design",
     ),
@@ -124,7 +129,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
     imagem: pendente(
       'foto ao lado de "Localizado na Praça Oswaldo Cruz…" na página do Teatro (quadriculado no Figma: 362 × 406 no Desktop; só Tablet e Desktop); o Design pediu: fotografia de Valdemar de Oliveira, Design',
     ),
-    legenda: legendaDoFigma,
+    legenda: legendaFotoTeatro,
   },
   vozes: {
     titulo: "Vozes que guardam a memória",

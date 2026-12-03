@@ -388,3 +388,15 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
 - Adendo ADR-026 (2026-12-02): no `DialogoDepoimento` o retrato fica no TOPO em todos os breakpoints (pedido do cliente, print do Mobile); removidos o layout em duas colunas e o `sticky` do retrato no Desktop; diálogo `lg:w-170`; retrato quadrado centralizado (`size-59.5 md:size-72`). Não verificado visualmente (sem node_modules na nuvem).
 
 - Adendo ADR-026 (2026-12-02): `Rodape` com tudo centralizado (logos pelo centro, equipe docente em linha, equipe discente em 3 colunas iguais com curso acima dos nomes, caixa de contribuição centralizada). Pedido do cliente ("alinha tudo"); foge do Figma, que alinhava equipes à esquerda e curso ao lado dos nomes no Desktop. Não verificado visualmente.
+
+## ADR-027: Fotos das pastas do Drive entram sem licença registrada
+
+- **Data:** 2026-12-03
+- **Contexto:** a equipe reuniu em quatro pastas do Google Drive (Home, Casarão, Ribamar e Teatro) as fotos que preenchem as vagas quadriculadas do site. Cada arquivo traz o crédito no nome ("Imagem: Júnior Soares/Folha de Pernambuco", "Acervo pessoal de Marcos Portela"), mas nenhum traz licença. A proibição editorial 7 do `CLAUDE.md` não deixa entrar foto sem crédito e licença registrados.
+- **Decisão (pedido do responsável, 2026-12-03: "Poe usar sem licença", e a escolha "Adendo e usa todas"):**
+  1. As fotos das quatro pastas entram com o crédito tirado do nome do arquivo e `licenca` "Sem licença registrada; uso autorizado pelo responsável em 2026-12-03" (`licencaSemRegistro`, em `src/content/creditos.ts`). O `acervo` é o veículo, o órgão ou o acervo pessoal que o nome indica.
+  2. Cada foto tem linha própria na tabela "Imagens" de `docs/fontes.md`, com a pasta de origem e o local de uso.
+  3. Onde a pasta tinha mais de uma opção para uma vaga, o responsável escolheu o encaixe (Ribamar e Teatro, 2026-12-03). As vagas que o Design descreveu como ilustração continuam `pendente(...)`. O retrato do acervo pessoal de Manoa Vitorino entrou no depoimento de Vitorino. A foto "Prédios históricos" (Quinto Andar) ficou de fora, porque o bloco saiu do Guia.
+  4. As fotos de 4000 px foram reduzidas para 2000 px de largura e recomprimidas em JPEG. O retrato de Vitorino foi recortado em quadrado, como os demais retratos.
+- **Alternativas descartadas:** esperar a licença de cada foto, com as vagas quadriculadas até lá; usar só as fotos de acervo pessoal.
+- **Consequência:** é uma exceção registrada à proibição 7, não uma mudança da regra. No fechamento (Fase 5), cada foto precisa ter a licença confirmada pelo Jornalismo ou sair. `licencaSemRegistro` é o marcador para achar todas (`grep -rn licencaSemRegistro src/content`).

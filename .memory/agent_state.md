@@ -35,6 +35,16 @@
 
 ## Em andamento
 
+- **Ajustes de dezembro (branch `fix/ajustes-dezembro`, 2026-12-03):** os 11 itens do pedido do responsável estão feitos no código. Push do branch para `origin` (arthurjbc/Vestigios) autorizado pelo responsável em 2026-12-03; PR para `BrenoRev/Vestigios` `main` autorizada pelo responsável em 2026-12-03.
+  - Itens 1 a 5: fundos de borda a borda, papel rasgado parcial removido, foto opcional nos depoimentos, Marcos Portela de volta e capítulo 5 refeito pelo Figma de 2026-12-03 (papel diagonal, quatro ilustrações, três cartões).
+  - Item 6: 40 fotos do Drive com encaixe escolhido pelo responsável (ADR-027).
+  - Itens 7 a 9: Agradecimentos e textos novos.
+  - Item 10: seis grafias do Figma aplicadas.
+  - Item 11: o diálogo de e-mails foi feito e depois retirado junto com a caixa "Contribua com a memória da cidade" (pedido do responsável, 2026-12-03).
+  - Notas e "Para o Design validar" estão em `.memory/fila-redesenho.md`.
+  - Pendências: 58 `pendente` e 4 `provisorio` antes; 23 `pendente` e 7 `provisorio` depois.
+  - Verificado: `verificar`, `format:check` e `varrer-rotas` de 320 a 1280 px, com fonte de 20 px e com movimento reduzido, sem achados. A auditoria de hover foi dispensada pelo responsável.
+
 - **Teatro como capítulo 4 (ADR-026, 2026-12-02):** a abertura do Teatro foi para a `/` como capítulo 4, com os cartões "Leia também" (Casarão e Ribamar) no fim e o fecho do capítulo 6 com a fala de Jorge. Escrito sem `node_modules` (sem rede): conferido só com `tsc` sem os tipos do React, `prettier` e `check-conteudo`. **Falta rodar `npm run verificar`, `varrer-rotas` e olhar `/` em 360, 768 e 1024** (cabeçalho do capítulo 4, frase de abertura no Desktop, cartões "Leia também" e fecho do capítulo 6). Entrevistas: 8 cartões em "Vozes que guardam a memória" (adendo do ADR-026); faltam as fotos de Vitorino, Marcos Alves e Brenda; o Jornalismo registra em `docs/fontes.md` as 8 entrevistas, o crédito e a licença das 5 fotos e o direito de resposta (os depoimentos de Marcos, Lívia e Brenda fazem acusações). Pendências novas: foto do Hero (fachada do Valdemar), `provisorio` na linha de abertura da Igreja (1653 contestado). O fecho do capítulo 6 usa a fala e o nome de Jorge confirmados pelo PDF das entrevistas. O rodapé foi centralizado por pedido do cliente e foge do Figma (Design precisa validar).
 
 - **Mapa com dados reais (branch `feat/mapa-dados-reais`, a partir da `feat/mapa`; adendo de 2026-12-02 do ADR-021):** os dados fictícios saíram de `src/prototipo/` e o mapa mostra domicílios vagos e variação da população nos 94 bairros (Censos 2010 e 2022), vistorias da Defesa Civil por rua e licenças da Prefeitura por lote no Centro, e os prédios das histórias. Linha do tempo, listas abaixo do mapa e aviso de dados fictícios saíram; o ranking fica. Dados em `src/dados/`, gerados por `scripts/gerar-mapa-base.mjs` e `scripts/gerar-dados-mapa.mjs` a partir do pipeline em Python do grupo (`/home/art/cin/tam`, que tem mudanças sem commit: `src/fase1_bairros_recife.py` e `src/fase2_licencas_por_rua.py` novos, correções em `src/ingest_defesa_civil.py` e `src/geocode.py` e README). Push para o fork (`origin`, `arthurjbc/Vestigios`) autorizado pelo responsável em 2026-12-02; a PR fica com ele. Merge só com autorização.
