@@ -7,7 +7,7 @@ import { FotoComLegenda } from "../components/ui/FotoComLegenda";
 import { Texto } from "../components/ui/Texto";
 import { teatroOPrimeiroIncendio } from "../content/teatro-o-primeiro-incendio";
 import {
-  rotaTeatro,
+  destinoCapituloTeatro,
   teatroValdemarDeOliveira,
 } from "../content/teatro-valdemar-de-oliveira";
 
@@ -38,7 +38,7 @@ export function TeatroOPrimeiroIncendio() {
       >
         <CabecalhoHistoria
           conteudo={cabecalho.conteudo}
-          destino={rotaTeatro}
+          destino={destinoCapituloTeatro}
           classeCor="text-ruina-100 lg:text-branco"
           classePosicaoX="-left-1.75 md:-left-3.5 lg:-left-1"
           classeRetornar="top-0.25 md:-top-3.25 lg:top-5.5"

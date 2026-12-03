@@ -1,35 +1,24 @@
 import { useState } from "react";
-import { BarraProgresso } from "../components/layout/BarraProgresso";
-import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
+import type { ConteudoTeatro } from "../../types/historias";
 import {
   CartaoCapituloTeatro,
   type MedidasCartaoCapitulo,
-} from "../components/ui/CartaoCapituloTeatro";
-import { CartaoDepoimento } from "../components/ui/CartaoDepoimento";
-import { EspacoReservado } from "../components/ui/EspacoReservado";
-import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
-import { PendenciaApuracao } from "../components/ui/PendenciaApuracao";
-import { Texto } from "../components/ui/Texto";
-import { teatroValdemarDeOliveira } from "../content/teatro-valdemar-de-oliveira";
+} from "../ui/CartaoCapituloTeatro";
+import { CartaoDepoimento } from "../ui/CartaoDepoimento";
+import { EspacoReservado } from "../ui/EspacoReservado";
+import { ImagemResponsiva } from "../ui/ImagemResponsiva";
+import { PendenciaApuracao } from "../ui/PendenciaApuracao";
+import { Revelar } from "../ui/Revelar";
+import { RotuloCapitulo } from "../ui/RotuloCapitulo";
+import { Texto } from "../ui/Texto";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px).
 const TEXTO =
   "font-public-sans text-16 leading-5.75 tracking-texto whitespace-pre-line text-pagina md:text-18 md:leading-6.5";
 const TITULO = "font-newsreader leading-none font-semibold text-pagina";
 
-// Passo do carrossel de depoimentos no Mobile e no Tablet: 256px de cartão + 28px de espaço.
+// Passo do carrossel de depoimentos no Mobile e no Tablet: 256px de cartão + 28px de espaço. No Desktop os cartões formam uma grade de três colunas.
 const PASSO_DO_CARROSSEL = 284;
-
-// No Mobile os cartões de depoimento variam de propósito: papel em 14px no primeiro; fundo, nome e botão do Tablet no terceiro.
-const CARTOES_DEPOIMENTO = [
-  { classePapel: "text-14 md:text-16" },
-  {},
-  {
-    classeCartao: "bg-cartao-teatro-claro md:bg-cartao-teatro",
-    classeNome: "text-28 lg:text-32",
-    classeBotao: "px-3.5 py-2 text-16 lg:text-14",
-  },
-];
 
 const PONTOS_MARCOS = [
   "bg-ferrugem-600",
@@ -78,10 +67,16 @@ const CARTOES_CAPITULO: MedidasCartaoCapitulo[] = [
   },
 ];
 
-export function TeatroValdemarDeOliveira() {
+interface TeatroValdemarDeOliveiraProps {
+  conteudo: ConteudoTeatro;
+}
+
+export function TeatroValdemarDeOliveira({
+  conteudo,
+}: TeatroValdemarDeOliveiraProps) {
   const [depoimentoVisivel, setDepoimentoVisivel] = useState(0);
   const {
-    cabecalho,
+    capitulo,
     destaque,
     destaqueImagem,
     abertura,
@@ -90,36 +85,42 @@ export function TeatroValdemarDeOliveira() {
     trajetoria,
     coxia,
     capitulos,
-  } = teatroValdemarDeOliveira;
+  } = conteudo;
 
   return (
-    <div
-      id="teatro-valdemar-de-oliveira"
-      className="overflow-hidden bg-fundo-teatro"
-    >
-      <BarraProgresso />
-      <main
-        id="conteudo"
-        className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-11.25 md:p-12 lg:gap-14 lg:p-13"
-      >
+    <section id={capitulo.alvo} className="overflow-hidden bg-fundo-teatro">
+      <div className="mx-auto flex max-w-5xl flex-col gap-7 p-5.5 md:gap-11.25 md:p-12 lg:gap-14 lg:p-13">
         <div className="flex flex-col">
-          <CabecalhoHistoria
-            conteudo={cabecalho}
-            classeEspaco="mt-7 md:mt-11.25 lg:mt-6"
-            classeRetornar="top-5.5 md:-top-1 lg:-top-2"
-            classeTrilha="min-h-22.5 pt-14 text-11-5 md:min-h-15.75 md:pt-0 md:text-14 lg:min-h-13.5 lg:text-16"
-            classeTitulo="text-36 md:text-48 lg:text-64"
-            classeSubtitulo="-mt-0.25 text-32 md:text-44 md:whitespace-pre-wrap lg:-mt-0.5 lg:text-54"
-          />
+          <header className="flex flex-col gap-4">
+            <Revelar>
+              <RotuloCapitulo
+                texto={capitulo.rotulo}
+                classeTravessao=""
+                className="text-20 text-pagina md:text-24 lg:text-28"
+              />
+            </Revelar>
+            <Revelar ordem={1}>
+              <h2 className={TITULO}>
+                <span className="block text-36 md:text-48 lg:text-56">
+                  {capitulo.titulo}
+                </span>
+                <span className="block text-32 md:text-44 lg:text-48">
+                  {capitulo.subtitulo}
+                </span>
+              </h2>
+            </Revelar>
+            <p className="font-public-sans text-16 leading-5.75 tracking-texto text-pagina md:text-18 md:leading-6.5 lg:max-w-170">
+              {capitulo.texto}
+            </p>
+          </header>
 
-          {/* A citação só aparece no Mobile e no Tablet; no Desktop o desenho a recorta. */}
-          <div className="mt-2.25 flex items-center gap-3 md:mt-4.5 lg:hidden">
-            <p className="flex-1 font-dm-serif-display text-20 leading-texto tracking-texto text-pagina italic md:w-86.25 md:flex-none md:text-24">
+          <div className="mt-5.5 flex items-center gap-3 md:mt-4.5 lg:mt-9">
+            <p className="flex-1 font-dm-serif-display text-20 leading-texto tracking-texto text-pagina italic md:w-86.25 md:flex-none md:text-24 lg:text-32">
               {destaque}
             </p>
             <EspacoReservado
               pendencia={destaqueImagem}
-              className="h-7.75 w-9.75 shrink-0 md:h-15.25 md:w-auto md:flex-1"
+              className="h-7.75 w-9.75 shrink-0 md:h-15.25 md:w-auto md:flex-1 lg:hidden"
             />
           </div>
 
@@ -195,15 +196,14 @@ export function TeatroValdemarDeOliveira() {
                   ),
                 );
               }}
-              className="-mx-5.5 rolagem-oculta flex snap-x snap-mandatory scroll-px-5.5 gap-7 self-stretch overflow-x-auto px-5.5 pb-2 md:-mx-12 md:scroll-px-12 md:px-12 lg:mx-0 lg:justify-between lg:overflow-visible lg:px-0 lg:pb-0"
+              className="-mx-5.5 rolagem-oculta flex snap-x snap-mandatory scroll-px-5.5 gap-7 self-stretch overflow-x-auto px-5.5 pb-2 md:-mx-12 md:scroll-px-12 md:px-12 lg:mx-0 lg:grid lg:grid-cols-3 lg:justify-items-center lg:gap-y-9 lg:overflow-visible lg:px-0 lg:pb-0"
             >
-              {vozes.depoimentos.map((depoimento, indice) => (
+              {vozes.depoimentos.map((depoimento) => (
                 <li key={depoimento.nome} className="flex snap-start">
                   <CartaoDepoimento
                     depoimento={depoimento}
                     rotuloBotao={vozes.rotuloBotao}
                     rotuloFechar={vozes.rotuloFechar}
-                    {...CARTOES_DEPOIMENTO[indice]}
                   />
                 </li>
               ))}
@@ -212,7 +212,7 @@ export function TeatroValdemarDeOliveira() {
               {vozes.depoimentos.map((depoimento, indice) => (
                 <span
                   key={depoimento.nome}
-                  className={`rounded-raio-cheio ${indice === depoimentoVisivel ? "size-2.25 bg-indicador-ativo" : "size-2 bg-indicador"} ${indice === 2 ? "md:hidden" : ""}`}
+                  className={`rounded-raio-cheio ${indice === depoimentoVisivel ? "size-2.25 bg-indicador-ativo" : "size-2 bg-indicador"}`}
                 />
               ))}
             </div>
@@ -305,7 +305,7 @@ export function TeatroValdemarDeOliveira() {
             })}
           </ul>
         </section>
-      </main>
-    </div>
+      </div>
+    </section>
   );
 }

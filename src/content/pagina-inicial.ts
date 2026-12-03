@@ -11,11 +11,11 @@ import type {
   ConteudoFuturo,
   ConteudoHero,
   ConteudoIndice,
+  ConteudoLeiaTambem,
   ConteudoMateria,
   ConteudoPorTrasDasRuinas,
   ConteudoQuebra,
   ConteudoQuemPodeMudar,
-  ConteudoTresHistorias,
 } from "../types/pagina-inicial";
 import ilustracaoPredioEmTraco from "../assets/images/ilustracao-predio-em-traco.webp?responsiva";
 import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.webp?responsiva";
@@ -34,19 +34,19 @@ import papelRasgadoFaixa from "../assets/textures/papel-rasgado-faixa.webp?respo
 import papelRasgadoVertical from "../assets/textures/papel-rasgado-vertical.webp?responsiva";
 import papelRasgado from "../assets/textures/papel-rasgado.webp?responsiva";
 import { creditoEquipe } from "./creditos";
-import { pendente } from "./pendente";
+import { pendente, provisorio } from "./pendente";
 import { negrito, negritoSublinhado, sublinhado } from "./texto";
 
 export const hero: ConteudoHero = {
   fundo: pendente(
-    "foto de fundo do Hero (quadriculado no Figma), com crédito e licença; Design",
+    "foto de fundo do Hero: fachada do Teatro Valdemar de Oliveira (quadriculado no Figma), com crédito e licença; Design",
   ),
   titulo: ["Recife:", "uma alma perdida", "em meio a destroços"],
   subtitulo:
     "O Conheça as histórias, os dados e o futuro de uma cidade que resiste",
   seta: {
-    rotulo: "Ir para o capítulo 4: Três histórias uma mesma cidade",
-    alvo: "tres-historias-uma-mesma-cidade",
+    rotulo: "Ir para o capítulo 4: Teatro Valdemar de Oliveira",
+    alvo: "teatro-valdemar-de-oliveira",
   },
 };
 
@@ -66,8 +66,8 @@ export const indice: ConteudoIndice = {
     },
     {
       numero: "04",
-      titulo: "Três histórias uma mesma cidade",
-      alvo: "tres-historias-uma-mesma-cidade",
+      titulo: "Teatro Valdemar de Oliveira",
+      alvo: "teatro-valdemar-de-oliveira",
     },
     {
       numero: "05",
@@ -511,21 +511,24 @@ export const porTrasDasRuinas: ConteudoPorTrasDasRuinas = {
   },
 };
 
-export const tresHistorias: ConteudoTresHistorias = {
-  alvo: "tres-historias-uma-mesma-cidade",
-  rotulo: "Capítulo 4:",
-  titulo: "Três histórias uma mesma cidade",
-  texto:
-    "Conheça a trajetória do Teatro Valdemar de Oliveira e descubra como o abandono também marca outros patrimônios históricos do Recife. Percorra essas histórias e reconheça o que elas revelam sobre a memória e o futuro da cidade.",
-  botao: "Conheça sua História",
+export const leiaTambem: ConteudoLeiaTambem = {
+  alvo: "leia-tambem",
+  rotulo: "Leia também:",
+  titulo: "outras histórias desta cidade",
+  botao: "Ler a história",
   historias: [
     {
-      titulo: "Teatro Valdemar de Oliveira",
-      rota: "/historias/teatro-valdemar-de-oliveira",
+      titulo: "Casarão da Várzea: entre a memória e o abandono",
+      teaser:
+        "Inaugurado em 1905 como Villa Therezinha, foi hospital odontológico e comitê de campanha. Hoje, reduzido a escombros, é símbolo de uma luta por preservação.",
+      rota: "/historias/casarao-da-varzea",
     },
-    { titulo: "Casarão da\nVárzea", rota: "/historias/casarao-da-varzea" },
     {
       titulo: "Igreja São José do Ribamar",
+      teaser: provisorio(
+        "Fundada por marceneiros e carpinteiros, a igreja é de 1653 e foi concluída em 1735. Hoje, de portas fechadas desde 2019, aguarda a restauração.",
+        "linha de abertura enviada pela equipe; a data de 1653 é contestada no texto da própria página da Igreja; Jornalismo confirma",
+      ),
       rota: "/historias/igreja-sao-jose-do-ribamar",
     },
   ],
@@ -674,5 +677,10 @@ export const futuroQueQueremos: ConteudoFuturo = {
       alt: "Ilustração de um poste antigo com duas luminárias.",
       ...creditoEquipe,
     },
+  },
+  fecho: {
+    texto:
+      "“Acredito que é preciso uma campanha de engajamento real, não meramente saudosista, mas plenamente restauradora. O Valdemar tem uma história marcante e inesquecível, que precisa e deve ser resgatada para esta geração atual conhecer e reconhecer que o Valdemar de Oliveira é um marco que merece seu continuísmo como glória da história do teatro pernambucano.”",
+    autor: "Jorge de Souza, dramaturgo e roteirista",
   },
 };

@@ -26,7 +26,7 @@ export function Rodape({ conteudo }: RodapeProps) {
       <div className="relative flex flex-col gap-10 px-6 py-12 md:gap-12 lg:gap-4.5 lg:px-13 lg:py-12.5">
         <div className="flex flex-col gap-12 lg:gap-10.75">
           <div className="flex flex-col items-center gap-8 lg:gap-3.75">
-            <div className="flex items-start gap-10">
+            <div className="flex items-center justify-center gap-10">
               <div className="flex size-34 justify-center">
                 <ImagemResponsiva
                   imagem={conteudo.logoUfpe}
@@ -47,29 +47,27 @@ export function Rodape({ conteudo }: RodapeProps) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-10 text-texto-rodape lg:gap-4.5">
-            <div className="flex flex-col gap-4 lg:gap-1.5">
+          <div className="flex flex-col items-center gap-10 text-center text-texto-rodape lg:gap-8">
+            <div className="flex flex-col items-center gap-4 lg:gap-3">
               <h2 className={TITULO_EQUIPE}>{docente.titulo}</h2>
-              <ul className="flex flex-col gap-4 md:flex-row md:gap-6 lg:gap-3.5">
+              <ul className="flex flex-col items-center gap-4 md:flex-row md:justify-center md:gap-6 lg:gap-10">
                 {docente.pessoas.map((pessoa) => (
-                  <li key={pessoa} className={`md:w-56 lg:w-52.75 ${NOME}`}>
+                  <li key={pessoa} className={NOME}>
                     {pessoa}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="flex flex-col gap-5 lg:gap-1.5">
+            <div className="flex w-full flex-col items-center gap-5 lg:gap-4.5">
               <h2 className={TITULO_EQUIPE}>{discente.titulo}</h2>
-              <div className="flex flex-col gap-10 md:flex-row md:gap-6 lg:gap-4.5">
+              <div className="flex w-full flex-col items-center gap-10 md:flex-row md:items-start md:justify-center md:gap-6">
                 {discente.cursos.map(({ curso, pessoas }) => (
                   <div
                     key={curso}
-                    className="flex gap-3.5 md:w-56 md:flex-col md:gap-4 lg:w-auto lg:flex-1 lg:flex-row lg:gap-3.5"
+                    className="flex w-full flex-col items-center gap-4 md:flex-1"
                   >
-                    <h3 className={`w-25 shrink-0 md:w-auto lg:w-25 ${NOME}`}>
-                      {curso}
-                    </h3>
-                    <ul className="flex w-49.5 flex-col gap-4 md:w-auto">
+                    <h3 className={NOME}>{curso}</h3>
+                    <ul className="flex flex-col items-center gap-4">
                       {pessoas.map((pessoa) => (
                         <li key={pessoa} className={NOME}>
                           {pessoa}
@@ -83,7 +81,7 @@ export function Rodape({ conteudo }: RodapeProps) {
           </div>
         </div>
 
-        <div className="flex flex-col items-start gap-5 rounded-raio-20 bg-superficie-rodape/41 px-6 py-8 text-areia-100 lg:w-169.5 lg:px-8">
+        <div className="mx-auto flex w-full flex-col items-center gap-5 rounded-raio-20 bg-superficie-rodape/41 px-6 py-8 text-center text-areia-100 lg:w-169.5 lg:px-8">
           <div className="flex flex-col gap-3">
             <h2 className="font-public-sans text-28 leading-8.75 font-bold tracking-texto">
               {contribuicao.titulo}

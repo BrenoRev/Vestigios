@@ -7,7 +7,7 @@ import { FotoComLegenda } from "../components/ui/FotoComLegenda";
 import { Texto } from "../components/ui/Texto";
 import { teatroPorTrasDasCortinas } from "../content/teatro-por-tras-das-cortinas";
 import {
-  rotaTeatro,
+  destinoCapituloTeatro,
   teatroValdemarDeOliveira,
 } from "../content/teatro-valdemar-de-oliveira";
 
@@ -55,7 +55,7 @@ export function TeatroPorTrasDasCortinas() {
       >
         <CabecalhoHistoria
           conteudo={cabecalho.conteudo}
-          destino={rotaTeatro}
+          destino={destinoCapituloTeatro}
           classeCor="text-tinta-600"
           classePosicaoX="-left-1.75 md:-left-3.5 lg:-left-1"
           classeRetornar="top-0.25 md:-top-3.25 lg:top-5.5"

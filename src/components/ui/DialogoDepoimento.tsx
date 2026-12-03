@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef } from "react";
+import { ehPendente } from "../../content/pendente";
 import { useTravarRolagem } from "../../hooks/useTravarRolagem";
 import type { DepoimentoTeatro } from "../../types/historias";
 import { EspacoReservado } from "./EspacoReservado";
+import { ImagemResponsiva } from "./ImagemResponsiva";
 import { PendenciaApuracao } from "./PendenciaApuracao";
 import { Texto } from "./Texto";
 
@@ -48,7 +50,7 @@ export function DialogoDepoimento({
       ref={ref}
       aria-labelledby={idTitulo}
       onClose={aoFechar}
-      className="m-auto max-h-dvh w-80 overscroll-contain rounded-raio-14 bg-cartao-teatro p-0 text-ruina-600 backdrop:bg-transparent md:w-149 lg:w-222"
+      className="m-auto max-h-dvh w-80 overscroll-contain rounded-raio-14 bg-cartao-teatro p-0 text-ruina-600 backdrop:bg-transparent md:w-149 lg:w-170"
     >
       {/* Quem rola é o próprio <dialog>, quando o depoimento passa da altura da tela (Mobile): presa ao topo dele, a
           faixa mantém o fechar à vista durante a leitura. Tem altura zero para não mover o conteúdo. */}
@@ -66,34 +68,51 @@ export function DialogoDepoimento({
         </button>
       </div>
 
-      <div className="flex flex-col items-center gap-6 px-4.5 py-5.5 md:p-7 lg:flex-row lg:items-stretch lg:justify-center lg:px-13 lg:py-9.25">
-        <div className="flex w-full flex-col items-start gap-5 lg:w-74.75 lg:shrink-0">
-          <EspacoReservado
-            pendencia={depoimento.foto}
-            className="h-59.5 w-full rounded-raio-2 lg:h-auto lg:flex-1"
-          />
-          <PendenciaApuracao
-            texto={depoimento.legendaFoto}
-            classeTamanho="text-12 lg:text-14"
-            className="lg:flex lg:h-10.75 lg:items-center"
-          />
+      <div className="flex flex-col items-center gap-6 px-4.5 py-5.5 md:p-7 lg:px-13 lg:py-9.25">
+        <div className="flex w-full flex-col items-center gap-5">
+          {/* Retrato quadrado e centralizado no topo, em todos os tamanhos de tela, antes do nome e do texto. */}
+          {ehPendente(depoimento.foto) ? (
+            <EspacoReservado
+              pendencia={depoimento.foto}
+              className="size-59.5 rounded-raio-2 md:size-72"
+            />
+          ) : (
+            <ImagemResponsiva
+              imagem={depoimento.foto}
+              sizes="(min-width: 48rem) 288px, 238px"
+              className="size-59.5 rounded-raio-2 object-cover md:size-72"
+            />
+          )}
+          {depoimento.legendaFoto ? (
+            <PendenciaApuracao
+              texto={depoimento.legendaFoto}
+              classeTamanho="text-12 lg:text-14"
+            />
+          ) : null}
         </div>
 
-        <div className="flex w-full flex-col gap-6.25 lg:w-115.25 lg:shrink-0">
+        <div className="flex w-full flex-col gap-6.25">
           <div className="flex flex-col gap-1.25 md:gap-0">
             <h2
               id={idTitulo}
               className="font-newsreader text-28 leading-none font-semibold md:text-32"
             >
-              {depoimento.nome}
+              {depoimento.nomeCompleto ?? depoimento.nome}
             </h2>
             <p className="font-ibm-plex-mono text-14 leading-texto tracking-texto md:text-16">
-              {depoimento.papel}
+              <Texto valor={depoimento.papel} />
             </p>
           </div>
           <div className="flex flex-col gap-6.5">
             {depoimento.blocos.map((bloco, indice) =>
-              bloco.citacao ? (
+              bloco.pergunta ? (
+                <h3
+                  key={indice}
+                  className="font-public-sans text-16 leading-5.75 font-semibold tracking-texto lg:text-18 lg:leading-6.5"
+                >
+                  <Texto valor={bloco.texto} />
+                </h3>
+              ) : bloco.citacao ? (
                 <blockquote
                   key={indice}
                   className="font-dm-serif-display text-18 leading-texto tracking-texto whitespace-pre-line italic md:text-22"

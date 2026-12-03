@@ -1,6 +1,7 @@
 import { createBrowserRouter, redirect } from "react-router";
 import { Raiz } from "../components/layout/Raiz";
 import { site } from "../content/site";
+import { destinoCapituloTeatro } from "../content/teatro-valdemar-de-oliveira";
 import { useDadosDaRota, type DadosDaRota } from "../hooks/useDadosDaRota";
 import { Inicio } from "../pages/Inicio";
 
@@ -47,17 +48,10 @@ export const router = createBrowserRouter([
           return { Component: IgrejaSaoJoseDoRibamar };
         },
       },
+      // O Teatro virou o capítulo 4 da página principal; o endereço antigo, já publicado, leva até ele.
       {
         path: "/historias/teatro-valdemar-de-oliveira",
-        handle: {
-          titulo: titulos.teatroValdemarDeOliveira,
-          fundo: "bg-fundo-teatro",
-        } satisfies DadosDaRota,
-        lazy: async () => {
-          const { TeatroValdemarDeOliveira } =
-            await import("../pages/TeatroValdemarDeOliveira");
-          return { Component: TeatroValdemarDeOliveira };
-        },
+        loader: () => redirect(destinoCapituloTeatro),
       },
       {
         path: "/historias/teatro-valdemar-de-oliveira/por-tras-das-cortinas",

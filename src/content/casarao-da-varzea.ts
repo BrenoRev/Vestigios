@@ -6,7 +6,7 @@ import { negrito } from "./texto";
 export const casaraoDaVarzea: ConteudoCasarao = {
   cabecalho: {
     rotuloRetornar: "Voltar para a página principal",
-    caminho: "Vestigios / 04 Três histórias uma mesma cidade ",
+    caminho: "Vestigios / 04 Outras histórias desta cidade ",
     atual: "/ Casarão da Várzea",
     titulo: "Casarão da Várzea:",
     subtitulo: "entre a memória e o abandono",

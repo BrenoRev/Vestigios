@@ -17,7 +17,7 @@ const TEXTO =
   "font-public-sans text-16 leading-5.75 font-normal tracking-texto whitespace-pre-line text-tinta-600 md:text-18 md:leading-6.5";
 
 export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
-  const { preservar, ocupacao, moradia, semExpulsar, recife } = conteudo;
+  const { preservar, ocupacao, moradia, semExpulsar, recife, fecho } = conteudo;
 
   return (
     <section
@@ -156,6 +156,18 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
           </div>
         </div>
       </div>
+
+      {/* O capítulo fecha no Teatro, com a fala que o capítulo 4 anuncia. */}
+      <Revelar>
+        <figure className="flex flex-col gap-3.25 border-t-2 border-verde-600 pt-9">
+          <blockquote className="font-newsreader text-24 leading-subtitulo font-medium text-verde-900 italic md:text-28 lg:text-32">
+            <Texto valor={fecho.texto} />
+          </blockquote>
+          <figcaption className="font-ibm-plex-mono text-14 leading-none text-tinta-600 md:text-16">
+            <Texto valor={fecho.autor} />
+          </figcaption>
+        </figure>
+      </Revelar>
     </section>
   );
 }
