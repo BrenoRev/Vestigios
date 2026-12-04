@@ -15,7 +15,8 @@ interface MarcadorPredioProps {
 /**
  * Cor e forma de cada situação. A cor sozinha não basta com pontos
  * sobrepostos: vistoria é círculo, licença é quadrado (branco no alvará,
- * azul no habite-se) e prédio das histórias é o ponto escuro de anel branco.
+ * azul no habite-se) e prédio das histórias é o ponto verde de anel branco,
+ * maior que os outros.
  */
 export const COR_SITUACAO: Record<SituacaoPonto, string> = {
   vistoria:
@@ -23,14 +24,14 @@ export const COR_SITUACAO: Record<SituacaoPonto, string> = {
   emObra: "border-2 border-noite-900 bg-branco",
   reformado: "border-2 border-noite-900 bg-dado-reversao",
   historia:
-    "rounded-raio-cheio border-3 border-branco bg-noite-900 ring-1 ring-noite-900",
+    "rounded-raio-cheio border-3 border-branco bg-verde-700 ring-1 ring-noite-900",
 };
 
 const TAMANHO: Record<SituacaoPonto, string> = {
   vistoria: "",
   emObra: "size-3.5",
   reformado: "size-3.5",
-  historia: "size-4.5",
+  historia: "size-6",
 };
 
 const AREA_TOQUE_PX = 44;
