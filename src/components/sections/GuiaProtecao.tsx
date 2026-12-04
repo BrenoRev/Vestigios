@@ -1,6 +1,5 @@
 import type { ConteudoGuia } from "../../types/pagina-inicial";
 import { CapituloGuia, type IdentificacaoCapitulo } from "../ui/CapituloGuia";
-import { EspacoReservado } from "../ui/EspacoReservado";
 import { FaixaDestaque } from "../ui/FaixaDestaque";
 import { Texto } from "../ui/Texto";
 
@@ -28,10 +27,6 @@ export function GuiaProtecao({ conteudo, capitulo }: GuiaProtecaoProps) {
                 key={instituicao.nome}
                 className="flex items-start gap-3.5 md:items-center md:gap-6.25 lg:items-start lg:gap-2"
               >
-                <EspacoReservado
-                  pendencia={instituicao.logo}
-                  className="h-17.25 w-30.5 shrink-0 md:h-23 md:w-58.75 lg:w-23.25"
-                />
                 <div className="flex flex-col gap-1.5">
                   <p className="font-ibm-plex-mono text-18 leading-none font-semibold tracking-texto text-ferrugem-600 underline decoration-from-font md:text-22">
                     {instituicao.esfera}
@@ -48,10 +43,6 @@ export function GuiaProtecao({ conteudo, capitulo }: GuiaProtecaoProps) {
           </p>
           <FaixaDestaque texto={conteudo.obrigacao} />
           <div className="flex flex-col items-center gap-9">
-            <EspacoReservado
-              pendencia={conteudo.imagem}
-              className="h-38.25 w-full md:h-67"
-            />
             <FaixaDestaque texto={conteudo.impasse} centralizado />
           </div>
         </>

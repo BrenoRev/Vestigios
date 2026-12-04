@@ -6,10 +6,7 @@ import { FotoComLegenda } from "../components/ui/FotoComLegenda";
 import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { teatroOPrimeiroIncendio } from "../content/teatro-o-primeiro-incendio";
-import {
-  destinoCapituloTeatro,
-  teatroValdemarDeOliveira,
-} from "../content/teatro-valdemar-de-oliveira";
+import { destinoCapituloTeatro } from "../content/teatro-valdemar-de-oliveira";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px).
 const TEXTO =
@@ -169,7 +166,6 @@ export function TeatroOPrimeiroIncendio() {
         <CartaoCapituloTeatro
           como="div"
           capitulo={proximo}
-          iconeBotao={teatroValdemarDeOliveira.capitulos.iconeBotao}
           medidas={{
             cartao:
               "gap-5 px-3.5 md:h-53.5 md:justify-end md:gap-5.25 md:px-11",

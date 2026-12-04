@@ -1,6 +1,4 @@
 import { Link, useLocation } from "react-router";
-import type { Pendente } from "../../types/content";
-import { EspacoReservado } from "./EspacoReservado";
 
 /**
  * "B-claro": o tema B do rodapé, com as cores trocadas para areia/100 e terra/900.
@@ -20,7 +18,6 @@ type BotaoProps = {
   tamanho?: "responsivo" | "tablet" | "tablet-desktop";
   /** Combinação de tamanhos por breakpoint que foge das três acima. */
   classeTamanho?: string;
-  icone?: Pendente;
   /** Com `rota`: troca de página pela View Transitions API. */
   transicaoDePagina?: boolean;
   /** Id do texto que diferencia botões de mesmo rótulo na página (o título do cartão, por exemplo), lido como descrição. */
@@ -94,7 +91,6 @@ export function Botao({
   tema = "B",
   tamanho = "responsivo",
   classeTamanho,
-  icone,
   transicaoDePagina = false,
   idDescricao,
   ...acao
@@ -127,9 +123,6 @@ export function Botao({
           {rotulo}
         </span>
       </span>
-      {icone ? (
-        <EspacoReservado pendencia={icone} className="size-7.5 shrink-0" />
-      ) : null}
     </>
   );
 

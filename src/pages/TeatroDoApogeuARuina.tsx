@@ -6,10 +6,7 @@ import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
 import { FotoComLegenda } from "../components/ui/FotoComLegenda";
 import { Texto } from "../components/ui/Texto";
 import { teatroDoApogeuARuina } from "../content/teatro-do-apogeu-a-ruina";
-import {
-  destinoCapituloTeatro,
-  teatroValdemarDeOliveira,
-} from "../content/teatro-valdemar-de-oliveira";
+import { destinoCapituloTeatro } from "../content/teatro-valdemar-de-oliveira";
 import type { Imagem } from "../types/content";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px, 29px em 20px, 35px em 24px).
@@ -211,7 +208,6 @@ export function TeatroDoApogeuARuina() {
         <CartaoCapituloTeatro
           como="div"
           capitulo={proximo}
-          iconeBotao={teatroValdemarDeOliveira.capitulos.iconeBotao}
           medidas={{
             cartao:
               "gap-4 px-11 md:h-52.25 md:justify-between md:gap-4.5 lg:gap-4.5",

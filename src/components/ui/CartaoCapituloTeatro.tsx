@@ -1,5 +1,4 @@
 import { useId } from "react";
-import type { Pendente } from "../../types/content";
 import type { CapituloTeatro } from "../../types/historias";
 import { Botao } from "./Botao";
 import { ImagemResponsiva } from "./ImagemResponsiva";
@@ -15,7 +14,6 @@ export interface MedidasCartaoCapitulo {
 
 interface CartaoCapituloTeatroProps {
   capitulo: CapituloTeatro;
-  iconeBotao: Pendente;
   medidas: MedidasCartaoCapitulo;
   /** "li" na lista da abertura; "div" no cartão que encerra cada subpágina. */
   como?: "li" | "div";
@@ -24,7 +22,6 @@ interface CartaoCapituloTeatroProps {
 // As fotos de fundo são esticadas ao tamanho do cartão de propósito, por isso object-fill.
 export function CartaoCapituloTeatro({
   capitulo,
-  iconeBotao,
   medidas,
   como: Elemento = "li",
 }: CartaoCapituloTeatroProps) {
@@ -79,7 +76,6 @@ export function CartaoCapituloTeatro({
             rotulo={capitulo.botaoTabletMobile ?? capitulo.botao}
             tema="F"
             classeTamanho={medidas.botao}
-            icone={iconeBotao}
             rota={capitulo.rota}
             transicaoDePagina
             idDescricao={idTitulo}
@@ -90,7 +86,6 @@ export function CartaoCapituloTeatro({
             rotulo={capitulo.botao}
             tema="F"
             classeTamanho={medidas.botao}
-            icone={iconeBotao}
             rota={capitulo.rota}
             transicaoDePagina
             idDescricao={idTitulo}
