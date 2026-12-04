@@ -2,19 +2,17 @@ import fotoApogeuFechado from "../assets/images/foto-teatro-apogeu-fechado.jpg?r
 import fotoApogeuArrombamentos from "../assets/images/foto-teatro-apogeu-arrombamentos.jpg?responsiva";
 import fotoApogeuSegundoIncendio from "../assets/images/foto-teatro-apogeu-segundo-incendio.jpg?responsiva";
 import fotoApogeuDepoimento from "../assets/images/foto-teatro-apogeu-depoimento.jpg?responsiva";
+import ilustracaoRachadurasDesktop from "../assets/images/ilustracao-teatro-rachaduras-desktop.webp?responsiva";
+import ilustracaoRachadurasMobile from "../assets/images/ilustracao-teatro-rachaduras-mobile.webp?responsiva";
+import ilustracaoRachadurasTablet from "../assets/images/ilustracao-teatro-rachaduras-tablet.webp?responsiva";
+import ilustracaoTijolos from "../assets/images/ilustracao-teatro-tijolos.webp?responsiva";
 import type { ConteudoDoApogeuARuina } from "../types/historias";
-import { licencaSemRegistro } from "./creditos";
-import { pendente } from "./pendente";
+import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import {
   capituloFuturo,
   legendaFotoTeatro,
 } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
-
-const foto = (descricao: string) =>
-  pendente(
-    `${descricao} na subpágina "Do apogeu à ruína" do Teatro (quadriculado no Figma), Design`,
-  );
 
 /** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
@@ -31,9 +29,23 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
     titulo: "Os primeiros sinais de deterioração",
     texto:
       "No novo milênio, o Valdemar de Oliveira continuava a atrair mais pessoas, dedicando-se à promoção de festivais teatrais e às peças para o público infanto-juvenil. Entretanto, a esperança de um futuro estável para o teatro foi interrompida por pontuais problemas técnicos na segurança interna do espaço.\n\nO Corpo de Bombeiros, em uma de suas vistorias, apreendeu extintores de incêndio fora do prazo de validade, além de apontarem lacunas técnicas nas imediações do palco: placas para saídas de emergência desgastadas, ausência de cômodos para acessibilidade, entre outros.",
-    imagem: foto(
-      'ilustração de deterioração para "Os primeiros sinais de deterioração" (442 × 442 no Desktop)',
-    ),
+    ilustracao: {
+      mobile: {
+        arquivo: ilustracaoRachadurasMobile,
+        alt: "Ilustração de uma parede de tijolos rachada.",
+        ...creditoEquipe,
+      },
+      tablet: {
+        arquivo: ilustracaoRachadurasTablet,
+        alt: "Ilustração de uma parede de tijolos rachada.",
+        ...creditoEquipe,
+      },
+      desktop: {
+        arquivo: ilustracaoRachadurasDesktop,
+        alt: "Ilustração de uma parede de tijolos rachada.",
+        ...creditoEquipe,
+      },
+    },
   },
   fechado: {
     titulo: "Fechado para revitalização, interrompido \npela pandemia",
@@ -93,9 +105,11 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
   abandono: {
     titulo: "O abandono e as promessas de revitalização",
     tituloMobile: "O abandono \ne as promessas \nde revitalização",
-    imagemTituloMobile: foto(
-      'ilustração ao lado do título "O abandono e as promessas de revitalização" (115 × 84, só no Mobile)',
-    ),
+    ilustracaoTituloMobile: {
+      arquivo: ilustracaoTijolos,
+      alt: "",
+      ...creditoEquipe,
+    },
     texto: [
       "Desde então, o teatro segue abandonado às traças, sem receber amparo efetivo. Mesmo com promessas recentes de revitalização e tombamento por parte da ",
       negrito(

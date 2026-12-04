@@ -149,7 +149,8 @@ export interface ConteudoTeatro {
     imagem: Imagem;
     /** Crédito da foto de abertura. */
     legenda: string;
-    faixa: Pendente;
+    /** Rachadura abaixo da foto, que passa da coluna até a borda da página. */
+    rachadura: Imagem;
   };
   inauguracao: { texto: TextoRico; imagem: Pendente; legenda: string };
   vozes: {
@@ -205,7 +206,9 @@ export interface ConteudoPorTrasDasCortinas {
   passagem: {
     titulo: string;
     texto: TextoRico;
+    /** Só no Mobile; no Tablet e no Desktop o lugar é da ilustração. */
     imagem: Imagem;
+    ilustracao: { tablet: Imagem; desktop: Imagem };
     lembranca: { texto: TextoRico; citacao: TextoRico; foto: FotoLegendada };
   };
   aprendizado: {
@@ -227,7 +230,8 @@ export interface ConteudoOPrimeiroIncendio {
     texto: TextoRico;
     /** No Desktop segue o texto como último parágrafo; no Tablet e no Mobile fica ao lado ou acima da foto. */
     nota: TextoRico;
-    imagem: Pendente;
+    /** O Tablet usa o mesmo desenho do Mobile, menor. */
+    ilustracao: { mobile: Imagem; desktop: Imagem };
   };
   mobilizacao: {
     titulo: string;
@@ -239,8 +243,8 @@ export interface ConteudoOPrimeiroIncendio {
   };
   retorno: {
     titulo: string;
-    /** Foto em faixa ao lado do título (acima dele no Mobile). */
-    imagemTitulo: Pendente;
+    /** Faixa de ramos ao lado do título (acima dele no Mobile), recortada de um jeito em cada tela. */
+    ilustracaoTitulo: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
     texto: TextoRico;
     foto: FotoLegendada;
   };
@@ -250,7 +254,11 @@ export interface ConteudoOPrimeiroIncendio {
 
 export interface ConteudoDoApogeuARuina {
   cabecalho: CabecalhoSubpaginaTeatro;
-  sinais: { titulo: string; texto: TextoRico; imagem: Pendente };
+  sinais: {
+    titulo: string;
+    texto: TextoRico;
+    ilustracao: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
+  };
   fechado: { titulo: string; texto: TextoRico; foto: FotoLegendada };
   arrombamentos: { titulo: string; texto: TextoRico; foto: FotoLegendada };
   entrevista: TextoRico;
@@ -261,9 +269,9 @@ export interface ConteudoDoApogeuARuina {
   };
   abandono: {
     titulo: string;
-    /** O Mobile quebra o título à mão, ao lado de uma foto que só ele tem. */
+    /** O Mobile quebra o título à mão, ao lado de um desenho que só ele tem. */
     tituloMobile: string;
-    imagemTituloMobile: Pendente;
+    ilustracaoTituloMobile: Imagem;
     texto: TextoRico;
     citacao: string;
     depoimento: TextoRico;
@@ -281,10 +289,15 @@ export interface ConteudoOFuturoDoValdemar {
     introducao: string;
     citacao: TextoRico;
     /** O Mobile só mostra a da direita. */
-    imagemEsquerda: Pendente;
-    imagemDireita: Pendente;
+    /** O mesmo ornamento dos dois lados da citação; no Mobile só o da direita. */
+    ornamento: Imagem;
   };
-  ressurgir: { titulo: string; texto: TextoRico; imagem: Imagem };
+  ressurgir: {
+    titulo: string;
+    texto: TextoRico;
+    /** O Mobile usa o desenho do Desktop; o Tablet, um recorte mais estreito. */
+    ilustracao: { tablet: Imagem; desktop: Imagem };
+  };
   outras: {
     titulo: string;
     botao: string;

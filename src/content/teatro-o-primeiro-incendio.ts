@@ -1,20 +1,19 @@
 import fotoIncendioMobilizacao from "../assets/images/foto-teatro-incendio-mobilizacao.jpg?responsiva";
 import fotoIncendioRetorno from "../assets/images/foto-teatro-incendio-retorno.jpg?responsiva";
+import ilustracaoHolofote from "../assets/images/ilustracao-teatro-holofote.webp?responsiva";
+import ilustracaoHolofoteDesktop from "../assets/images/ilustracao-teatro-holofote-desktop.webp?responsiva";
+import ilustracaoRamosDesktop from "../assets/images/ilustracao-teatro-ramos-desktop.webp?responsiva";
+import ilustracaoRamosMobile from "../assets/images/ilustracao-teatro-ramos-mobile.webp?responsiva";
+import ilustracaoRamosTablet from "../assets/images/ilustracao-teatro-ramos-tablet.webp?responsiva";
 import fundoProximoDesktop from "../assets/images/teatro-incendio-proximo-desktop.webp?responsiva";
 import fundoProximoTablet from "../assets/images/teatro-incendio-proximo-tablet.webp?responsiva";
 import type { ConteudoOPrimeiroIncendio } from "../types/historias";
 import { creditoEquipe, licencaSemRegistro } from "./creditos";
-import { pendente } from "./pendente";
 import {
   capituloApogeu,
   legendaFotoTeatro,
 } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
-
-const foto = (descricao: string) =>
-  pendente(
-    `${descricao} na subpágina "O primeiro incêndio" do Teatro (quadriculado no Figma), Design`,
-  );
 
 /** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
@@ -44,9 +43,18 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
         "“o Teatro havia sido consideravelmente destruído, durante o incêndio irrompido”.",
       ),
     ],
-    imagem: foto(
-      'ilustração de chamas para "A noite em que o teatro foi tomado pelo fogo" (442 × 462 no Desktop, 349 × 104 no Tablet, 319 × 129 no Mobile)',
-    ),
+    ilustracao: {
+      mobile: {
+        arquivo: ilustracaoHolofote,
+        alt: "Ilustração de um refletor de palco pendurado.",
+        ...creditoEquipe,
+      },
+      desktop: {
+        arquivo: ilustracaoHolofoteDesktop,
+        alt: "Ilustração de um refletor de palco pendurado.",
+        ...creditoEquipe,
+      },
+    },
   },
   mobilizacao: {
     titulo: "A mobilização pela reconstrução",
@@ -72,9 +80,11 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
   },
   retorno: {
     titulo: "O retorno aos palcos e à \nmemória recifense",
-    imagemTitulo: foto(
-      'imagem em faixa ao lado do título "O retorno aos palcos e à memória recifense" (310 × 80 no Desktop)',
-    ),
+    ilustracaoTitulo: {
+      mobile: { arquivo: ilustracaoRamosMobile, alt: "", ...creditoEquipe },
+      tablet: { arquivo: ilustracaoRamosTablet, alt: "", ...creditoEquipe },
+      desktop: { arquivo: ilustracaoRamosDesktop, alt: "", ...creditoEquipe },
+    },
     texto: [
       "Durante as décadas de ",
       negrito("1990 e 2000"),

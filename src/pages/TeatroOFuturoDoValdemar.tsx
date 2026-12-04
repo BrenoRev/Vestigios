@@ -1,7 +1,6 @@
 import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoHistoria } from "../components/ui/CartaoHistoria";
-import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
 import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
@@ -120,17 +119,23 @@ export function TeatroOFuturoDoValdemar() {
             </p>
           </div>
           <div className="relative flex items-center gap-1.25 md:justify-center md:gap-9">
-            <EspacoReservado
-              pendencia={reconstrucao.imagemEsquerda}
-              className="hidden h-78.75 w-27.5 shrink-0 md:block"
-            />
+            <div className="hidden h-78.75 w-27.5 shrink-0 justify-center md:flex">
+              <ImagemResponsiva
+                imagem={reconstrucao.ornamento}
+                sizes="87px"
+                className="h-75 w-21.75"
+              />
+            </div>
             <blockquote className="w-48.25 font-dm-serif-display text-16 leading-5.75 tracking-texto whitespace-pre-line text-ruina-100 md:w-100 md:text-center md:text-20 md:leading-7.25 lg:w-158 lg:text-24 lg:leading-8.75">
               <Texto valor={reconstrucao.citacao} />
             </blockquote>
-            <EspacoReservado
-              pendencia={reconstrucao.imagemDireita}
-              className="absolute top-0.25 left-50.5 h-103.25 w-28.5 md:static md:h-78.75 md:w-27.5 md:shrink-0"
-            />
+            <div className="absolute top-0.25 left-50.5 flex h-103.25 w-28.5 items-center justify-center md:static md:h-78.75 md:w-27.5 md:shrink-0 md:items-start">
+              <ImagemResponsiva
+                imagem={reconstrucao.ornamento}
+                sizes="87px"
+                className="h-75 w-21.75"
+              />
+            </div>
           </div>
         </section>
 
@@ -149,11 +154,18 @@ export function TeatroOFuturoDoValdemar() {
               <Texto valor={ressurgir.texto} />
             </p>
           </div>
-          <Foto
-            imagem={ressurgir.imagem}
-            sizes="(min-width: 64rem) 390px, (min-width: 48rem) 336px, 316px"
-            className="h-47.75 md:h-auto md:w-62.25 md:shrink-0 lg:w-97.5"
-          />
+          <div className="flex justify-center md:block md:w-62.25 md:shrink-0 lg:flex lg:w-97.5 lg:items-center">
+            <ImagemResponsiva
+              imagem={ressurgir.ilustracao.desktop}
+              sizes="261px"
+              className="w-65.25 md:hidden lg:block"
+            />
+            <ImagemResponsiva
+              imagem={ressurgir.ilustracao.tablet}
+              sizes="249px"
+              className="hidden w-62.25 md:block lg:hidden"
+            />
+          </div>
         </section>
 
         <section

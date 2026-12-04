@@ -1,6 +1,5 @@
 import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
-import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { casaraoDaVarzea } from "../content/casarao-da-varzea";
@@ -81,16 +80,6 @@ export function CasaraoDaVarzea() {
           <p className={`font-normal md:flex-1 ${TEXTO} ${TAMANHO_TEXTO}`}>
             <Texto valor={magitot.texto} />
           </p>
-          {/* No Mobile as fotos passam 5px da coluna de propósito; a margem negativa evita a largura fixa, que vazaria da tela abaixo de 360px. */}
-          <div className="-mr-1.25 flex shrink-0 flex-col gap-4 md:mr-0 md:w-80.25 lg:w-86.5 lg:gap-4.25">
-            {magitot.imagens.map((imagem) => (
-              <EspacoReservado
-                key={imagem.descricao}
-                pendencia={imagem}
-                className="h-30.75 md:h-auto md:flex-1 lg:h-41 lg:flex-none"
-              />
-            ))}
-          </div>
         </div>
 
         <section className="flex flex-col gap-7 md:flex-row md:gap-10 lg:items-start lg:justify-between lg:gap-0">
@@ -129,19 +118,11 @@ export function CasaraoDaVarzea() {
             >
               {movimento.titulo}
             </h2>
-            <div className="flex h-78.75 gap-1 md:justify-center md:gap-9">
-              <EspacoReservado
-                pendencia={movimento.galeria[0]}
-                className="hidden w-27.5 shrink-0 md:block"
-              />
+            <div className="flex h-78.75 justify-center">
               <Foto
                 imagem={movimento.galeria[1]}
                 sizes="(min-width: 64rem) 628px, (min-width: 48rem) 372px, 210px"
                 className="w-52.5 shrink-0 md:w-93 lg:w-157"
-              />
-              <EspacoReservado
-                pendencia={movimento.galeria[2]}
-                className="flex-1 md:w-27.5 md:flex-none"
               />
             </div>
           </div>
@@ -151,10 +132,6 @@ export function CasaraoDaVarzea() {
             >
               <Texto valor={movimento.texto} />
             </p>
-            <EspacoReservado
-              pendencia={movimento.imagem}
-              className="h-57.5 md:h-auto md:flex-1"
-            />
           </div>
         </section>
 
@@ -187,10 +164,6 @@ export function CasaraoDaVarzea() {
               >
                 <Texto valor={decisao.texto} />
               </p>
-              <EspacoReservado
-                pendencia={decisao.imagem}
-                className="order-3 mt-3.5 h-42.25 md:order-none md:mt-0 md:h-auto md:flex-1 lg:h-34.5 lg:flex-none"
-              />
             </div>
             <p
               className={`order-1 text-18 leading-6.5 font-medium md:order-none md:flex-1 ${TEXTO}`}
@@ -212,10 +185,6 @@ export function CasaraoDaVarzea() {
               </p>
             </div>
             <div className="flex flex-col gap-3.5 md:flex-1 md:justify-end lg:w-86.5 lg:flex-none">
-              <EspacoReservado
-                pendencia={mercado.imagens[0]}
-                className="h-41 md:h-58 lg:h-70.5"
-              />
               <Foto
                 imagem={mercado.imagens[1]}
                 sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
@@ -228,10 +197,6 @@ export function CasaraoDaVarzea() {
         <div className="flex flex-col gap-6.25 md:gap-5.5">
           <h3 className={`${TITULO} ${TAMANHO_TITULO}`}>{estudos.titulo}</h3>
           <div className="flex flex-col gap-5.5 md:flex-row md:gap-11">
-            <EspacoReservado
-              pendencia={estudos.imagem}
-              className="order-2 h-49.25 md:order-none md:h-auto md:w-86.5 md:shrink-0"
-            />
             <p className={`font-medium md:flex-1 ${TEXTO} ${TAMANHO_TEXTO}`}>
               <Texto valor={estudos.texto} />
             </p>
@@ -265,10 +230,6 @@ export function CasaraoDaVarzea() {
                 imagem={futuro.imagens[0]}
                 sizes="(min-width: 64rem) 346px, (min-width: 48rem) 336px, 316px"
                 className="h-41 md:h-110.75 lg:h-86.75"
-              />
-              <EspacoReservado
-                pendencia={futuro.imagens[1]}
-                className="h-41 md:h-112.75 lg:h-92.25"
               />
             </div>
           </div>

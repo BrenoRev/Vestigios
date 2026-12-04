@@ -266,6 +266,8 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
   16. **Mapa no celular (pedido do responsável, 2026-12-02: "colapsar as fontes com 1 botão" e "botões mais responsivos no celular, diminuindo eles"):** abaixo do `md`, a regra de codificação, a metodologia e as fontes acima do mapa ficam atrás do botão "Fontes e metodologia", e a legenda começa recolhida, com o nome do indicador e o botão "Legenda" (a nota de recorte entra nela). Filtros e "Ver o Centro" passam a 32 px de altura e texto de 14 px, com a área de toque de 44 px no `after` e folga na linha que rola. Os recolhíveis usam `aria-expanded` e `aria-controls`, sem animação. `Filtro` ganhou `classeTamanho`; o `Botao` deixa de impor `min-h-11` quando o `classeTamanho` recebido traz o próprio `min-h-*`. Do `md` para cima, nada muda.
   - **Consequência:** fontes em `docs/fontes.md` com estatuto `institucional` e "a validar pelo Jornalismo"; metodologia, recorte, classificação e falácia ecológica em `docs/metodologia.md` e num parágrafo sobre o mapa.
 
+- **Adendo (2026-12-04, pontos dos prédios das histórias, pedido do responsável):** o marcador `historia` passou de ponto `noite-900` de 18 px para `verde-700` de 24 px (`size-6`), mantendo o anel branco e o contorno escuro. Motivo: o ponto escuro sumia sobre os bairros das classes mais altas (`terra-900`, `ferrugem-*`). Escolha do responsável entre verde, branco com anel escuro e cor nova; nenhuma outra camada do mapa usa verde, então a cor também separa a categoria. Sem Figma: o Design valida.
+
 ## ADR-022: Textos oficiais do Jornalismo substituem o preenchimento do protótipo
 
 - **Data:** 2026-11-27
@@ -292,6 +294,8 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
 - **Alternativas descartadas:** `kiwi-schema` como dependência (o leitor próprio tem cerca de 100 linhas e evita Stop & Ask de dependência); plano Education do Figma (depende de verificação de cada estudante e não resolve o trabalho offline); colar o código gerado pelo MCP (medidas fixas e fora dos tokens).
 - **Consequência:** qualquer integrante com o `.fig` em `figma/` roda o mesmo fluxo. A página principal antiga é substituída seção por seção; a limpeza dos componentes sem uso fica para a última unidade da fila.
 - **Adendo (2026-12-01, pedido do responsável):** nada provisório. Texto, imagens, ilustrações e logos do Figma são finais, com autoria e licença confirmadas pelo responsável. O texto do Figma é transcrito literalmente e vence os textos registrados antes (ADR-022) onde divergirem; as matérias das histórias continuam em `src/content/` para as páginas próprias. No tipo `Imagem`: `credito` "Equipe Vestígios", `licenca` "Própria, uso autorizado pela equipe", `acervo` "Vestígios" (ou o nome da instituição, nos logos institucionais). Isso substitui o item 5 acima no que diz respeito a `provisorio(...)`.
+
+- **Adendo (2026-12-04, ilustrações novas do Figma, pedido do responsável):** o Design desenhou no Figma as ilustrações que eram vagas `pendente` ou fotos: capítulo 6 ("O futuro que queremos para Recife": balaustrada no lugar da foto da Prefeitura e do poste), Agradecimentos (novo fundo `ruina-100`, título centralizado, nomes em negrito e o poste, a 18% atrás do texto no Mobile; o título deixou de ser `provisorio`), capítulo 4 (rachadura no lugar da faixa "ruínas") e subpáginas do Teatro (cortinas e máscaras em "A passagem…" no Tablet e no Desktop, com a foto mantida no Mobile; refletor e ramos no "Primeiro incêndio"; parede rachada e tijolos no "Apogeu"; ornamentos ao lado da fala de Jorge e a pessoa na janela em "Ressurgir das cinzas", no lugar da foto). Exportadas pela API do plugin no Chrome (recorte visível de cada nó, 3x, WebP em `src/assets/images/ilustracao-*.webp`); a rachadura saiu do SVG do nó. Saíram do site as fotos `foto-futuro-recife.jpg` e `foto-teatro-futuro-ressurgir.jpg` (e as linhas delas em `docs/fontes.md`) e a ilustração `ilustracao-poste-duplo.webp`. Onde o código já diferia do frame (altura da foto do capítulo 4), a rachadura foi ancorada logo abaixo da legenda, como no frame.
 
 ## ADR-024: Newsreader pela versão variável
 
@@ -400,3 +404,16 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
   4. As fotos de 4000 px foram reduzidas para 2000 px de largura e recomprimidas em JPEG. O retrato de Vitorino foi recortado em quadrado, como os demais retratos.
 - **Alternativas descartadas:** esperar a licença de cada foto, com as vagas quadriculadas até lá; usar só as fotos de acervo pessoal.
 - **Consequência:** é uma exceção registrada à proibição 7, não uma mudança da regra. No fechamento (Fase 5), cada foto precisa ter a licença confirmada pelo Jornalismo ou sair. `licencaSemRegistro` é o marcador para achar todas (`grep -rn licencaSemRegistro src/content`).
+
+## ADR-028: Foto ausente não aparece na tela
+
+- **Data:** 2026-12-04. **Decidiu:** o responsável ("retira os quadrados amarelos de onde não tem imagem").
+- **Contexto:** a foto, o logo ou o ícone que ainda não chegou era desenhado pelo `EspacoReservado`, um bloco listrado com as medidas do frame. No site publicado, o leitor via esses blocos (Casarão, Igreja, capítulo 4, Guia de proteção e o ícone dos botões dos cartões do Teatro).
+- **Decisão:**
+  1. O `EspacoReservado` e a classe `.espaco-reservado` saíram. Item ausente não se desenha: o layout se fecha sem ele.
+  2. `FotoComLegenda` com foto `pendente` não mostra nada, nem a legenda. A coluna da foto da inauguração no capítulo 4 (foto e legenda) saiu, e o texto ocupa a linha.
+  3. O `Botao` perdeu a prop `icone`, e o `CartaoCapituloTeatro`, a `iconeBotao`. O campo `capitulos.iconeBotao` continua `pendente` no conteúdo.
+  4. A galeria do "Movimento Salve o Casarão da Várzea" ficou com uma foto, centralizada também no Mobile.
+  5. Os campos `pendente(...)` continuam no conteúdo e no aviso do `check-conteudo`: a pendência segue rastreada, só não aparece.
+- **Alternativas descartadas:** manter o bloco com uma cor neutra (ainda mostra um buraco ao leitor); fazer o `EspacoReservado` não renderizar nada (componente morto).
+- **Consequência:** quando a foto chegar, ela volta como `ImagemResponsiva` (ou `Foto`) nas medidas do frame, no lugar onde estava o bloco; o histórico do Git mostra onde e com que medidas. Onde a linha tinha texto e foto, o texto fica com a largura que tinha e sobra espaço ao lado no Tablet e no Desktop. Para o Design validar.

@@ -62,18 +62,18 @@ export function QuemPodeMudarEsseCenario({
       <div className="relative isolate mx-auto flex max-w-5xl flex-col gap-9 overflow-hidden p-5.5 md:p-12 lg:p-13">
         <div className="flex flex-col gap-5.75 lg:flex-row">
           <header className="relative flex flex-col md:h-74.5 md:justify-end lg:h-auto lg:w-104.75 lg:shrink-0 lg:justify-start">
-            {/* O papel acompanha o fim do texto: com fonte maior ou tela estreita, o rasgo desce junto e não o cobre. */}
+            {/* O papel acompanha o fim do texto: com fonte maior ou tela estreita, o rasgo desce junto e não o cobre. Em tela mais larga que o frame, ele estica até a borda e perde o excesso por cima, sem deformar o rasgo. */}
             <ImagemResponsiva
               imagem={papel.mobile}
-              sizes="360px"
-              className="pointer-events-none absolute -bottom-21.5 -left-5.5 -z-1 h-116 w-90 max-w-none md:hidden"
+              sizes="100vw"
+              className="pointer-events-none absolute -right-5.5 -bottom-21.5 -left-5.5 -z-1 h-116 max-w-none object-cover object-bottom-left md:hidden"
             />
             <div className="relative flex flex-col md:gap-8.25 lg:gap-12">
               <div className="relative flex flex-col gap-4">
                 <ImagemResponsiva
                   imagem={papel.tablet}
-                  sizes="768px"
-                  className="pointer-events-none absolute -bottom-16 -left-12 -z-1 hidden h-129.75 w-192 max-w-none md:block lg:hidden"
+                  sizes="100vw"
+                  className="pointer-events-none absolute -right-12 -bottom-16 -left-12 -z-1 hidden h-129.75 max-w-none object-cover object-bottom-left md:block lg:hidden"
                 />
                 <ImagemResponsiva
                   imagem={papel.desktop}

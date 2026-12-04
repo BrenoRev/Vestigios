@@ -1,6 +1,5 @@
 import type { FotoLegendada } from "../../types/historias";
 import { ehPendente } from "../../content/pendente";
-import { EspacoReservado } from "./EspacoReservado";
 import { ImagemResponsiva } from "./ImagemResponsiva";
 import { PendenciaApuracao } from "./PendenciaApuracao";
 
@@ -25,23 +24,19 @@ export function FotoComLegenda({
   classeLegenda = "self-start",
   classeTamanhoLegenda = "text-14",
 }: FotoComLegendaProps) {
+  // Sem a foto, a legenda ficaria solta: o bloco inteiro sai.
+  if (ehPendente(foto.imagem)) return null;
+
   return (
     <div className={`flex shrink-0 flex-col ${className}`}>
-      {ehPendente(foto.imagem) ? (
-        <EspacoReservado
-          pendencia={foto.imagem}
-          className={`w-full ${classeImagem}`}
+      {/* A moldura fica com as medidas do frame e a foto se recorta dentro dela. */}
+      <div className={`relative w-full ${classeImagem}`}>
+        <ImagemResponsiva
+          imagem={foto.imagem}
+          sizes={sizes}
+          className="absolute inset-0 size-full object-cover"
         />
-      ) : (
-        // A moldura fica com as medidas do frame e a foto se recorta dentro dela.
-        <div className={`relative w-full ${classeImagem}`}>
-          <ImagemResponsiva
-            imagem={foto.imagem}
-            sizes={sizes}
-            className="absolute inset-0 size-full object-cover"
-          />
-        </div>
-      )}
+      </div>
       <PendenciaApuracao
         texto={foto.legenda}
         classeTamanho={classeTamanhoLegenda}

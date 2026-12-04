@@ -7,6 +7,7 @@ import fundoFuturo from "../assets/images/teatro-cartao-futuro.webp?responsiva";
 import fundoIncendioDesktop from "../assets/images/teatro-cartao-incendio-desktop.webp?responsiva";
 import fundoIncendioMobile from "../assets/images/teatro-cartao-incendio-mobile.webp?responsiva";
 import fundoIncendioTablet from "../assets/images/teatro-cartao-incendio-tablet.webp?responsiva";
+import ilustracaoRachadura from "../assets/images/ilustracao-teatro-rachadura.webp?responsiva";
 import ilustracaoTeatro from "../assets/images/ilustracao-teatro-em-traco.webp?responsiva";
 import papelRasgadoVozes from "../assets/textures/papel-rasgado-vozes-teatro.webp?responsiva";
 import type { CapituloTeatro, ConteudoTeatro } from "../types/historias";
@@ -108,9 +109,7 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
       acervo: "Acervo pessoal de Marcos Portela",
     },
     legenda: legendaFotoTeatro,
-    faixa: pendente(
-      "ilustração em faixa sob a foto de abertura do Teatro (quadriculado no Figma: 362 × 68 no Desktop); o Design pediu: ruínas, Design",
-    ),
+    rachadura: { arquivo: ilustracaoRachadura, alt: "", ...creditoEquipe },
   },
   inauguracao: {
     texto: [

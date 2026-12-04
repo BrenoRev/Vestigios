@@ -3,7 +3,7 @@
 > Todo agente lê este arquivo no início e o atualiza ao fim de cada tarefa. Manter curto e atual; histórico fica no Git e em `decisions.md`.
 
 **Fase atual:** 4, com o redesenho do Figma de 2026-12-01 (ADR-023) implementado por completo na branch `feat/redesenho` (fila `.memory/fila-redesenho.md`, unidades 1 a 15) e a revisão de usabilidade corrigida e juntada aos efeitos de rolagem na branch `feat/experiencia` (PR #20). Próximo: notas ao Design e ao Jornalismo, decisões em aberto e Fase 5.
-**Última atualização:** 2026-12-02
+**Última atualização:** 2026-12-04
 
 ## Feito
 
@@ -34,6 +34,10 @@
 - Textos oficiais do Jornalismo na página inicial (ADR-022). O redesenho trocou esse texto pelo do Figma (ADR-023, adendo); as matérias antigas ficaram sem uso em `src/content/materias.ts` e `primeiraMateria` (decisão do responsável, ver fila, unidade 15).
 
 ## Em andamento
+
+- **Foto ausente some da tela (branch `feat/sem-espaco-reservado`, a partir de `feat/ilustracoes-e-destaques`; ADR-028):** `EspacoReservado` removido, `FotoComLegenda` some sem foto, botão dos cartões do Teatro sem o ícone pendente. Conferido: `verificar`, `format:check`, `check:conteudo`, capturas de Casarão, Igreja e capítulo 4 em 360, 768 e 1024; `varrer-rotas.mjs` (40 páginas, e 16 com fonte de 20 px e movimento reduzido) sem problema; `auditar-hover.mjs` sem achado nos elementos mudados. Sem push nem PR.
+
+- **Ilustrações do Figma e pontos do mapa (branch `feat/ilustracoes-e-destaques`, a partir da `upstream/main` 93d291e; adendos de 2026-12-04 do ADR-021 e do ADR-023):** ilustrações novas no capítulo 6 (balaustrada), Agradecimentos (novo layout com o poste), capítulo 4 (rachadura) e nas quatro subpáginas do Teatro; pontos dos prédios das histórias em `verde-700` com 24 px. Conferido: `npm run verificar`, `format:check`, `check:conteudo`; capturas em 360, 768 e 1024 com movimento reduzido de cada trecho mudado; `varrer-rotas.mjs` com 40 páginas (320 a 1280) e 16 com fonte de 20 px e movimento reduzido, sem problema. Não rodou: `auditar-hover.mjs` (nenhum clicável novo). Commit e push para o fork (`origin`) autorizados pelo responsável em 2026-12-04; PR não pedida.
 
 - **Ajustes de dezembro (branch `fix/ajustes-dezembro`, 2026-12-03):** os 11 itens do pedido do responsável estão feitos no código. Push do branch para `origin` (arthurjbc/Vestigios) autorizado pelo responsável em 2026-12-03; PR para `BrenoRev/Vestigios` `main` autorizada pelo responsável em 2026-12-03.
   - Itens 1 a 5: fundos de borda a borda, papel rasgado parcial removido, foto opcional nos depoimentos, Marcos Portela de volta e capítulo 5 refeito pelo Figma de 2026-12-03 (papel diagonal, quatro ilustrações, três cartões).

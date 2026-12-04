@@ -145,7 +145,7 @@ export interface ConteudoFuturo {
   ocupacao: BlocoFuturo;
   moradia: BlocoFuturo;
   semExpulsar: BlocoFuturo;
-  recife: BlocoFuturo & { poste: Imagem };
+  recife: { titulo: Texto; texto: Texto; ilustracao: Imagem };
   /** Fecho do capítulo, que retoma o Valdemar com a fala de Jorge. */
   fecho: { texto: Texto; autor: Texto };
 }
@@ -156,6 +156,9 @@ export interface ConteudoAgradecimentos {
   titulo: Texto;
   /** Parágrafos separados por linha em branco. */
   texto: Texto;
+  /** No Tablet o fim do texto fica numa coluna mais estreita, ao lado do poste. */
+  continuacao: Texto;
+  poste: ImagemPorTela;
 }
 
 export interface Cabecalho {

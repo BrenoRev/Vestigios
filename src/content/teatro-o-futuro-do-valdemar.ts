@@ -1,17 +1,13 @@
 import fotoFuturoAlem from "../assets/images/foto-teatro-futuro-alem.jpg?responsiva";
 import fotoFuturoReconstrucao from "../assets/images/foto-teatro-futuro-reconstrucao.jpg?responsiva";
-import fotoFuturoRessurgir from "../assets/images/foto-teatro-futuro-ressurgir.jpg?responsiva";
 import papelDesktop from "../assets/textures/papel-rasgado-outras-historias-desktop.webp?responsiva";
 import papelMobile from "../assets/textures/papel-rasgado-outras-historias-mobile.webp?responsiva";
 import papelTablet from "../assets/textures/papel-rasgado-outras-historias-tablet.webp?responsiva";
+import ilustracaoJanela from "../assets/images/ilustracao-teatro-janela.webp?responsiva";
+import ilustracaoJanelaTablet from "../assets/images/ilustracao-teatro-janela-tablet.webp?responsiva";
+import ilustracaoOrnamento from "../assets/images/ilustracao-teatro-ornamento.webp?responsiva";
 import type { ConteudoOFuturoDoValdemar } from "../types/historias";
 import { creditoEquipe, licencaSemRegistro } from "./creditos";
-import { pendente } from "./pendente";
-
-const foto = (descricao: string) =>
-  pendente(
-    `${descricao} na subpágina "O futuro do Valdemar" do Teatro (quadriculado no Figma), Design`,
-  );
 
 /** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
 export const teatroOFuturoDoValdemar: ConteudoOFuturoDoValdemar = {
@@ -48,23 +44,23 @@ export const teatroOFuturoDoValdemar: ConteudoOFuturoDoValdemar = {
     introducao: "Jorge relata suas expectativas para o futuro do Valdemar:",
     citacao:
       "“Acredito que é preciso uma campanha de engajamento real, não meramente saudosista, mas plenamente restauradora. \n\nO Valdemar tem uma história marcante e inesquecível, que precisa e deve ser resgatada para esta geração atual conhecer e reconhecer que o Valdemar de Oliveira é um marco que merece seu continuísmo como glória da história do \nteatro pernambucano”.",
-    imagemEsquerda: foto(
-      "imagem vertical à esquerda da citação de Jorge (110 × 315; só Tablet e Desktop)",
-    ),
-    imagemDireita: foto(
-      "imagem vertical à direita da citação de Jorge (110 × 315 no Desktop, 114 × 413 no Mobile)",
-    ),
+    ornamento: { arquivo: ilustracaoOrnamento, alt: "", ...creditoEquipe },
   },
   ressurgir: {
     titulo: "Ressurgir das cinzas: \na memória que permanece",
     texto:
       "Mesmo após tanto tempo, as histórias vividas nos seus palcos são um gás para os que acreditam na sua revitalização. \n\nO Valdemar de Oliveira, assim como tantos outros espaços importantes para a memória do Recife, seguem sendo deteriorados pela negligência e falta de cuidado com os patrimônios históricos e culturais. \n\nApesar de tantas situações de abandono, o Valdemar pode e deve ressurgir das cinzas que o descaso o reduziu. Lutar pela sua restauração é acreditar em um Recife que pode voltar a ser vivo novamente.",
-    imagem: {
-      arquivo: fotoFuturoRessurgir,
-      alt: "Livro de teatro entre escombros.",
-      credito: "Walli Fontenele/Folha de Pernambuco",
-      licenca: licencaSemRegistro,
-      acervo: "Folha de Pernambuco",
+    ilustracao: {
+      tablet: {
+        arquivo: ilustracaoJanelaTablet,
+        alt: "Ilustração de uma pessoa de costas, diante de uma janela.",
+        ...creditoEquipe,
+      },
+      desktop: {
+        arquivo: ilustracaoJanela,
+        alt: "Ilustração de uma pessoa de costas, diante de uma janela.",
+        ...creditoEquipe,
+      },
     },
   },
   outras: {

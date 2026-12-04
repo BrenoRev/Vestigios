@@ -5,6 +5,8 @@ import fotoCortinasPassagem from "../assets/images/foto-teatro-cortinas-passagem
 import fotoCortinasLembranca from "../assets/images/foto-teatro-cortinas-lembranca.jpg?responsiva";
 import fundoProximoMobile from "../assets/images/teatro-cortinas-proximo-mobile.webp?responsiva";
 import fundoProximoTablet from "../assets/images/teatro-cortinas-proximo-tablet.webp?responsiva";
+import ilustracaoMascaras from "../assets/images/ilustracao-teatro-mascaras.webp?responsiva";
+import ilustracaoPalco from "../assets/images/ilustracao-teatro-palco.webp?responsiva";
 import type { ConteudoPorTrasDasCortinas } from "../types/historias";
 import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
@@ -99,6 +101,18 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       credito: "Manoa Vitorino (acervo pessoal)",
       licenca: licencaSemRegistro,
       acervo: "Acervo pessoal de Manoa Vitorino",
+    },
+    ilustracao: {
+      tablet: {
+        arquivo: ilustracaoMascaras,
+        alt: "Ilustração das máscaras do teatro, a da comédia e a da tragédia.",
+        ...creditoEquipe,
+      },
+      desktop: {
+        arquivo: ilustracaoPalco,
+        alt: "Ilustração de um palco de cortinas abertas, com as máscaras da comédia e da tragédia.",
+        ...creditoEquipe,
+      },
     },
     lembranca: {
       texto:

@@ -125,39 +125,16 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
         <h3 className={SUBTITULO}>
           <Texto valor={recife.titulo} />
         </h3>
-        <div className="flex flex-col gap-4.5 md:flex-row">
-          <div className="relative hidden h-102.5 shrink-0 md:block md:w-18.5 lg:w-28.75">
-            {/* O poste termina a 20px da base da seção, que o recorta. */}
-            <Paralaxe
-              faixa={[-40, 16]}
-              className="pointer-events-none absolute inset-0"
-            >
-              <ImagemResponsiva
-                imagem={recife.poste}
-                sizes="141px"
-                className="pointer-events-none absolute -top-4.25 h-115.25 w-35.25 max-w-none md:-left-14.25 lg:-left-6.5"
-              />
-            </Paralaxe>
-          </div>
-          <div className="flex flex-col gap-4.5 md:flex-row md:gap-5.5">
-            <div className="relative w-51 md:w-auto">
-              <p className={`w-50.25 md:w-72.75 ${TEXTO}`}>
-                <Texto valor={recife.texto} />
-              </p>
-              <Paralaxe className="pointer-events-none absolute inset-0 md:hidden">
-                <ImagemResponsiva
-                  imagem={recife.poste}
-                  sizes="136px"
-                  className="pointer-events-none absolute -top-8 left-57.5 h-110 w-34 max-w-none"
-                />
-              </Paralaxe>
-            </div>
-            <ImagemResponsiva
-              imagem={recife.imagem}
-              sizes="(min-width: 64rem) 474px, (min-width: 48rem) 259px, 316px"
-              className="h-35.25 w-full shrink-0 object-cover md:h-104 md:w-64.75 lg:w-118.5"
-            />
-          </div>
+        <div className="flex flex-col gap-1.25 md:gap-0 lg:relative lg:block lg:h-104">
+          <p className={`lg:mt-6.5 lg:w-72.75 ${TEXTO}`}>
+            <Texto valor={recife.texto} />
+          </p>
+          {/* No Desktop o desenho passa da coluna e a seção o recorta na borda da página. */}
+          <ImagemResponsiva
+            imagem={recife.ilustracao}
+            sizes="(min-width: 64rem) 759px, (min-width: 48rem) 671px, 316px"
+            className="w-full lg:absolute lg:top-12.5 lg:left-78.25 lg:w-189.75 lg:max-w-none"
+          />
         </div>
       </div>
 

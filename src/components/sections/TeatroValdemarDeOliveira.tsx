@@ -5,7 +5,6 @@ import {
   type MedidasCartaoCapitulo,
 } from "../ui/CartaoCapituloTeatro";
 import { CartaoDepoimento } from "../ui/CartaoDepoimento";
-import { EspacoReservado } from "../ui/EspacoReservado";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
 import { PendenciaApuracao } from "../ui/PendenciaApuracao";
 import { Revelar } from "../ui/Revelar";
@@ -98,7 +97,6 @@ export function TeatroValdemarDeOliveira({
   const {
     capitulo,
     destaque,
-    destaqueImagem,
     abertura,
     inauguracao,
     vozes,
@@ -138,10 +136,6 @@ export function TeatroValdemarDeOliveira({
             <p className="flex-1 font-dm-serif-display text-20 leading-texto tracking-texto text-pagina italic md:w-86.25 md:flex-none md:text-24 lg:text-32">
               {destaque}
             </p>
-            <EspacoReservado
-              pendencia={destaqueImagem}
-              className="h-7.75 w-9.75 shrink-0 md:h-15.25 md:w-auto md:flex-1 lg:hidden"
-            />
           </div>
 
           <div className="mt-5.5 flex flex-col gap-3 md:flex-row lg:mt-10.75 lg:gap-9">
@@ -158,25 +152,19 @@ export function TeatroValdemarDeOliveira({
                 texto={abertura.legenda}
                 className="flex h-11.25 items-center lg:h-10.75"
               />
-              <EspacoReservado
-                pendencia={abertura.faixa}
-                className="h-17 lg:w-90.5"
-              />
+              {/* A rachadura começa logo abaixo da legenda e passa da coluna; a seção recorta o que sai da página. */}
+              <div className="relative h-17 md:h-0">
+                <ImagemResponsiva
+                  imagem={abertura.rachadura}
+                  sizes="(min-width: 64rem) 265px, (min-width: 48rem) 133px, 201px"
+                  className="pointer-events-none absolute top-0 left-45.75 w-50.25 max-w-none md:top-14.5 md:left-61 md:w-33.25 lg:-top-6 lg:left-97.5 lg:w-66.25"
+                />
+              </div>
             </div>
           </div>
         </div>
 
         <div className="flex gap-3 lg:gap-9">
-          <div className="hidden w-85.5 shrink-0 flex-col items-start gap-3.25 md:flex lg:w-90.5 lg:gap-4.75">
-            <EspacoReservado
-              pendencia={inauguracao.imagem}
-              className="h-148 w-full lg:h-101.5"
-            />
-            <PendenciaApuracao
-              texto={inauguracao.legenda}
-              className="flex h-11.25 items-center lg:h-10.75"
-            />
-          </div>
           <p className={`flex-1 ${TEXTO}`}>
             <Texto valor={inauguracao.texto} />
           </p>
@@ -319,7 +307,6 @@ export function TeatroValdemarDeOliveira({
                 <CartaoCapituloTeatro
                   key={capitulo.rota}
                   capitulo={capitulo}
-                  iconeBotao={capitulos.iconeBotao}
                   medidas={medidas}
                 />
               ) : null;

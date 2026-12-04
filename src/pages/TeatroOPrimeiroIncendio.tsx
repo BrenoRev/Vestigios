@@ -1,15 +1,12 @@
 import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
-import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
 import { FotoComLegenda } from "../components/ui/FotoComLegenda";
+import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { teatroOPrimeiroIncendio } from "../content/teatro-o-primeiro-incendio";
-import {
-  destinoCapituloTeatro,
-  teatroValdemarDeOliveira,
-} from "../content/teatro-valdemar-de-oliveira";
+import { destinoCapituloTeatro } from "../content/teatro-valdemar-de-oliveira";
 
 // O Figma arredonda a entrelinha de 145% para pixel inteiro (23px em 16px, 26px em 18px).
 const TEXTO =
@@ -66,20 +63,24 @@ export function TeatroOPrimeiroIncendio() {
               </p>
             </div>
           </div>
-          <div className="flex flex-col gap-7 md:relative md:flex-row lg:hidden">
-            <p className={`md:w-93.75 ${TEXTO}`}>
+          <div className="flex flex-col gap-7 md:flex-row md:gap-4.5 lg:hidden">
+            <p className={`md:w-85.5 md:shrink-0 ${TEXTO}`}>
               <Texto valor={noite.nota} />
             </p>
-            {/* No Mobile a foto passa 3px da coluna de propósito; a margem negativa evita a largura fixa, que vazaria da tela abaixo de 360px. */}
-            <EspacoReservado
-              pendencia={noite.imagem}
-              className="-mr-0.75 h-32.25 md:absolute md:top-0 md:left-93.75 md:mr-0 md:h-26 md:w-80.25"
+            <ImagemResponsiva
+              imagem={noite.ilustracao.mobile}
+              sizes="(min-width: 48rem) 278px, 310px"
+              className="w-77.5 max-w-full md:w-69.5 md:self-start"
             />
           </div>
-          <EspacoReservado
-            pendencia={noite.imagem}
-            className="hidden lg:block lg:h-115.5 lg:flex-1"
-          />
+          {/* O desenho passa da coluna até a borda da página, que o recorta. */}
+          <div className="relative hidden lg:block lg:h-119.5 lg:flex-1">
+            <ImagemResponsiva
+              imagem={noite.ilustracao.desktop}
+              sizes="494px"
+              className="absolute top-0 left-0 w-123.5 max-w-none"
+            />
+          </div>
         </section>
 
         <section
@@ -117,9 +118,23 @@ export function TeatroOPrimeiroIncendio() {
 
         <section aria-labelledby="retorno" className="flex flex-col gap-5.5">
           <div className="relative flex flex-col">
-            <EspacoReservado
-              pendencia={retorno.imagemTitulo}
-              className="h-20 w-full md:absolute md:top-0 md:right-0 md:h-18 md:w-70.5 lg:h-20 lg:w-77.5"
+            {/* Os ramos sobem acima do título e passam da coluna; a página os recorta. */}
+            <div className="relative h-20 md:hidden">
+              <ImagemResponsiva
+                imagem={retorno.ilustracaoTitulo.mobile}
+                sizes="237px"
+                className="pointer-events-none absolute -top-10.25 left-25.25 w-59.25 max-w-none"
+              />
+            </div>
+            <ImagemResponsiva
+              imagem={retorno.ilustracaoTitulo.tablet}
+              sizes="347px"
+              className="pointer-events-none absolute top-0 left-87.25 hidden w-86.75 md:block lg:hidden"
+            />
+            <ImagemResponsiva
+              imagem={retorno.ilustracaoTitulo.desktop}
+              sizes="508px"
+              className="pointer-events-none absolute top-0 right-0 hidden w-127 lg:block"
             />
             <h2 id="retorno" className={`md:whitespace-pre-line ${TITULO}`}>
               {retorno.titulo}
@@ -151,7 +166,6 @@ export function TeatroOPrimeiroIncendio() {
         <CartaoCapituloTeatro
           como="div"
           capitulo={proximo}
-          iconeBotao={teatroValdemarDeOliveira.capitulos.iconeBotao}
           medidas={{
             cartao:
               "gap-5 px-3.5 md:h-53.5 md:justify-end md:gap-5.25 md:px-11",

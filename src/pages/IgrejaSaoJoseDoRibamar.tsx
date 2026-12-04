@@ -1,6 +1,5 @@
 import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
-import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { igrejaSaoJoseDoRibamar } from "../content/igreja-sao-jose-do-ribamar";
@@ -135,10 +134,6 @@ export function IgrejaSaoJoseDoRibamar() {
             >
               <Texto valor={estrutura.texto} />
             </p>
-            <EspacoReservado
-              pendencia={estrutura.imagem}
-              className="h-72.25 md:h-auto md:flex-1"
-            />
           </div>
         </section>
 
@@ -238,16 +233,8 @@ export function IgrejaSaoJoseDoRibamar() {
                 >
                   <Texto valor={deterioracao.texto} />
                 </p>
-                <EspacoReservado
-                  pendencia={deterioracao.imagem}
-                  className="h-41 md:h-162.5 md:w-52.5 md:shrink-0 lg:hidden"
-                />
               </div>
             </div>
-            <EspacoReservado
-              pendencia={deterioracao.imagem}
-              className="hidden lg:block lg:h-70.25 lg:w-86.5"
-            />
           </div>
         </section>
 
