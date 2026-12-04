@@ -404,3 +404,16 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
   4. As fotos de 4000 px foram reduzidas para 2000 px de largura e recomprimidas em JPEG. O retrato de Vitorino foi recortado em quadrado, como os demais retratos.
 - **Alternativas descartadas:** esperar a licença de cada foto, com as vagas quadriculadas até lá; usar só as fotos de acervo pessoal.
 - **Consequência:** é uma exceção registrada à proibição 7, não uma mudança da regra. No fechamento (Fase 5), cada foto precisa ter a licença confirmada pelo Jornalismo ou sair. `licencaSemRegistro` é o marcador para achar todas (`grep -rn licencaSemRegistro src/content`).
+
+## ADR-028: Foto ausente não aparece na tela
+
+- **Data:** 2026-12-04. **Decidiu:** o responsável ("retira os quadrados amarelos de onde não tem imagem").
+- **Contexto:** a foto, o logo ou o ícone que ainda não chegou era desenhado pelo `EspacoReservado`, um bloco listrado com as medidas do frame. No site publicado, o leitor via esses blocos (Casarão, Igreja, capítulo 4, Guia de proteção e o ícone dos botões dos cartões do Teatro).
+- **Decisão:**
+  1. O `EspacoReservado` e a classe `.espaco-reservado` saíram. Item ausente não se desenha: o layout se fecha sem ele.
+  2. `FotoComLegenda` com foto `pendente` não mostra nada, nem a legenda. A coluna da foto da inauguração no capítulo 4 (foto e legenda) saiu, e o texto ocupa a linha.
+  3. O `Botao` perdeu a prop `icone`, e o `CartaoCapituloTeatro`, a `iconeBotao`. O campo `capitulos.iconeBotao` continua `pendente` no conteúdo.
+  4. A galeria do "Movimento Salve o Casarão da Várzea" ficou com uma foto, centralizada também no Mobile.
+  5. Os campos `pendente(...)` continuam no conteúdo e no aviso do `check-conteudo`: a pendência segue rastreada, só não aparece.
+- **Alternativas descartadas:** manter o bloco com uma cor neutra (ainda mostra um buraco ao leitor); fazer o `EspacoReservado` não renderizar nada (componente morto).
+- **Consequência:** quando a foto chegar, ela volta como `ImagemResponsiva` (ou `Foto`) nas medidas do frame, no lugar onde estava o bloco; o histórico do Git mostra onde e com que medidas. Onde a linha tinha texto e foto, o texto fica com a largura que tinha e sobra espaço ao lado no Tablet e no Desktop. Para o Design validar.

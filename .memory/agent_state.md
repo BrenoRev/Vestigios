@@ -35,6 +35,8 @@
 
 ## Em andamento
 
+- **Foto ausente some da tela (branch `feat/sem-espaco-reservado`, a partir de `feat/ilustracoes-e-destaques`; ADR-028):** `EspacoReservado` removido, `FotoComLegenda` some sem foto, botão dos cartões do Teatro sem o ícone pendente. Conferido: `verificar`, `format:check`, `check:conteudo`, capturas de Casarão, Igreja e capítulo 4 em 360, 768 e 1024; `varrer-rotas.mjs` (40 páginas, e 16 com fonte de 20 px e movimento reduzido) sem problema; `auditar-hover.mjs` sem achado nos elementos mudados. Sem push nem PR.
+
 - **Ilustrações do Figma e pontos do mapa (branch `feat/ilustracoes-e-destaques`, a partir da `upstream/main` 93d291e; adendos de 2026-12-04 do ADR-021 e do ADR-023):** ilustrações novas no capítulo 6 (balaustrada), Agradecimentos (novo layout com o poste), capítulo 4 (rachadura) e nas quatro subpáginas do Teatro; pontos dos prédios das histórias em `verde-700` com 24 px. Conferido: `npm run verificar`, `format:check`, `check:conteudo`; capturas em 360, 768 e 1024 com movimento reduzido de cada trecho mudado; `varrer-rotas.mjs` com 40 páginas (320 a 1280) e 16 com fonte de 20 px e movimento reduzido, sem problema. Não rodou: `auditar-hover.mjs` (nenhum clicável novo). Commit e push para o fork (`origin`) autorizados pelo responsável em 2026-12-04; PR não pedida.
 
 - **Ajustes de dezembro (branch `fix/ajustes-dezembro`, 2026-12-03):** os 11 itens do pedido do responsável estão feitos no código. Push do branch para `origin` (arthurjbc/Vestigios) autorizado pelo responsável em 2026-12-03; PR para `BrenoRev/Vestigios` `main` autorizada pelo responsável em 2026-12-03.

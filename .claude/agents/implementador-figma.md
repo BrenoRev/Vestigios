@@ -57,7 +57,7 @@ Repita com `--largura 768` e `--largura 360` (referências da tabela) e uma vez 
 - `ROLAGEM HORIZONTAL` ou `ERROS NO CONSOLE` no relatório: corrija sempre;
 - com `--reduzido`, todo o conteúdo visível.
 
-Diferenças esperadas, que não precisam de ajuste: foto ausente (`EspacoReservado`), texto oficial diferente do texto do Figma, quebra de linha por diferença de renderização de fonte. Corrija e capture de novo até não restar diferença real. No máximo 4 rodadas por breakpoint; o que sobrar vai para o relatório com medida.
+Diferenças esperadas, que não precisam de ajuste: foto ausente (`pendente`, que não aparece na tela), texto oficial diferente do texto do Figma, quebra de linha por diferença de renderização de fonte. Corrija e capture de novo até não restar diferença real. No máximo 4 rodadas por breakpoint; o que sobrar vai para o relatório com medida.
 
 ### 5. Fechar a unidade
 
