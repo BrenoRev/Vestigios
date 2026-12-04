@@ -72,6 +72,9 @@ A Igreja do Ribamar repete a seção "Do movimento ao sumiço" no Desktop: imple
 
 (O agente acrescenta aqui o que o Figma não define, divergências e textos sem confirmação.)
 
+- **Ilustrações de 2026-12-04 (adendo do ADR-023):** no Agradecimentos, o Figma quebra o texto em dois blocos só no Tablet (o segundo com 486 px, ao lado do poste); no Desktop o espaço entre parágrafos ficou 26 px (linha em branco), como no frame. O alt das ilustrações (balaustrada, refletor, parede rachada, máscaras, palco e pessoa na janela) foi escrito pelo agente: o Jornalismo confere. A foto de "Ressurgir das cinzas" (Walli Fontenele/Folha de Pernambuco) e a da Prefeitura no capítulo 6 saíram porque o Figma pôs ilustração no lugar.
+- **Mapa, pontos das histórias (adendo do ADR-021 de 2026-12-04):** verde-700 e 24 px, sem frame; o Design valida.
+
 - **Newsreader mais larga que no Figma (todas as unidades):** o Figma aplica o eixo de tamanho óptico da Newsreader variável (mais estreita em 36–64px); o `@fontsource/newsreader` instalado é estático, então os títulos ficam ~13% mais largos e algumas linhas quebram diferente. Corrigir exige `@fontsource-variable/newsreader` (dependência nova, decisão do responsável).
 - **Hero:** o subtítulo do Figma começa com "O Conheça as histórias…" (provável erro de digitação), transcrito literalmente. O quadrado de 60/48/36px no canto do Hero e o fundo são quadriculado (foto ausente): `pendente`.
 - **Menu Mobile:** o botão sanduíche está `FIXED` no Figma, então fica fixo na tela; a gaveta abre da esquerda (0,25 s, curva [0, 0, 0,58, 1]) com véu preto de 40% que fecha ao clicar fora, como o overlay do protótipo; Esc também fecha. Item ativo: o Figma só mostra o 01; o ativo muda com o clique (não segue a rolagem).
