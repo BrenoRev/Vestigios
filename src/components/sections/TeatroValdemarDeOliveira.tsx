@@ -158,10 +158,14 @@ export function TeatroValdemarDeOliveira({
                 texto={abertura.legenda}
                 className="flex h-11.25 items-center lg:h-10.75"
               />
-              <EspacoReservado
-                pendencia={abertura.faixa}
-                className="h-17 lg:w-90.5"
-              />
+              {/* A rachadura começa logo abaixo da legenda e passa da coluna; a seção recorta o que sai da página. */}
+              <div className="relative h-17 md:h-0">
+                <ImagemResponsiva
+                  imagem={abertura.rachadura}
+                  sizes="(min-width: 64rem) 265px, (min-width: 48rem) 133px, 201px"
+                  className="pointer-events-none absolute top-0 left-45.75 w-50.25 max-w-none md:top-14.5 md:left-61 md:w-33.25 lg:-top-6 lg:left-97.5 lg:w-66.25"
+                />
+              </div>
             </div>
           </div>
         </div>

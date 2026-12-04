@@ -172,9 +172,21 @@ export function TeatroPorTrasDasCortinas() {
             </div>
             <Foto
               imagem={passagem.imagem}
-              sizes="(min-width: 64rem) 381px, (min-width: 48rem) 299px, 316px"
-              className="order-first h-52.25 md:order-none md:h-104.5 md:w-74.75 md:shrink-0 lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-95.25"
+              sizes="316px"
+              className="order-first h-52.25 md:hidden"
             />
+            <div className="relative hidden md:block md:h-104.5 md:w-74.75 md:shrink-0 lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-95.25">
+              <ImagemResponsiva
+                imagem={passagem.ilustracao.tablet}
+                sizes="303px"
+                className="absolute top-21.25 left-0 w-75.75 max-w-none lg:hidden"
+              />
+              <ImagemResponsiva
+                imagem={passagem.ilustracao.desktop}
+                sizes="402px"
+                className="absolute top-25.5 left-0 hidden w-100.5 max-w-none lg:block"
+              />
+            </div>
           </div>
 
           <div className="flex flex-col gap-4.75 md:flex-row md:items-center">

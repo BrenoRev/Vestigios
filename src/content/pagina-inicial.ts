@@ -17,7 +17,6 @@ import type {
 import fotoFuturoMoradia from "../assets/images/foto-futuro-moradia.jpg?responsiva";
 import fotoFuturoOcupacao from "../assets/images/foto-futuro-ocupacao.webp?responsiva";
 import fotoFuturoPreservar from "../assets/images/foto-futuro-preservar.webp?responsiva";
-import fotoFuturoRecife from "../assets/images/foto-futuro-recife.jpg?responsiva";
 import fotoFuturoSemExpulsar from "../assets/images/foto-futuro-sem-expulsar.jpg?responsiva";
 import ilustracaoCap5AberturaDesktop from "../assets/images/ilustracao-cap5-abertura-desktop.webp?responsiva";
 import ilustracaoCap5AberturaMobile from "../assets/images/ilustracao-cap5-abertura-mobile.webp?responsiva";
@@ -35,7 +34,10 @@ import fotoDemolicaoRuaDaGuia from "../assets/images/foto-demolicao-rua-da-guia.
 import ilustracaoCaminhoDoTombamento from "../assets/images/ilustracao-caminho-do-tombamento.webp?responsiva";
 import ilustracaoFachada from "../assets/images/ilustracao-fachada-em-ruina.webp?responsiva";
 import ilustracaoPoste from "../assets/images/ilustracao-poste.webp?responsiva";
-import ilustracaoPosteDuplo from "../assets/images/ilustracao-poste-duplo.webp?responsiva";
+import ilustracaoBalaustrada from "../assets/images/ilustracao-balaustrada.webp?responsiva";
+import ilustracaoPosteDesktop from "../assets/images/ilustracao-poste-agradecimentos-desktop.webp?responsiva";
+import ilustracaoPosteMobile from "../assets/images/ilustracao-poste-agradecimentos-mobile.webp?responsiva";
+import ilustracaoPosteTablet from "../assets/images/ilustracao-poste-agradecimentos-tablet.webp?responsiva";
 import ilustracaoVasoDeFlores from "../assets/images/ilustracao-vaso-de-flores.webp?responsiva";
 import rachadurasDesktop from "../assets/textures/rachaduras-desktop.webp?responsiva";
 import rachadurasMobile from "../assets/textures/rachaduras-mobile.webp?responsiva";
@@ -574,17 +576,10 @@ export const futuroQueQueremos: ConteudoFuturo = {
   recife: {
     titulo: "O futuro que queremos para Recife",
     texto:
-      "O futuro do Recife, portanto, não precisa significar apagar o que existe para construir algo novo.\n\nPode significar olhar para os espaços que já estão ali, reconhecer suas histórias e encontrar formas de devolvê-los à cidade.\n\nPorque revitalizar não é apenas reformar prédios.\n\nÉ decidir quem terá direito de viver, circular, trabalhar, criar e construir novas histórias dentro deles.",
-    imagem: {
-      arquivo: fotoFuturoRecife,
-      alt: "Projeção de uma avenida do Centro do Recife com bondes e canteiros arborizados.",
-      credito: "Prefeitura do Recife (divulgação)",
-      licenca: licencaSemRegistro,
-      acervo: "Prefeitura do Recife",
-    },
-    poste: {
-      arquivo: ilustracaoPosteDuplo,
-      alt: "Ilustração de um poste antigo com duas luminárias.",
+      "O futuro do Recife, portanto, não precisa significar apagar o que existe para construir algo novo. Pode significar olhar para os espaços que já estão ali, reconhecer suas histórias e encontrar formas de devolvê-los à cidade.\n\nPorque revitalizar não é apenas reformar prédios. É decidir quem terá direito de viver, circular, trabalhar, criar e construir novas histórias dentro deles.",
+    ilustracao: {
+      arquivo: ilustracaoBalaustrada,
+      alt: "Ilustração de um parapeito à beira do rio, com uma ponte e palmeiras na outra margem.",
       ...creditoEquipe,
     },
   },
@@ -597,10 +592,22 @@ export const futuroQueQueremos: ConteudoFuturo = {
 
 export const agradecimentos: ConteudoAgradecimentos = {
   alvo: "agradecimentos",
-  titulo: provisorio(
-    "Agradecimentos",
-    "título sugerido pelo responsável; Jornalismo confirma",
-  ),
-  texto:
-    "Vestígios nasceu do desejo de olhar para o Centro do Recife e escutar o que seus prédios ainda têm a dizer.\n\nA equipe do Vestígios agradece a todos que colaboraram para que essa produção fosse realizada. Fazemos um agradecimento especial a todas as nossas fontes entrevistadas: João Paulo, Vitorino, Lorena Barlavento, Jorge de Souza, Marcos Alves, Lívia Souza, Caio Machado, Betania Gonçalves e Brenda.\n\nAgradecemos também à plataforma Vendo Teatro, de onde tiramos os relatos coletados sobre o Teatro Valdemar de Oliveira. E por último, agradecemos a você que está acompanhando nosso projeto. O Vestígios surge para tornar a deterioração do Recife em passado, trazendo fontes, memórias e dados que ajudam a população a compreender a causa, as consequências e quem pode agir nesse processo. Isso não seria possível sem a sua atenção. Obrigado! Preservar a memória da cidade é um trabalho coletivo.",
+  titulo: "Agradecimentos",
+  texto: [
+    "Vestígios nasceu do desejo de olhar para o Centro do Recife e escutar o que seus prédios ainda têm a dizer.\n\nA equipe do Vestígios agradece a todos que colaboraram para que essa produção fosse realizada. Fazemos um agradecimento especial a todas as nossas fontes entrevistadas: ",
+    negrito(
+      "João Paulo, Vitorino, Lorena Barlavento, Jorge de Souza, Marcos Alves, Lívia Souza, Caio Machado, Betania Gonçalves e Brenda.",
+    ),
+  ],
+  continuacao: [
+    "Agradecemos também à plataforma ",
+    negrito("Vendo Teatro"),
+    ", de onde tiramos os relatos coletados sobre o Teatro Valdemar de Oliveira. E por último, agradecemos a você que está acompanhando nosso projeto.\n\nO Vestígios surge para tornar a deterioração do Recife em passado, trazendo fontes, memórias e dados que ajudam a população a compreender a causa, as consequências e quem pode agir nesse processo. Isso não seria possível sem a sua atenção.\n\nObrigado! ",
+    negrito("Preservar a memória da cidade é um trabalho coletivo."),
+  ],
+  poste: {
+    mobile: { arquivo: ilustracaoPosteMobile, alt: "", ...creditoEquipe },
+    tablet: { arquivo: ilustracaoPosteTablet, alt: "", ...creditoEquipe },
+    desktop: { arquivo: ilustracaoPosteDesktop, alt: "", ...creditoEquipe },
+  },
 };

@@ -1,7 +1,6 @@
 import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoCapituloTeatro } from "../components/ui/CartaoCapituloTeatro";
-import { EspacoReservado } from "../components/ui/EspacoReservado";
 import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
 import { FotoComLegenda } from "../components/ui/FotoComLegenda";
@@ -86,10 +85,24 @@ export function TeatroDoApogeuARuina() {
               <Texto valor={sinais.texto} />
             </p>
           </div>
-          <EspacoReservado
-            pendencia={sinais.imagem}
-            className="h-53.5 md:h-auto md:flex-1 lg:h-110.5 lg:self-start"
-          />
+          {/* As rachaduras passam da coluna; a página recorta o que sai da tela. */}
+          <div className="relative h-53.5 md:h-auto md:w-76.25 md:shrink-0 lg:flex lg:h-110.5 lg:w-110.5 lg:items-center lg:self-start">
+            <ImagemResponsiva
+              imagem={sinais.ilustracao.mobile}
+              sizes="308px"
+              className="absolute -top-6.5 left-1 w-77 max-w-none md:hidden"
+            />
+            <ImagemResponsiva
+              imagem={sinais.ilustracao.tablet}
+              sizes="341px"
+              className="absolute top-9.75 left-0 hidden w-85.25 max-w-none md:block lg:hidden"
+            />
+            <ImagemResponsiva
+              imagem={sinais.ilustracao.desktop}
+              sizes="442px"
+              className="hidden w-full lg:block"
+            />
+          </div>
         </section>
 
         <section aria-labelledby="fechado" className="flex flex-col gap-5.5">
@@ -167,10 +180,13 @@ export function TeatroDoApogeuARuina() {
               </span>
               <span className="hidden md:inline">{abandono.titulo}</span>
             </h2>
-            <EspacoReservado
-              pendencia={abandono.imagemTituloMobile}
-              className="h-21 w-28.75 shrink-0 md:hidden"
-            />
+            <div className="relative h-21 w-28.75 shrink-0 md:hidden">
+              <ImagemResponsiva
+                imagem={abandono.ilustracaoTituloMobile}
+                sizes="105px"
+                className="absolute top-6.5 left-2.75 w-26.25"
+              />
+            </div>
           </div>
           <p className={TEXTO}>
             <Texto valor={abandono.texto} />
