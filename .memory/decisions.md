@@ -451,4 +451,3 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
   4. A legenda única `legendaFotoTeatro` ("Acervo pessoal de entrevistados", definida em 2026-12-03) e os campos `legenda`, `legendaFoto` saíram: o texto agora é o crédito de cada foto. Saíram também `CreditosImagens`, `creditosDasImagens` e `site.creditosImagens` (ADR-030, itens 1, 2 e 4). O item 3 do ADR-030 (grafia dos créditos) continua valendo.
 - **Alternativas descartadas:** legenda abaixo de todas as fotos (muda a altura que o frame dá a cerca de 30 fotos); manter a lista do fim além das legendas (duplica a informação).
 - **Consequência:** foto nova com `credito` mostra a legenda sozinha. Sem frame no Figma para as legendas sobre a foto: o Design valida posição, tamanho e contraste.
-
