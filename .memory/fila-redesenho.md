@@ -129,7 +129,7 @@ A Igreja do Ribamar repete a seção "Do movimento ao sumiço" no Desktop: imple
 - **Guia, passo 3 ("Decisão"):** a redação foi corrigida pelo art. 9º do DL 25/1937 e fica como `provisorio(...)` até o Jornalismo confirmar.
 - **Capítulo 5, frase da Algomais (20 mil → 26 mil moradores até 2037):** a redação é do dev e fica como `provisorio(...)`. Saiu a frase "23 mil → 30 mil".
 - **Capítulo 3:** saiu a frase dos 4.191 imóveis. O Panorama ("Quantos prédios…") fica abaixo do bloco azul, com 263/47 (Diario, 2022), 42 (37,5%) do Habitat e 136 da Defesa Civil (via JC, 2026).
-- **Marcos Portela:** voltou ao carrossel com a chamada “um misto de vulnerabilidade extrema e poder absoluto”, sem a fala “Foi na minha primeira vez no palco…”, que a transcrição atribui a Marcos Alves. O Jornalismo confirma a atribuição.
+- **Marcos Portela:** voltou ao carrossel com a chamada “um misto de vulnerabilidade extrema e poder absoluto”, sem a fala “Foi na minha primeira vez no palco…”, que a transcrição atribui a Marcos Alves. O Jornalismo confirma a atribuição. A foto dele entrou em 2026-12-06 (acervo pessoal, sem licença registrada; o Jornalismo confirma a licença e quem fotografou).
 - **Fontes faltando:** Caio Machado, Betania Gonçalves e Brenda não têm registro em `docs/fontes.md`. O Jornalismo registra.
 - **Fotos do Drive (ADR-027):** 40 fotos entraram sem licença registrada, com o crédito tirado do nome do arquivo. As legendas das fotos das subpáginas do Teatro continuam com o "Lorem ipsum set" do Figma. A foto da plateia vermelha (Rômulo Chico/DP) tem só 300 px e fica ampliada em "O retorno aos palcos". O Figma de 2026-12-03 mostra legendas de crédito sob as fotos do capítulo 6, e elas ainda não estão no site.
 - **Grafia do Figma em aberto (não aplicada):** "Ricardo Pacheco" × "Rodrigo Pacheco" no Ribamar (o Figma usa os dois); "Manoa" (nome do arquivo no Drive) × "Maona" (legenda do Figma) Vitorino; rodapé com "A atividade reúne" × "reuniu"; "Jorge Souza" × "Jorge de Souza" em "O primeiro incêndio" (o Figma usa os dois).
@@ -139,5 +139,7 @@ A Igreja do Ribamar repete a seção "Do movimento ao sumiço" no Desktop: imple
   - Texturas do capítulo 3, do 5 e do rodapé na coluna de 1024 px; o fundo vai de borda a borda acima de 1024 px.
   - Caixa do Guia abaixo do texto também no Desktop.
   - Fotos ocupam as vagas com `object-cover` nas medidas do frame.
+  - Ícones dos botões dos cartões "Conheça sua história" do Teatro: quatro desenhos próprios, um por capítulo (ADR-029); o Figma só tem o quadriculado de 30 × 30.
+  - Crédito como legenda de cada foto (ADR-031): onde o Figma tem a caixa de legenda, abaixo da foto; nas outras, a mesma caixa no canto inferior esquerdo da foto (`CreditoNaFoto`), que não existe no Figma. Na subpágina "Do apogeu à ruína" a legenda da foto "Fechado" fica invisível no Tablet, como no desenho.
 - **Outras mudanças do Figma de 2026-12-03 que não entraram:** "Leia também" com fundo escuro e texto novo; ilustrações no lugar de quadriculados na inicial e nas histórias; índice com "07 Agradecimentos". Ficam para outra tarefa.
 - **Sem uso no código:** `CartaoConceito` e os ícones de deterioração, depois que o Guia ficou com duas partes.
