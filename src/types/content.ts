@@ -57,6 +57,8 @@ export interface Imagem {
   credito: string;
   licenca: string;
   acervo: string;
+  /** Arte da equipe ou retrato sem crédito confirmado: a foto vai sem legenda de crédito. */
+  semLegenda?: true;
 }
 
 /** Marcador de conteúdo que falta. Entra no aviso do check-conteudo. */

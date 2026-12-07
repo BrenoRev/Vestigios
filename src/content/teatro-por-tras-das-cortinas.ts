@@ -10,10 +10,7 @@ import ilustracaoPalco from "../assets/images/ilustracao-teatro-palco.webp?respo
 import type { ConteudoPorTrasDasCortinas } from "../types/historias";
 import { creditoEquipe, licencaSemRegistro } from "./creditos";
 import { pendente } from "./pendente";
-import {
-  capituloIncendio,
-  legendaFotoTeatro,
-} from "./teatro-valdemar-de-oliveira";
+import { capituloIncendio } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
 
 const foto = (descricao: string) =>
@@ -41,11 +38,10 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       imagem: {
         arquivo: fotoCortinasAbertura,
         alt: "Coral se apresenta no palco iluminado do teatro.",
-        credito: "Tripadvisor (reprodução)",
+        credito: "Tripadvisor/Reprodução",
         licenca: licencaSemRegistro,
         acervo: "Tripadvisor",
       },
-      legenda: legendaFotoTeatro,
     },
   },
   influencia:
@@ -60,11 +56,10 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       imagem: {
         arquivo: fotoCortinasTradicao,
         alt: "Plateia assiste a um espetáculo infantil no palco do teatro.",
-        credito: "O Abelhudo (reprodução)",
+        credito: "O Abelhudo/Reprodução",
         licenca: licencaSemRegistro,
         acervo: "O Abelhudo",
       },
-      legenda: legendaFotoTeatro,
     },
   },
   coletivo: {
@@ -75,11 +70,10 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       imagem: {
         arquivo: fotoCortinasColetivo,
         alt: "Elenco de figurino reunido para uma foto.",
-        credito: "Manoa Vitorino (acervo pessoal)",
+        credito: "Acervo pessoal de Manoa Vitorino",
         licenca: licencaSemRegistro,
         acervo: "Acervo pessoal de Manoa Vitorino",
       },
-      legenda: legendaFotoTeatro,
     },
   },
   camarins: {
@@ -98,7 +92,7 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
     imagem: {
       arquivo: fotoCortinasPassagem,
       alt: "Atriz em cena, de vestido e com um leque na mão.",
-      credito: "Manoa Vitorino (acervo pessoal)",
+      credito: "Acervo pessoal de Manoa Vitorino",
       licenca: licencaSemRegistro,
       acervo: "Acervo pessoal de Manoa Vitorino",
     },
@@ -123,11 +117,10 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
         imagem: {
           arquivo: fotoCortinasLembranca,
           alt: "Personagens de uma peça infantil no palco.",
-          credito: "Tripadvisor (reprodução)",
+          credito: "Tripadvisor/Reprodução",
           licenca: licencaSemRegistro,
           acervo: "Tripadvisor",
         },
-        legenda: legendaFotoTeatro,
       },
     },
   },
@@ -142,7 +135,6 @@ export const teatroPorTrasDasCortinas: ConteudoPorTrasDasCortinas = {
       imagem: foto(
         'foto de "O aprendizado que acontecia nos bastidores" (311 × 435 no Desktop)',
       ),
-      legenda: legendaFotoTeatro,
     },
   },
   magia: {

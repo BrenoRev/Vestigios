@@ -1,4 +1,8 @@
 import fotoTeatroAbertura from "../assets/images/foto-teatro-abertura.jpg?responsiva";
+import iconeCortinas from "../assets/images/icone-cortinas.svg";
+import iconeFuturo from "../assets/images/icone-futuro.svg";
+import iconeIncendio from "../assets/images/icone-incendio.svg";
+import iconeLinhaDoTempo from "../assets/images/icone-linha-do-tempo.svg";
 import fundoApogeuDesktop from "../assets/images/teatro-cartao-apogeu-desktop.webp?responsiva";
 import fundoApogeuMobile from "../assets/images/teatro-cartao-apogeu-mobile.webp?responsiva";
 import fundoApogeuTablet from "../assets/images/teatro-cartao-apogeu-tablet.webp?responsiva";
@@ -16,9 +20,6 @@ import { pendente } from "./pendente";
 import { depoimentosTeatro } from "./teatro-entrevistas";
 import { italico, negrito } from "./texto";
 
-/** Legenda única das fotos do Teatro, definida pelo responsável em 2026-12-03. */
-export const legendaFotoTeatro = "Acervo pessoal de entrevistados";
-
 /** Base das rotas das quatro subpáginas; o capítulo em si mora na página principal. */
 export const rotaTeatro = "/historias/teatro-valdemar-de-oliveira";
 
@@ -30,6 +31,7 @@ export const capituloCortinas: CapituloTeatro = {
   texto:
     "Havia uma equipe dedicada, uma família e um sentimento de pertencimento que fez do Valdemar um espaço único.",
   botao: "Veja os bastidores",
+  icone: iconeCortinas,
   rota: `${rotaTeatro}/por-tras-das-cortinas`,
   fundo: {
     mobile: { arquivo: fundoCortinas, alt: "", ...creditoEquipe },
@@ -44,6 +46,7 @@ export const capituloIncendio: CapituloTeatro = {
     "Em 1980, um incêndio marcou o teatro. Mas também mobilizou artistas e a cidade e prol da sua recuperação.",
   botao: "Entenda essa história",
   botaoTabletMobile: "Entenda a história",
+  icone: iconeIncendio,
   rota: `${rotaTeatro}/o-primeiro-incendio`,
   fundo: {
     mobile: { arquivo: fundoIncendioMobile, alt: "", ...creditoEquipe },
@@ -59,6 +62,7 @@ export const capituloApogeu: CapituloTeatro = {
     "Entre reaberturas, novos desafios e outro incêndio, o Valdemar enfrentou um longo caminho até o abandono.",
   botao: "Veja a linha do tempo",
   botaoTabletMobile: "Entenda a história",
+  icone: iconeLinhaDoTempo,
   rota: `${rotaTeatro}/do-apogeu-a-ruina`,
   fundo: {
     mobile: { arquivo: fundoApogeuMobile, alt: "", ...creditoEquipe },
@@ -71,6 +75,7 @@ export const capituloFuturo: CapituloTeatro = {
   titulo: "O futuro do Valdemar",
   texto: "Uma história que ainda não terminou",
   botao: "Explore as possibilidades",
+  icone: iconeFuturo,
   rota: `${rotaTeatro}/o-futuro-do-valdemar`,
   fundo: {
     mobile: { arquivo: fundoFuturo, alt: "", ...creditoEquipe },
@@ -104,11 +109,10 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
     imagem: {
       arquivo: fotoTeatroAbertura,
       alt: "Fachada do Teatro Valdemar de Oliveira, com a coluna vermelha e cartazes de espetáculos.",
-      credito: "Marcos Portela (acervo pessoal)",
+      credito: "Acervo pessoal de Marcos Portela",
       licenca: licencaSemRegistro,
       acervo: "Acervo pessoal de Marcos Portela",
     },
-    legenda: legendaFotoTeatro,
     rachadura: { arquivo: ilustracaoRachadura, alt: "", ...creditoEquipe },
   },
   inauguracao: {
@@ -128,7 +132,6 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
     imagem: pendente(
       'foto ao lado de "Localizado na Praça Oswaldo Cruz…" na página do Teatro (quadriculado no Figma: 362 × 406 no Desktop; só Tablet e Desktop); o Design pediu: fotografia de Valdemar de Oliveira, Design',
     ),
-    legenda: legendaFotoTeatro,
   },
   vozes: {
     titulo: "Vozes que guardam a memória",
@@ -162,9 +165,6 @@ export const teatroValdemarDeOliveira: ConteudoTeatro = {
   },
   capitulos: {
     titulo: "Conheça sua história",
-    iconeBotao: pendente(
-      "ícone dos botões dos cartões “Conheça sua história” do Teatro (quadriculado de 30 × 30 no componente Botões, Tema=F + icon), Design",
-    ),
     lista: [capituloCortinas, capituloIncendio, capituloApogeu, capituloFuturo],
   },
 };

@@ -75,12 +75,12 @@ export function DialogoDepoimento({
               sizes="(min-width: 48rem) 288px, 238px"
               className="size-59.5 rounded-raio-2 object-cover md:size-72"
             />
-            {depoimento.legendaFoto ? (
+            {depoimento.foto.semLegenda ? null : (
               <PendenciaApuracao
-                texto={depoimento.legendaFoto}
+                texto={depoimento.foto.credito}
                 classeTamanho="text-12 lg:text-14"
               />
-            ) : null}
+            )}
           </div>
         ) : null}
 

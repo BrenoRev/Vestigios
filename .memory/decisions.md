@@ -417,3 +417,37 @@ Formato: data, contexto, decisão, alternativas descartadas, consequência. ADR 
   5. Os campos `pendente(...)` continuam no conteúdo e no aviso do `check-conteudo`: a pendência segue rastreada, só não aparece.
 - **Alternativas descartadas:** manter o bloco com uma cor neutra (ainda mostra um buraco ao leitor); fazer o `EspacoReservado` não renderizar nada (componente morto).
 - **Consequência:** quando a foto chegar, ela volta como `ImagemResponsiva` (ou `Foto`) nas medidas do frame, no lugar onde estava o bloco; o histórico do Git mostra onde e com que medidas. Onde a linha tinha texto e foto, o texto fica com a largura que tinha e sobra espaço ao lado no Tablet e no Desktop. Para o Design validar.
+
+## ADR-029: Ícones dos botões dos cartões de capítulo do Teatro
+
+- **Data:** 2026-12-06. **Decidiu:** pedido da equipe no chat ("gera os ícones" e "adicionar ícone nos botões de capítulos do Valdemar").
+- **Contexto:** o componente Botões do Figma (Tema=F + icon) tem um quadriculado de 30 × 30 ao lado do rótulo, e o ADR-028 tinha tirado o ícone pendente da tela.
+- **Decisão:**
+  1. Quatro ícones de traço (1,5 px, 30 × 30) desenhados sem Figma, um por cartão: `icone-cortinas.svg` (Por trás das cortinas), `icone-incendio.svg` (O primeiro incêndio), `icone-linha-do-tempo.svg` (Do apogeu à ruína) e `icone-futuro.svg` (O futuro do Valdemar).
+  2. O `Botao` volta a ter a prop `icone`, agora um URL de SVG renderizado com `Icone` (`size-7.5`), e o `CartaoCapituloTeatro` o lê de `capitulo.icone`. O campo `capitulos.iconeBotao`, que era `pendente`, saiu do tipo e do conteúdo.
+- **Alternativas descartadas:** um único ícone para os quatro botões, que seria a leitura literal do componente do Figma (o slot é um só), mas não diz nada de cada capítulo.
+- **Consequência:** a escolha de um ícone por capítulo e o desenho dos quatro são do dev, sem frame: o Design valida e, se quiser um ícone só ou outros desenhos, basta trocar os SVGs em `src/assets/images/` (ou apontar os quatro campos `icone` para o mesmo arquivo). Substitui o item 3 do ADR-028 no que toca ao ícone.
+
+## ADR-030: Créditos das imagens visíveis no fim de cada página
+
+- **Data:** 2026-12-06. **Decidiu:** pedido da equipe no chat ("adicione os créditos delas, pode ser no final da página").
+- **Contexto:** o crédito de cada foto só existia nos dados (`Imagem.credito`) e não aparecia em nenhuma tela. A equipe mandou três zips do Drive com o crédito no título de cada arquivo.
+- **Decisão:**
+  1. Bloco "Créditos das imagens" (`ui/CreditosImagens`) no fim do `main` da página inicial, do Casarão, do Ribamar e das quatro subpáginas do Teatro, com uma linha por foto: a descrição da foto (o `alt`, sem o ponto final) e o crédito entre parênteses.
+  2. A lista sai dos próprios dados da página por `creditosDasImagens` (`src/content/creditos.ts`), que percorre o conteúdo, ignora o que é `pendente`, as artes da equipe e os retratos com crédito "A confirmar", e tira as repetições.
+  3. Os créditos das fotos que estão nos zips passaram para a grafia do título do arquivo (`Tripadvisor/Reprodução`, `Rômulo Chico/DP`, `Arquivo/DP`, `Acervo pessoal de Manoa Vitorino`, entre outros); `docs/fontes.md` acompanha. As fotos do Ribamar e a da Rua da Guia não vieram nos zips e ficaram como estavam.
+  4. Título do bloco em `site.creditosImagens`.
+- **Alternativas descartadas:** crédito sobre cada foto (precisa de desenho e de contraste sobre cada imagem, em cerca de 40 fotos); lista escrita à mão em cada página (sai de sincronia com as fotos).
+- **Consequência:** foto nova com `credito` entra sozinha na lista da página. Retrato com "A confirmar" não aparece até o Jornalismo confirmar o crédito. Sem frame no Figma: o Design valida posição, tamanho e cor do bloco.
+
+## ADR-031: Crédito como legenda de cada foto, no lugar do bloco no fim da página
+
+- **Data:** 2026-12-06. **Decidiu:** pedido da equipe no chat ("faz os créditos seguindo este modelo, como está na imagem de acervo dos entrevistados, com uma legenda abaixo descrevendo os créditos").
+- **Contexto:** o ADR-030 pôs os créditos numa lista no fim das páginas. A equipe quer o crédito sob cada foto, como a legenda "Acervo pessoal de entrevistados" das subpáginas do Teatro (`PendenciaApuracao`).
+- **Decisão:**
+  1. Cada foto mostra `Imagem.credito` na caixa de legenda `PendenciaApuracao`. Onde o Figma já tem a caixa (`FotoComLegenda`, abertura do capítulo do Teatro, depoimento aberto), ela fica abaixo da foto.
+  2. Nas demais fotos (Casarão, Ribamar, as fotos soltas das subpáginas do Teatro e as quatro do capítulo 6 da página inicial) não há espaço no desenho: `ui/CreditoNaFoto` põe a mesma caixa no canto inferior esquerdo da foto, sem mudar a altura do bloco.
+  3. `Imagem` ganhou `semLegenda?: true`, que `creditoEquipe` e `creditoFotoEntrevistado` já trazem: arte da equipe e retrato com crédito "A confirmar" ficam sem legenda.
+  4. A legenda única `legendaFotoTeatro` ("Acervo pessoal de entrevistados", definida em 2026-12-03) e os campos `legenda`, `legendaFoto` saíram: o texto agora é o crédito de cada foto. Saíram também `CreditosImagens`, `creditosDasImagens` e `site.creditosImagens` (ADR-030, itens 1, 2 e 4). O item 3 do ADR-030 (grafia dos créditos) continua valendo.
+- **Alternativas descartadas:** legenda abaixo de todas as fotos (muda a altura que o frame dá a cerca de 30 fotos); manter a lista do fim além das legendas (duplica a informação).
+- **Consequência:** foto nova com `credito` mostra a legenda sozinha. Sem frame no Figma para as legendas sobre a foto: o Design valida posição, tamanho e contraste.
