@@ -15,7 +15,7 @@ interface FotoComLegendaProps {
   classeTamanhoLegenda?: string;
 }
 
-// A legenda sob as fotos das subpáginas do Teatro tem 43px de altura fixa, com o texto centrado.
+// O crédito sob as fotos das subpáginas do Teatro tem 43px de altura fixa, com o texto centrado.
 export function FotoComLegenda({
   foto,
   className,
@@ -37,11 +37,13 @@ export function FotoComLegenda({
           className="absolute inset-0 size-full object-cover"
         />
       </div>
-      <PendenciaApuracao
-        texto={foto.legenda}
-        classeTamanho={classeTamanhoLegenda}
-        className={`flex h-10.75 items-center ${classeLegenda}`}
-      />
+      {foto.imagem.semLegenda ? null : (
+        <PendenciaApuracao
+          texto={foto.imagem.credito}
+          classeTamanho={classeTamanhoLegenda}
+          className={`flex h-10.75 items-center ${classeLegenda}`}
+        />
+      )}
     </div>
   );
 }

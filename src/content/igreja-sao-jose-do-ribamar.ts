@@ -56,7 +56,7 @@ export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
     imagem: {
       arquivo: fotoRibamarIrmandade,
       alt: "Altar-mor dourado no interior da igreja.",
-      credito: "Tripadvisor (reprodução)",
+      credito: "Tripadvisor/Reprodução",
       licenca: licencaSemRegistro,
       acervo: "Tripadvisor",
     },
@@ -82,7 +82,7 @@ export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
     imagem: {
       arquivo: fotoRibamarFachada,
       alt: "Frontão da igreja, com ornamentos e uma cruz no alto.",
-      credito: "Tripadvisor (reprodução)",
+      credito: "Tripadvisor/Reprodução",
       licenca: licencaSemRegistro,
       acervo: "Tripadvisor",
     },
@@ -99,14 +99,14 @@ export const igrejaSaoJoseDoRibamar: ConteudoRibamar = {
       {
         arquivo: fotoRibamarMatrizPlaca,
         alt: "Placa com o nome da Igreja de São José do Ribamar na parede.",
-        credito: "Tripadvisor (reprodução)",
+        credito: "Tripadvisor/Reprodução",
         licenca: licencaSemRegistro,
         acervo: "Tripadvisor",
       },
       {
         arquivo: fotoRibamarMatrizAltar,
         alt: "Altar lateral com a imagem de uma santa.",
-        credito: "Tripadvisor (reprodução)",
+        credito: "Tripadvisor/Reprodução",
         licenca: licencaSemRegistro,
         acervo: "Tripadvisor",
       },

@@ -2,6 +2,7 @@ import { BarraProgresso } from "../components/layout/BarraProgresso";
 import { CabecalhoHistoria } from "../components/ui/CabecalhoHistoria";
 import { CartaoHistoria } from "../components/ui/CartaoHistoria";
 import { FaixaCabecalhoTeatro } from "../components/ui/FaixaCabecalhoTeatro";
+import { CreditoNaFoto } from "../components/ui/CreditoNaFoto";
 import { ImagemResponsiva } from "../components/ui/ImagemResponsiva";
 import { Texto } from "../components/ui/Texto";
 import { teatroOFuturoDoValdemar } from "../content/teatro-o-futuro-do-valdemar";
@@ -37,6 +38,7 @@ function Foto({ imagem, sizes, className }: FotoProps) {
         sizes={sizes}
         className="absolute inset-0 size-full object-cover"
       />
+      <CreditoNaFoto imagem={imagem} />
     </div>
   );
 }

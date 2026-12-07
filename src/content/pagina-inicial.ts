@@ -525,7 +525,7 @@ export const futuroQueQueremos: ConteudoFuturo = {
     imagem: {
       arquivo: fotoFuturoPreservar,
       alt: "Vista aérea da praça do Marco Zero, no Bairro do Recife, cercada por prédios antigos.",
-      credito: "Revista Algo Mais (reprodução)",
+      credito: "Revista Algo Mais/Reprodução",
       licenca: licencaSemRegistro,
       acervo: "Revista Algo Mais",
     },
@@ -542,7 +542,7 @@ export const futuroQueQueremos: ConteudoFuturo = {
     imagem: {
       arquivo: fotoFuturoOcupacao,
       alt: "Pessoas na porta de um casarão aberto ao público, com grades de ferro trabalhadas.",
-      credito: "Tem Artista na Boa Vista (divulgação)",
+      credito: "Tem Artista na Boa Vista/Divulgação",
       licenca: licencaSemRegistro,
       acervo: "Tem Artista na Boa Vista",
     },

@@ -107,8 +107,6 @@ export interface DepoimentoTeatro {
   chamada: string;
   /** Retrato quadrado; sem ele, o cartão e o depoimento fecham o espaço da foto. */
   foto?: Imagem;
-  /** Legenda da foto, mostrada em `PendenciaApuracao`; sem ela, a foto vai sem legenda. */
-  legendaFoto?: string;
   /** Apresentação, perguntas, respostas e citações em itálico, na ordem de leitura. */
   blocos: readonly {
     citacao?: boolean;
@@ -125,6 +123,8 @@ export interface CapituloTeatro {
   texto: string;
   botao: string;
   botaoTabletMobile?: string;
+  /** SVG de 30px do botão do cartão. */
+  icone: string;
   rota: string;
   fundo: { mobile: Imagem; tablet: Imagem; desktop: Imagem };
 }
@@ -147,12 +147,10 @@ export interface ConteudoTeatro {
   abertura: {
     texto: TextoRico;
     imagem: Imagem;
-    /** Crédito da foto de abertura. */
-    legenda: string;
     /** Rachadura abaixo da foto, que passa da coluna até a borda da página. */
     rachadura: Imagem;
   };
-  inauguracao: { texto: TextoRico; imagem: Pendente; legenda: string };
+  inauguracao: { texto: TextoRico; imagem: Pendente };
   vozes: {
     titulo: string;
     texto: string;
@@ -174,16 +172,13 @@ export interface ConteudoTeatro {
   };
   capitulos: {
     titulo: string;
-    /** Ícone de 30px dos botões dos cartões de capítulo. */
-    iconeBotao: Pendente;
     lista: readonly CapituloTeatro[];
   };
 }
 
-/** Foto, ou a vaga dela, com a legenda em `PendenciaApuracao` sob ela. */
+/** Foto, ou a vaga dela, com o crédito em `PendenciaApuracao` sob ela. */
 export interface FotoLegendada {
   imagem: OuPendente<Imagem>;
-  legenda: string;
 }
 
 /** Cabeçalho das subpáginas do Teatro: trilha e título. */

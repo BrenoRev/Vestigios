@@ -9,10 +9,7 @@ import fundoProximoDesktop from "../assets/images/teatro-incendio-proximo-deskto
 import fundoProximoTablet from "../assets/images/teatro-incendio-proximo-tablet.webp?responsiva";
 import type { ConteudoOPrimeiroIncendio } from "../types/historias";
 import { creditoEquipe, licencaSemRegistro } from "./creditos";
-import {
-  capituloApogeu,
-  legendaFotoTeatro,
-} from "./teatro-valdemar-de-oliveira";
+import { capituloApogeu } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
 
 /** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
@@ -68,7 +65,6 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
         licenca: licencaSemRegistro,
         acervo: "Folha de Pernambuco",
       },
-      legenda: legendaFotoTeatro,
     },
     citacao:
       "“Houve uma campanha muito bonita por parte de atrizes, atores e diretores, estimulando, pela TV, o apoio irrestrito da sociedade em geral à recuperação do Valdemar. \n\nO respaldo do elenco da época, do próprio TAP, a meu ver, foi fundamental para o renascimento do teatro”",
@@ -100,11 +96,10 @@ export const teatroOPrimeiroIncendio: ConteudoOPrimeiroIncendio = {
       imagem: {
         arquivo: fotoIncendioRetorno,
         alt: "Plateia de poltronas vermelhas diante do palco.",
-        credito: "Rômulo Chico/Diario de Pernambuco",
+        credito: "Rômulo Chico/DP",
         licenca: licencaSemRegistro,
         acervo: "Diario de Pernambuco",
       },
-      legenda: legendaFotoTeatro,
     },
   },
   cinderela: {

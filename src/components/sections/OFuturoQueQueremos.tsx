@@ -1,4 +1,5 @@
 import type { ConteudoFuturo } from "../../types/pagina-inicial";
+import { CreditoNaFoto } from "../ui/CreditoNaFoto";
 import { ImagemResponsiva } from "../ui/ImagemResponsiva";
 import { Paralaxe } from "../ui/Paralaxe";
 import { Revelar } from "../ui/Revelar";
@@ -46,11 +47,14 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
           <Texto valor={preservar.introducao} />
         </p>
         <div className="flex flex-col gap-5.5">
-          <ImagemResponsiva
-            imagem={preservar.imagem}
-            sizes="(min-width: 64rem) 719px, (min-width: 48rem) 672px, 316px"
-            className="h-40 w-full object-cover md:h-67 lg:w-179.75"
-          />
+          <div className="relative h-40 w-full md:h-67 lg:w-179.75">
+            <ImagemResponsiva
+              imagem={preservar.imagem}
+              sizes="(min-width: 64rem) 719px, (min-width: 48rem) 672px, 316px"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <CreditoNaFoto imagem={preservar.imagem} />
+          </div>
           <div className="flex items-center justify-between">
             <p className={`flex-1 lg:w-179.75 lg:flex-none ${TEXTO}`}>
               <Texto valor={preservar.texto} />
@@ -75,11 +79,14 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
           <Texto valor={ocupacao.titulo} />
         </h3>
         <div className="flex flex-col gap-5.5 md:flex-row">
-          <ImagemResponsiva
-            imagem={ocupacao.imagem}
-            sizes="(min-width: 48rem) 279px, 316px"
-            className="h-52.75 w-full shrink-0 object-cover md:h-149.5 md:w-69.75 lg:h-97.5"
-          />
+          <div className="relative h-52.75 w-full shrink-0 md:h-149.5 md:w-69.75 lg:h-97.5">
+            <ImagemResponsiva
+              imagem={ocupacao.imagem}
+              sizes="(min-width: 48rem) 279px, 316px"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <CreditoNaFoto imagem={ocupacao.imagem} />
+          </div>
           <p className={`md:flex-1 ${TEXTO}`}>
             <Texto valor={ocupacao.texto} />
           </p>
@@ -97,11 +104,14 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
           >
             <Texto valor={moradia.texto} />
           </p>
-          <ImagemResponsiva
-            imagem={moradia.imagem}
-            sizes="(min-width: 64rem) 510px, (min-width: 48rem) 331px, 316px"
-            className="h-36.5 w-full shrink-0 object-cover md:h-123.5 md:w-82.75 lg:h-109 lg:w-127.5"
-          />
+          <div className="relative h-36.5 w-full shrink-0 md:h-123.5 md:w-82.75 lg:h-109 lg:w-127.5">
+            <ImagemResponsiva
+              imagem={moradia.imagem}
+              sizes="(min-width: 64rem) 510px, (min-width: 48rem) 331px, 316px"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <CreditoNaFoto imagem={moradia.imagem} />
+          </div>
         </div>
       </div>
 
@@ -113,11 +123,14 @@ export function OFuturoQueQueremos({ conteudo }: OFuturoQueQueremosProps) {
           <p className={`md:w-97 md:shrink-0 ${TEXTO}`}>
             <Texto valor={semExpulsar.texto} />
           </p>
-          <ImagemResponsiva
-            imagem={semExpulsar.imagem}
-            sizes="(min-width: 64rem) 510px, (min-width: 48rem) 254px, 316px"
-            className="h-40.25 w-full shrink-0 object-cover md:h-58.5 md:w-63.5 lg:w-127.5"
-          />
+          <div className="relative h-40.25 w-full shrink-0 md:h-58.5 md:w-63.5 lg:w-127.5">
+            <ImagemResponsiva
+              imagem={semExpulsar.imagem}
+              sizes="(min-width: 64rem) 510px, (min-width: 48rem) 254px, 316px"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <CreditoNaFoto imagem={semExpulsar.imagem} />
+          </div>
         </div>
       </div>
 

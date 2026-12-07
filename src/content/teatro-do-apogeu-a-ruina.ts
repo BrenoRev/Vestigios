@@ -8,10 +8,7 @@ import ilustracaoRachadurasTablet from "../assets/images/ilustracao-teatro-racha
 import ilustracaoTijolos from "../assets/images/ilustracao-teatro-tijolos.webp?responsiva";
 import type { ConteudoDoApogeuARuina } from "../types/historias";
 import { creditoEquipe, licencaSemRegistro } from "./creditos";
-import {
-  capituloFuturo,
-  legendaFotoTeatro,
-} from "./teatro-valdemar-de-oliveira";
+import { capituloFuturo } from "./teatro-valdemar-de-oliveira";
 import { negrito } from "./texto";
 
 /** Texto do protótipo de 2026-12-01, transcrito literalmente: grafia e pontuação ficam como no original. */
@@ -59,7 +56,6 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
         licenca: licencaSemRegistro,
         acervo: "Folha de Pernambuco",
       },
-      legenda: legendaFotoTeatro,
     },
   },
   arrombamentos: {
@@ -74,7 +70,6 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
         licenca: licencaSemRegistro,
         acervo: "Folha de Pernambuco",
       },
-      legenda: legendaFotoTeatro,
     },
   },
   entrevista: [
@@ -95,11 +90,10 @@ export const teatroDoApogeuARuina: ConteudoDoApogeuARuina = {
       imagem: {
         arquivo: fotoApogeuSegundoIncendio,
         alt: "Fogo e fumaça sobre o teatro, visto do alto.",
-        credito: "Redes sociais (reprodução)",
+        credito: "Redes Sociais/Reprodução",
         licenca: licencaSemRegistro,
         acervo: "Redes sociais",
       },
-      legenda: legendaFotoTeatro,
     },
   },
   abandono: {

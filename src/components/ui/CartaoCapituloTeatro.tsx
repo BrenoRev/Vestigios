@@ -76,6 +76,7 @@ export function CartaoCapituloTeatro({
             rotulo={capitulo.botaoTabletMobile ?? capitulo.botao}
             tema="F"
             classeTamanho={medidas.botao}
+            icone={capitulo.icone}
             rota={capitulo.rota}
             transicaoDePagina
             idDescricao={idTitulo}
@@ -86,6 +87,7 @@ export function CartaoCapituloTeatro({
             rotulo={capitulo.botao}
             tema="F"
             classeTamanho={medidas.botao}
+            icone={capitulo.icone}
             rota={capitulo.rota}
             transicaoDePagina
             idDescricao={idTitulo}

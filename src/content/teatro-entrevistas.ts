@@ -2,6 +2,7 @@ import fotoBetania from "../assets/images/depoimento-betania.webp?responsiva";
 import fotoCaio from "../assets/images/depoimento-caio.webp?responsiva";
 import fotoJorge from "../assets/images/depoimento-jorge.webp?responsiva";
 import fotoLivia from "../assets/images/depoimento-livia.webp?responsiva";
+import fotoMarcosPortela from "../assets/images/depoimento-marcos-portela.webp?responsiva";
 import fotoVitorino from "../assets/images/depoimento-vitorino.webp?responsiva";
 import fotoLorena from "../assets/images/depoimento-lorena.webp?responsiva";
 import type { DepoimentoTeatro } from "../types/historias";
@@ -10,8 +11,8 @@ import { italico } from "./texto";
 
 /**
  * Entrevistas do documento "ENTREVISTAS - VALDEMAR DE OLIVEIRA", transcritas como estão (grafia e pontuação
- * do original; só a quebra de linha do PDF foi desfeita). Quem tem foto vem primeiro; Marcos Alves e Brenda
- * ficam sem foto. Marcos Portela, por último, vem do texto que o Jornalismo enviou à parte.
+ * do original; só a quebra de linha do PDF foi desfeita). Marcos Alves e Brenda ficam sem foto e por isso vêm por
+ * último. Marcos Portela vem do texto que o Jornalismo enviou à parte.
  */
 export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
   {
@@ -444,7 +445,7 @@ export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
     foto: {
       arquivo: fotoVitorino,
       alt: "Retrato de Vitorino.",
-      credito: "Manoa Vitorino (acervo pessoal)",
+      credito: "Acervo pessoal de Manoa Vitorino",
       licenca: licencaSemRegistro,
       acervo: "Acervo pessoal de Manoa Vitorino",
     },
@@ -532,6 +533,28 @@ export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
       {
         texto:
           "A gente falava que ia se apresentar no Teatro Valdemar de Oliveira e a galera ficava: “Hã? Onde? Tem um teatro ali na Boa Vista?”. Não sabiam nem que ali tinha um teatro, mas a galera da arte sabia. E a galera não tem mais essa opção. E num país em que a arte está sendo cada vez mais sucateada, mas, ao mesmo tempo, cada vez mais necessária, não ter um teatro é complicado.",
+      },
+    ],
+  },
+  {
+    nome: "Marcos Portela",
+    papel: "Artista e fotógrafo",
+    chamada: "“um misto de vulnerabilidade extrema e poder absoluto”",
+    foto: {
+      arquivo: fotoMarcosPortela,
+      alt: "Retrato de Marcos Portela.",
+      credito: "Acervo pessoal de Marcos Portela",
+      licenca: "Sem licença registrada; uso pedido pela equipe em 2026-12-06",
+      acervo: "Acervo pessoal de Marcos Portela",
+    },
+    blocos: [
+      {
+        texto:
+          "A experiência de Marcos resume uma das dimensões mais importantes do Valdemar: A de ser, ao mesmo tempo, lugar de espetáculo e de aprendizado.\n\nPara Marcos, pisar naquele palco significava atravessar uma fronteira, uma “transição abrupta entre o mundo real e a realidade da cena”.\n\nEm 1988, foi convidado por Rogério Costa e Geninha da Rosa Borges para participar do espetáculo “Massacre”, sem imaginar que permaneceria por tanto tempo no grupo, de onde saiu em 2016.\n\nNesse período, passou a participar não apenas como ator da companhia, mas também como diretor de um espetáculo escrito por Valdemar de Oliveira, com adaptação de Fernando de Oliveira. De 2001 a 2017, também ministrou o curso de Formação de Ator e também foi administrador do teatro.",
+      },
+      {
+        citacao: true,
+        texto: "“um misto de vulnerabilidade extrema e poder absoluto”",
       },
     ],
   },
@@ -723,21 +746,6 @@ export const depoimentosTeatro: readonly DepoimentoTeatro[] = [
       {
         texto:
           "Eu cheguei a ir aos escombros de lá e fiquei olhando, olhando, olhando, e lembrando. Foi muito forte para mim, porque é uma tristeza imensa ver um lugar que eu frequentava quando era criança destruído pela ganância, pela especulação imobiliária. Acho que as pessoas precisam relembrar isso.",
-      },
-    ],
-  },
-  {
-    nome: "Marcos Portela",
-    papel: "Artista e fotógrafo",
-    chamada: "“um misto de vulnerabilidade extrema e poder absoluto”",
-    blocos: [
-      {
-        texto:
-          "A experiência de Marcos resume uma das dimensões mais importantes do Valdemar: A de ser, ao mesmo tempo, lugar de espetáculo e de aprendizado.\n\nPara Marcos, pisar naquele palco significava atravessar uma fronteira, uma “transição abrupta entre o mundo real e a realidade da cena”.\n\nEm 1988, foi convidado por Rogério Costa e Geninha da Rosa Borges para participar do espetáculo “Massacre”, sem imaginar que permaneceria por tanto tempo no grupo, de onde saiu em 2016.\n\nNesse período, passou a participar não apenas como ator da companhia, mas também como diretor de um espetáculo escrito por Valdemar de Oliveira, com adaptação de Fernando de Oliveira. De 2001 a 2017, também ministrou o curso de Formação de Ator e também foi administrador do teatro.",
-      },
-      {
-        citacao: true,
-        texto: "“um misto de vulnerabilidade extrema e poder absoluto”",
       },
     ],
   },

@@ -3,6 +3,7 @@ export const creditoEquipe = {
   credito: "Equipe Vestígios",
   licenca: "Própria, uso autorizado pela equipe",
   acervo: "Vestígios",
+  semLegenda: true,
 } as const;
 
 /**
@@ -13,6 +14,7 @@ export const creditoFotoEntrevistado = {
   credito: "A confirmar",
   licenca: "A confirmar: uso autorizado pelo entrevistado",
   acervo: "Enviada pela equipe do Vestígios; origem a confirmar",
+  semLegenda: true,
 } as const;
 
 /** Fotos das pastas do Drive da equipe: o crédito vem do nome do arquivo e a licença não foi registrada. */

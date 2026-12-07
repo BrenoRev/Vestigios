@@ -34,7 +34,7 @@ export const casaraoDaVarzea: ConteudoCasarao = {
     imagem: {
       arquivo: fotoCasaraoVilla,
       alt: "Fotografia antiga em preto e branco do casarão de dois andares, cercado por um muro baixo.",
-      credito: "Recife de Antigamente (Facebook)",
+      credito: "Recife de Antigamente/Facebook",
       licenca: licencaSemRegistro,
       acervo: "Recife de Antigamente",
     },
@@ -73,7 +73,7 @@ export const casaraoDaVarzea: ConteudoCasarao = {
     imagem: {
       arquivo: fotoCasaraoIlusao,
       alt: "Fachada do casarão, com escadaria, janelas em arco e portas fechadas com tábuas.",
-      credito: "Arquivo/Diario de Pernambuco",
+      credito: "Arquivo/DP",
       licenca: licencaSemRegistro,
       acervo: "Diario de Pernambuco",
     },
@@ -87,7 +87,7 @@ export const casaraoDaVarzea: ConteudoCasarao = {
       {
         arquivo: fotoCasaraoMovimento,
         alt: "Grupo de pessoas reunidas diante do casarão.",
-        credito: "Movimento Salve o Casarão da Várzea (divulgação)",
+        credito: "Movimento Salve o Casarão da Várzea/Divulgação",
         licenca: licencaSemRegistro,
         acervo: "Movimento Salve o Casarão da Várzea",
       },

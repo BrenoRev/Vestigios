@@ -148,10 +148,12 @@ export function TeatroValdemarDeOliveira({
                 sizes="(min-width: 64rem) 541px, (min-width: 48rem) 336px, 316px"
                 className="h-78.75 md:h-128.5"
               />
-              <PendenciaApuracao
-                texto={abertura.legenda}
-                className="flex h-11.25 items-center lg:h-10.75"
-              />
+              {abertura.imagem.semLegenda ? null : (
+                <PendenciaApuracao
+                  texto={abertura.imagem.credito}
+                  className="flex h-11.25 items-center lg:h-10.75"
+                />
+              )}
               {/* A rachadura começa logo abaixo da legenda e passa da coluna; a seção recorta o que sai da página. */}
               <div className="relative h-17 md:h-0">
                 <ImagemResponsiva
